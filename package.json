@@ -90,7 +90,7 @@
 		"lint-staged": "17.6.3",
 		"maildev": "3.0.0",
 		"mongodb-memory-server": "11.4.0",
-		"prettier": "3.10.1",
+		"prettier": "3.10.2",
 		"pretty-quick": "4.2.2",
 		"redis-memory-server": "0.17.2",
 		"supertest": "7.3.2",
