@@ -1,6 +1,17 @@
 import { PreparationDrink } from '@/core/drinks/modules/preparation/entities/preparationDrink.entity';
 import { PreparationPlan } from '@/core/drinks/modules/preparation/entities/preparationPlan.entity';
-import { bare, drink, exact, garnishLine, garnishRef, ingredients as i, line, ml, units } from './preparation.fixtures';
+import {
+	bare,
+	drink,
+	exact,
+	garnishLine,
+	garnishRef,
+	ingredients as i,
+	line,
+	ml,
+	noAmount,
+	units,
+} from './preparation.fixtures';
 
 export type PreparationExample = { name: string; drink: PreparationDrink; plan: PreparationPlan };
 
@@ -83,6 +94,37 @@ export const preparationExamples: PreparationExample[] = [
 					type: 'garnish',
 					items: [garnishRef(i.mint, units.sprig, true), garnishRef(i.lime, units.wedge, true)],
 				},
+			],
+		},
+	},
+	{
+		name: 'bramble (muddled in the serving glass, shaken, topped)',
+		drink: drink(
+			[
+				line(i.blackberry, noAmount),
+				line(i.gin, exact(50)),
+				line(i.lemonJuice, exact(25)),
+				line(i.syrup, exact(12)),
+				line(i.cassis, exact(15)),
+			],
+			[],
+		),
+		plan: {
+			mixingVessel: 'shaker',
+			servingGlass: 'rocks',
+			actions: [
+				{
+					type: 'add',
+					target: 'serving',
+					items: [bare(i.blackberry)],
+				},
+				{ type: 'muddle', target: 'serving', intensity: 'gentle' },
+				{ type: 'add', target: 'mixing', items: [ml(i.gin), ml(i.lemonJuice), ml(i.syrup)] },
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake' },
+				{ type: 'add_ice', target: 'serving', kind: 'crushed' },
+				{ type: 'strain', kind: 'single', overIce: true },
+				{ type: 'top', item: ml(i.cassis) },
 			],
 		},
 	},

@@ -210,6 +210,7 @@
 				"iceAlreadyPresent": "Ice is added to a vessel that already has ice",
 				"nothingToMuddle": "There is nothing to muddle yet",
 				"muddleWithIce": "Muddling after ice was added is unusual",
+				"muddleUnsafeGlass": "This serving glass cannot be muddled in, because it could break",
 				"shakeRequiresShaker": "Only a shaker can be shaken",
 				"nothingToShake": "There is nothing to shake yet",
 				"nothingToStir": "There is nothing to stir yet",

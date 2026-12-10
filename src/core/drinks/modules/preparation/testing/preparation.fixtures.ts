@@ -69,6 +69,8 @@ export const ingredients = {
 	orange: ingredient('orange', 'Orange', 'Laranja', 'feminine'),
 	cherry: ingredient('cherry', 'Cherry', 'Cereja', 'feminine'),
 	salt: ingredient('salt', 'Salt', 'Sal', 'masculine'),
+	blackberry: ingredient('blackberry', 'Blackberry', 'Amora', 'feminine'),
+	cassis: ingredient('cassis', 'Blackberry liqueur', 'Licor de amora', 'masculine'),
 };
 
 export const exact = (quantity: number, measuredIn: PreparationUnit = units.ml): PreparationAmount => ({

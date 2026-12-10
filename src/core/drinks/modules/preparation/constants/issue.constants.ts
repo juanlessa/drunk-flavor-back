@@ -29,6 +29,7 @@ export const IssueCodes = {
 	iceAlreadyPresent: 'ice_already_present',
 	nothingToMuddle: 'nothing_to_muddle',
 	muddleWithIce: 'muddle_with_ice',
+	muddleUnsafeGlass: 'muddle_unsafe_glass',
 	shakeRequiresShaker: 'shake_requires_shaker',
 	nothingToShake: 'nothing_to_shake',
 	nothingToStir: 'nothing_to_stir',

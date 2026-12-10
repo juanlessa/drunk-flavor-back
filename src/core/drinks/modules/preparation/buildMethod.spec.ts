@@ -17,6 +17,10 @@ const expectedMethods: Record<string, { en: string; pt: string }> = {
 		en: 'In a highball glass, add leaves of mint, lime juice, and simple syrup. Muddle gently. Add rum. Add crushed ice. Top up with tonic water. Garnish with a sprig of mint and a wedge of lime.',
 		pt: 'Em um copo long drink, adicione as folhas de hortelã, o suco de limão e o xarope simples. Macere gentilmente. Adicione o rum. Adicione gelo picado. Complete com a água tônica. Decore com um ramo de hortelã e um gomo de limão.',
 	},
+	'bramble (muddled in the serving glass, shaken, topped)': {
+		en: 'In a rocks glass, add blackberry. Muddle gently. In a shaker, add gin, lemon juice, and simple syrup. Add ice cubes. Shake. In the rocks glass, add crushed ice. Strain the mixture into the rocks glass over the ice. Top up with blackberry liqueur.',
+		pt: 'Em um copo baixo, adicione a amora. Macere gentilmente. Em uma coqueteleira, adicione o gin, o suco de limão siciliano e o xarope simples. Adicione gelo em cubos. Agite. No copo baixo, adicione gelo picado. Coe a mistura para dentro do copo baixo sobre o gelo. Complete com o licor de amora.',
+	},
 	'margarita (half rim, shaken)': {
 		en: 'Rim half of a coupe glass with salt. In a shaker, add tequila, triple sec, and lime juice. Add ice cubes. Shake. Double strain the mixture (strainer + fine-mesh strainer) into the coupe glass.',
 		pt: 'Passe o sal em metade da borda de uma taça coupe. Em uma coqueteleira, adicione a tequila, o triple sec e o suco de limão. Adicione gelo em cubos. Agite. Faça uma dupla coagem da mistura (strainer + peneira) para dentro da taça coupe.',

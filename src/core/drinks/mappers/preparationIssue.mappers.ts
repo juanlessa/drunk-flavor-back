@@ -22,6 +22,7 @@ const PREPARATION_ISSUE_LOCALE_KEYS = {
 	ice_already_present: 'apiResponses.drinks.preparation.iceAlreadyPresent',
 	nothing_to_muddle: 'apiResponses.drinks.preparation.nothingToMuddle',
 	muddle_with_ice: 'apiResponses.drinks.preparation.muddleWithIce',
+	muddle_unsafe_glass: 'apiResponses.drinks.preparation.muddleUnsafeGlass',
 	shake_requires_shaker: 'apiResponses.drinks.preparation.shakeRequiresShaker',
 	nothing_to_shake: 'apiResponses.drinks.preparation.nothingToShake',
 	nothing_to_stir: 'apiResponses.drinks.preparation.nothingToStir',

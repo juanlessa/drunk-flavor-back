@@ -1,7 +1,7 @@
 import { Intensity } from '@/core/drinks/modules/preparation/types/technique.types';
-import { PhysicalVessel } from '@/core/drinks/modules/preparation/types/vessel.types';
+import { PhysicalVessel, VesselRole } from '@/core/drinks/modules/preparation/types/vessel.types';
 
-/** Muddles what is in the mixing vessel. */
-export type MuddleAction = { type: 'muddle'; intensity?: Intensity };
+/** Muddles what is in a vessel: the mixing vessel by default, or the serving glass with `target: 'serving'`. */
+export type MuddleAction = { type: 'muddle'; target?: VesselRole; intensity?: Intensity };
 
 export type MuddleEvent = { type: 'muddle'; vessel: PhysicalVessel; intensity: Intensity };

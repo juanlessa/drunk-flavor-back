@@ -25,6 +25,18 @@ export const ServingGlasses = {
 	heatproofMug: 'heatproof_mug',
 } as const;
 
+/** Flat-bottomed, sturdy glasses and mugs that tolerate a muddler. Stemmed glasses, flutes and shot glasses would break. */
+export const MuddleSafeGlasses = [
+	ServingGlasses.highball,
+	ServingGlasses.collins,
+	ServingGlasses.rocks,
+	ServingGlasses.doubleRocks,
+	ServingGlasses.copperMug,
+	ServingGlasses.julepCup,
+	ServingGlasses.tikiMug,
+	ServingGlasses.heatproofMug,
+] as const;
+
 /** Actions refer to vessels by role, so a built drink (mixing === serving) needs no special casing. */
 export const VesselRoles = {
 	mixing: 'mixing',

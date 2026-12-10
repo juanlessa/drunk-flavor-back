@@ -210,6 +210,7 @@
 				"iceAlreadyPresent": "Gelo adicionado a um recipiente que já tem gelo",
 				"nothingToMuddle": "Ainda não há nada para macerar",
 				"muddleWithIce": "Macerar depois de adicionar gelo é incomum",
+				"muddleUnsafeGlass": "Não é possível macerar neste copo de servir, pois ele poderia quebrar",
 				"shakeRequiresShaker": "Só é possível agitar em uma coqueteleira",
 				"nothingToShake": "Ainda não há nada para agitar",
 				"nothingToStir": "Ainda não há nada para mexer",

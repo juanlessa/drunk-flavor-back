@@ -141,6 +141,19 @@ const issueCases: IssueCase[] = [
 		actionIndex: 2,
 	},
 	{
+		code: IssueCodes.muddleUnsafeGlass,
+		severity: 'error',
+		plan: {
+			mixingVessel: 'shaker',
+			servingGlass: 'coupe',
+			actions: [
+				{ type: 'add', target: 'serving', items: [ml(i.gin)] },
+				{ type: 'muddle', target: 'serving' },
+			],
+		},
+		actionIndex: 1,
+	},
+	{
 		code: IssueCodes.shakeRequiresShaker,
 		severity: 'error',
 		plan: plan([addGin, iceInMixing, { type: 'shake' }], 'mixing_glass'),
