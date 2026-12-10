@@ -249,6 +249,56 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 		pt: 'Em um copo baixo, adicione a Gabriela e o gin.',
 		warnings: [],
 	},
+	'optional ingredients after the required ones get a sentence of their own': {
+		en: 'In a rocks glass, add gin and lime juice. Add simple syrup and a pinch of fleur de sel, if desired.',
+		pt: 'Em um copo baixo, adicione o gin e o suco de limão. Adicione o xarope simples e uma pitada de flor de sal, se desejar.',
+		warnings: [],
+	},
+	'a single optional ingredient after a single required one is written in the same sentence': {
+		en: 'In a rocks glass, add gin and, if desired, lime juice.',
+		pt: 'Em um copo baixo, adicione o gin e, se desejar, o suco de limão.',
+		warnings: [],
+	},
+	'an optional ingredient comes after the required ones of adds that are written together': {
+		en: 'In a rocks glass, add gin and lime juice. Add simple syrup, if desired.',
+		pt: 'Em um copo baixo, adicione o gin e o suco de limão. Adicione o xarope simples, se desejar.',
+		warnings: [],
+	},
+	'an optional ingredient on its own': {
+		en: 'In a rocks glass, add gin. Add ice cubes. Add simple syrup, if desired.',
+		pt: 'Em um copo baixo, adicione o gin. Adicione gelo em cubos. Adicione o xarope simples, se desejar.',
+		warnings: [],
+	},
+	'an ingredient to taste': {
+		en: 'In a rocks glass, add gin. Add simple syrup to taste.',
+		pt: 'Em um copo baixo, adicione o gin. Adicione o xarope simples a gosto.',
+		warnings: [],
+	},
+	'an ingredient as needed': {
+		en: 'In a rocks glass, add gin. Add lime juice as needed.',
+		pt: 'Em um copo baixo, adicione o gin. Adicione o suco de limão conforme necessário.',
+		warnings: [],
+	},
+	'an optional ingredient to taste': {
+		en: 'In a rocks glass, add gin. Add simple syrup to taste, if desired.',
+		pt: 'Em um copo baixo, adicione o gin. Adicione o xarope simples a gosto, se desejar.',
+		warnings: [],
+	},
+	'topping up': {
+		en: 'In a rocks glass, add gin. Top up with tonic water.',
+		pt: 'Em um copo baixo, adicione o gin. Complete com a água tônica.',
+		warnings: [],
+	},
+	'topping up to taste': {
+		en: 'In a rocks glass, add gin. Top up with tonic water to taste.',
+		pt: 'Em um copo baixo, adicione o gin. Complete com a água tônica a gosto.',
+		warnings: [],
+	},
+	'topping up with an optional ingredient': {
+		en: 'In a rocks glass, add gin. Top up with tonic water, if desired.',
+		pt: 'Em um copo baixo, adicione o gin. Complete com a água tônica, se desejar.',
+		warnings: [],
+	},
 };
 
 describe('wording of the method', () => {

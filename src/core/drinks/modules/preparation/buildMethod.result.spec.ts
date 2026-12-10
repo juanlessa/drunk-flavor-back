@@ -37,6 +37,23 @@ describe('buildMethod result', () => {
 		expect(result.warnings).toEqual([{ severity: 'warning', code: 'ice_already_present', actionIndex: 2 }]);
 	});
 
+	it('returns one entry per sentence, also when an action needs more than one', () => {
+		const result = buildMethod(
+			drink([line(i.gin, exact(60)), line(i.syrup, exact(10), true), line(i.limeJuice, exact(20), true)]),
+			{
+				mixingVessel: 'serving_glass',
+				servingGlass: 'rocks',
+				actions: [{ type: 'add', target: 'mixing', items: [ml(i.gin), ml(i.syrup), ml(i.limeJuice)] }],
+			},
+		);
+		expect(result.ok && result.sentences.en).toEqual([
+			'In a rocks glass, add gin.',
+			'Add simple syrup and lime juice, if desired.',
+		]);
+		expect(result.ok && result.method.en).toBe(
+			'In a rocks glass, add gin. Add simple syrup and lime juice, if desired.',
+		);
+	});
 	it('never throws for a plan that makes no sense', () => {
 		expect(() => buildMethod(recipe, { mixingVessel: 'shaker', servingGlass: 'coupe', actions: [] })).not.toThrow();
 	});

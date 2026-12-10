@@ -1,3 +1,4 @@
+import { PreparationQualifier } from '@/core/drinks/modules/preparation/entities/preparationDrink.entity';
 import { Language } from '@/core/drinks/types/translations';
 import { IceKind, Intensity } from '@/core/drinks/modules/preparation/types/technique.types';
 import { PhysicalVessel, ServingGlass } from '@/core/drinks/modules/preparation/types/vessel.types';
@@ -31,6 +32,15 @@ export type PreparationLocale = {
 	adverbs: Record<Intensity, string>;
 	/** Muddling has its own wording: "vigorously" fits a shake, not crushing fruit. */
 	muddleAdverbs: Record<Intensity, string>;
+	/**
+	 * How much of an item to use, written after the item ("to taste"). Empty when the action already says it:
+	 * "top up with" needs nothing more for a `top_up` line.
+	 */
+	qualifiers: Record<PreparationQualifier, string>;
+	/** Written after the items a drink does not need ("if desired"). */
+	ifDesired: string;
+	/** Joins a required item to an optional one written in the same sentence ("and"). */
+	and: string;
 	ref(mention: Mention, form: Form): string;
 	/**
 	 * Article for a recipe item, empty when the language or the data does not provide one. `following` is the

@@ -55,6 +55,9 @@ export const en: PreparationLocale = {
 	},
 	adverbs: { gentle: 'gently', normal: '', vigorous: 'vigorously' },
 	muddleAdverbs: { gentle: 'gently', normal: '', vigorous: 'firmly' },
+	qualifiers: { top_up: '', to_taste: 'to taste', as_needed: 'as needed' },
+	ifDesired: 'if desired',
+	and: 'and',
 	ref,
 	// English recipes name ingredients without articles ("add vodka, lime juice"). Only a unit that stands for one
 	// piece takes one ("a wedge of lime", "an inch of ginger").

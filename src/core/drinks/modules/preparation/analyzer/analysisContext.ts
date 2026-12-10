@@ -53,9 +53,11 @@ export const createAnalysisContext = (
 ): AnalysisContext => {
 	const events: PreparationEvent[] = [];
 	const issues: PreparationIssue[] = [];
-	const lists: Record<RecipeList, Map<string, PreparationRecipeItem>> = {
-		[RecipeLists.ingredients]: new Map(ingredients.map((item) => [getItemKey(item), item])),
-		[RecipeLists.garnishes]: new Map(garnishes.map((item) => [getItemKey(item), item])),
+	const lists: Record<RecipeList, Map<string, { item: PreparationRecipeItem; optional: boolean }>> = {
+		[RecipeLists.ingredients]: new Map(
+			ingredients.map((item) => [getItemKey(item), { item, optional: item.optional }]),
+		),
+		[RecipeLists.garnishes]: new Map(garnishes.map((item) => [getItemKey(item), { item, optional: false }])),
 	};
 	const used = new Set<string>();
 
@@ -98,8 +100,8 @@ export const createAnalysisContext = (
 			}
 
 			const key = getRecipeItemKey(ref.ingredientId, ref.unitId);
-			const item = lists[ref.list].get(key);
-			if (!item) {
+			const line = lists[ref.list].get(key);
+			if (!line) {
 				error(IssueCodes.unknownItem, actionIndex, { list: ref.list, ingredientId: ref.ingredientId });
 				return undefined;
 			}
@@ -111,11 +113,12 @@ export const createAnalysisContext = (
 			}
 			used.add(usageKey);
 
+			const { item, optional } = line;
 			const hasUnit = getItemUnit(item) !== undefined;
 			if (ref.withUnit && !hasUnit) {
 				warn(IssueCodes.withUnitWithoutUnit, actionIndex, { ingredientId: ref.ingredientId });
 			}
-			return { item, withUnit: (ref.withUnit ?? false) && hasUnit };
+			return { item, withUnit: (ref.withUnit ?? false) && hasUnit, optional };
 		},
 
 		isUsed: (list, item) => used.has(getUsageKey(list, getItemKey(item))),

@@ -26,5 +26,5 @@ const mergeEvents = (events: PreparationEvent[]): PreparationEvent[] =>
 /** Writes the events of a plan as sentences, one per entry, in one language. */
 export const renderSentences = (events: PreparationEvent[], plan: PreparationPlan, language: Language): string[] => {
 	const context = createRenderContext(plan, language);
-	return mergeEvents(events).map((event) => definitionOf(event).render(event, context));
+	return mergeEvents(events).flatMap((event) => definitionOf(event).render(event, context));
 };

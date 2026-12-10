@@ -3,7 +3,19 @@ import { PreparationDrink } from '@/core/drinks/modules/preparation/entities/pre
 import { PreparationPlan } from '@/core/drinks/modules/preparation/entities/preparationPlan.entity';
 import { RecipeItemRef } from '@/core/drinks/modules/preparation/entities/recipeItemRef.entity';
 import { GarnishStyle } from '@/core/drinks/modules/preparation/types/technique.types';
-import { drink, exact, garnishLine, garnishRef, ingredients as i, line, ml, unit, units } from './preparation.fixtures';
+import {
+	bare,
+	drink,
+	exact,
+	garnishLine,
+	garnishRef,
+	ingredients as i,
+	line,
+	ml,
+	qualitative,
+	unit,
+	units,
+} from './preparation.fixtures';
 
 export type WordingCase = { title: string; drink: PreparationDrink; plan: PreparationPlan };
 
@@ -298,6 +310,81 @@ const countedItemCases: WordingCase[] = [
 	...pinchCases,
 ];
 
+const optionalCases: WordingCase[] = [
+	withRecipe(
+		'optional ingredients after the required ones get a sentence of their own',
+		[{ type: 'add', target: 'mixing', items: [ml(i.gin), ml(i.limeJuice), ml(i.syrup), pinchRef()] }],
+		drink([
+			line(i.gin, exact(60)),
+			line(i.limeJuice, exact(20)),
+			line(i.syrup, exact(10), true),
+			line(i.fleurDeSel, exact(1, units.pinch), true),
+		]),
+	),
+	withRecipe(
+		'a single optional ingredient after a single required one is written in the same sentence',
+		[{ type: 'add', target: 'mixing', items: [ml(i.gin), ml(i.limeJuice)] }],
+		drink([line(i.gin, exact(60)), line(i.limeJuice, exact(20), true)]),
+	),
+	withRecipe(
+		'an optional ingredient comes after the required ones of adds that are written together',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'add', target: 'mixing', items: [ml(i.syrup)] },
+			{ type: 'add', target: 'mixing', items: [ml(i.limeJuice)] },
+		],
+		drink([line(i.gin, exact(60)), line(i.syrup, exact(10), true), line(i.limeJuice, exact(20))]),
+	),
+	withRecipe(
+		'an optional ingredient on its own',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+			{ type: 'add', target: 'mixing', items: [ml(i.syrup)] },
+		],
+		drink([line(i.gin, exact(60)), line(i.syrup, exact(10), true)]),
+	),
+	withRecipe(
+		'an ingredient to taste',
+		[{ type: 'add', target: 'mixing', items: [ml(i.gin), ml(i.syrup)] }],
+		drink([line(i.gin, exact(60)), line(i.syrup, qualitative('to_taste', 10))]),
+	),
+	withRecipe(
+		'an ingredient as needed',
+		[{ type: 'add', target: 'mixing', items: [ml(i.gin), bare(i.limeJuice)] }],
+		drink([line(i.gin, exact(60)), line(i.limeJuice, qualitative('as_needed'))]),
+	),
+	withRecipe(
+		'an optional ingredient to taste',
+		[{ type: 'add', target: 'mixing', items: [ml(i.gin), ml(i.syrup)] }],
+		drink([line(i.gin, exact(60)), line(i.syrup, qualitative('to_taste', 10), true)]),
+	),
+	withRecipe(
+		'topping up',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'top', item: ml(i.tonic) },
+		],
+		drink([line(i.gin, exact(60)), line(i.tonic, qualitative('top_up', 120))]),
+	),
+	withRecipe(
+		'topping up to taste',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'top', item: ml(i.tonic) },
+		],
+		drink([line(i.gin, exact(60)), line(i.tonic, qualitative('to_taste', 30))]),
+	),
+	withRecipe(
+		'topping up with an optional ingredient',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'top', item: ml(i.tonic) },
+		],
+		drink([line(i.gin, exact(60)), line(i.tonic, qualitative('top_up', 120), true)]),
+	),
+];
+
 export const wordingCases: WordingCase[] = [
 	...garnishCases,
 	...strainCases,
@@ -307,4 +394,5 @@ export const wordingCases: WordingCase[] = [
 	...iceCases,
 	...itemCases,
 	...countedItemCases,
+	...optionalCases,
 ];

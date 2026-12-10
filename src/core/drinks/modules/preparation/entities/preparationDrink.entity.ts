@@ -1,4 +1,4 @@
-import { DrinkIngredientAmountTypes } from '@/core/drinks/constants/drink.constants';
+import { DrinkIngredientAmountTypes, DrinkIngredientQualifiers } from '@/core/drinks/constants/drink.constants';
 import { IngredientKinds } from '@/core/drinks/constants/ingredient.constants';
 import { UnitKinds } from '@/core/drinks/constants/unit.constants';
 import { Translations } from '@/core/drinks/types/translations';
@@ -25,9 +25,17 @@ export type PreparationIngredient = {
 	translations: Translations<{ name: string; namePlural?: string; gender?: Gender }>;
 };
 
+/** How much of a line to use when there is no exact amount: top up, to taste or as needed. */
+export type PreparationQualifier = (typeof DrinkIngredientQualifiers)[keyof typeof DrinkIngredientQualifiers];
+
 export type PreparationAmount =
 	| { type: typeof DrinkIngredientAmountTypes.exact; quantity: number; unit: PreparationUnit }
-	| { type: typeof DrinkIngredientAmountTypes.qualitative; quantity?: number; unit?: PreparationUnit }
+	| {
+			type: typeof DrinkIngredientAmountTypes.qualitative;
+			qualifier: PreparationQualifier;
+			quantity?: number;
+			unit?: PreparationUnit;
+	  }
 	| { type: typeof DrinkIngredientAmountTypes.none };
 
 /** What an ingredient line and a garnish line have in common. */

@@ -4,6 +4,7 @@ import {
 	PreparationDrinkGarnish,
 	PreparationDrinkIngredient,
 	PreparationIngredient,
+	PreparationQualifier,
 	PreparationUnit,
 } from '@/core/drinks/modules/preparation/entities/preparationDrink.entity';
 import { RecipeItemRef } from '@/core/drinks/modules/preparation/entities/recipeItemRef.entity';
@@ -31,7 +32,9 @@ export const unit = (
 
 export const units = {
 	ml: unit('ml', ['milliliter', 'milliliters'], ['mililitro', 'mililitros'], 'masculine', 'volume'),
-	leaf: unit('leaf', ['leaf', 'leaves'], ['folha', 'folhas'], 'feminine', 'count', { ingredientFirstInEnglish: true }),
+	leaf: unit('leaf', ['leaf', 'leaves'], ['folha', 'folhas'], 'feminine', 'count', {
+		ingredientFirstInEnglish: true,
+	}),
 	bean: unit('bean', ['bean', 'beans'], ['grão', 'grãos'], 'masculine', 'count', { ingredientFirstInEnglish: true }),
 	// Written as the ingredient itself ("a cherry", "2 limes").
 	piece: unit('unit', ['unit', 'units'], ['unidade', 'unidades'], 'feminine', 'count', { useIngredientName: true }),
@@ -92,6 +95,15 @@ export const exact = (quantity: number, measuredIn: PreparationUnit = units.ml):
 	unit: measuredIn,
 });
 export const noAmount: PreparationAmount = { type: 'none' };
+export const qualitative = (
+	qualifier: PreparationQualifier,
+	quantity?: number,
+	measuredIn: PreparationUnit = units.ml,
+): PreparationAmount => ({
+	type: 'qualitative',
+	qualifier,
+	...(quantity !== undefined && { quantity, unit: measuredIn }),
+});
 
 export const line = (
 	item: PreparationIngredient,

@@ -16,8 +16,11 @@ export type ActionDefinition<Type extends PreparationActionType> = {
 	type: Type;
 	/** Validates the action against the simulated state, updates the state and emits events. Never throws. */
 	analyze(action: PreparationActionOf<Type>, context: AnalysisContext, actionIndex: number): void;
-	/** Writes one event as a sentence (with its final period) in the language of the context. */
-	render(event: PreparationEventOf<Type>, context: RenderContext): string;
+	/**
+	 * Writes one event as a sentence (with its final period) in the language of the context. An event that
+	 * needs more than one sentence returns them in order.
+	 */
+	render(event: PreparationEventOf<Type>, context: RenderContext): string | string[];
 	/**
 	 * Optional. Folds an event into the previous one of the same type when they read better as a single
 	 * sentence. Returns undefined when they cannot be folded.

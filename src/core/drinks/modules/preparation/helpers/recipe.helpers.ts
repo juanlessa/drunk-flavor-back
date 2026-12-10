@@ -1,5 +1,6 @@
 import { RecipeItemRef } from '@/core/drinks/modules/preparation/entities/recipeItemRef.entity';
 import {
+	PreparationQualifier,
 	PreparationRecipeItem,
 	PreparationUnit,
 } from '@/core/drinks/modules/preparation/entities/preparationDrink.entity';
@@ -24,6 +25,10 @@ export const getItemUnit = ({ amount }: PreparationRecipeItem): PreparationUnit 
 /** The quantity of a line, if it has one. */
 export const getItemQuantity = ({ amount }: PreparationRecipeItem): number | undefined =>
 	'quantity' in amount ? amount.quantity : undefined;
+
+/** The qualifier of a line ("to taste"), if its amount is qualitative. */
+export const getItemQualifier = ({ amount }: PreparationRecipeItem): PreparationQualifier | undefined =>
+	'qualifier' in amount ? amount.qualifier : undefined;
 
 /** The key of a line, built from the line itself. */
 export const getItemKey = (item: PreparationRecipeItem): string =>
