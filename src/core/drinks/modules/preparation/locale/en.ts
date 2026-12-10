@@ -56,6 +56,7 @@ export const en: PreparationLocale = {
 	adverbs: { gentle: 'gently', normal: '', vigorous: 'vigorously' },
 	muddleAdverbs: { gentle: 'gently', normal: '', vigorous: 'firmly' },
 	qualifiers: { top_up: '', to_taste: 'to taste', as_needed: 'as needed' },
+	sequence: ', then ',
 	ifDesired: 'if desired',
 	and: 'and',
 	ref,

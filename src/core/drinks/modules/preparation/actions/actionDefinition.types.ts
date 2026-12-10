@@ -4,6 +4,7 @@ import {
 	PreparationActionType,
 } from '@/core/drinks/modules/preparation/entities/preparationAction.entity';
 import { PreparationEventOf } from '@/core/drinks/modules/preparation/entities/preparationEvent.entity';
+import { Clause } from '@/core/drinks/modules/preparation/renderer/clause.types';
 import { RenderContext } from '@/core/drinks/modules/preparation/renderer/renderContext';
 
 /**
@@ -17,10 +18,11 @@ export type ActionDefinition<Type extends PreparationActionType> = {
 	/** Validates the action against the simulated state, updates the state and emits events. Never throws. */
 	analyze(action: PreparationActionOf<Type>, context: AnalysisContext, actionIndex: number): void;
 	/**
-	 * Writes one event as a sentence (with its final period) in the language of the context. An event that
-	 * needs more than one sentence returns them in order.
+	 * Writes one event as clauses in the language of the context. The clauses become sentences later, possibly
+	 * together with those of the events next to it. An event that needs more than one sentence marks where
+	 * each one starts (`breaksSentence`).
 	 */
-	render(event: PreparationEventOf<Type>, context: RenderContext): string | string[];
+	clauses(event: PreparationEventOf<Type>, context: RenderContext): Clause[];
 	/**
 	 * Optional. Folds an event into the previous one of the same type when they read better as a single
 	 * sentence. Returns undefined when they cannot be folded.

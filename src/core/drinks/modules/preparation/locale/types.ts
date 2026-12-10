@@ -37,6 +37,8 @@ export type PreparationLocale = {
 	 * "top up with" needs nothing more for a `top_up` line.
 	 */
 	qualifiers: Record<PreparationQualifier, string>;
+	/** Joins two clauses of one sentence ("add the rum, then add the ice"). */
+	sequence: string;
 	/** Written after the items a drink does not need ("if desired"). */
 	ifDesired: string;
 	/** Joins a required item to an optional one written in the same sentence ("and"). */

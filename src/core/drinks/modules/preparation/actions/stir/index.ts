@@ -7,5 +7,5 @@ export type { StirAction, StirEvent } from './stir.types';
 export const stirDefinition: ActionDefinition<'stir'> = {
 	type: 'stir',
 	analyze: analyzeStir,
-	render: renderStir,
+	clauses: renderStir,
 };

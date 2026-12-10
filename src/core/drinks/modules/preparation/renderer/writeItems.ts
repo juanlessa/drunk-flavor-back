@@ -1,18 +1,28 @@
+import { DrinkIngredientQualifiers } from '@/core/drinks/constants/drink.constants';
+import { PreparationQualifier } from '@/core/drinks/modules/preparation/entities/preparationDrink.entity';
 import { UsedItem } from '@/core/drinks/modules/preparation/entities/usedItem.entity';
 import { getItemQualifier } from '@/core/drinks/modules/preparation/helpers/recipe.helpers';
 import { words } from '@/core/drinks/modules/preparation/helpers/sentence.helpers';
 import { ArticleKind } from '@/core/drinks/modules/preparation/locale/types';
 import { RenderContext } from './renderContext';
 
-type ItemGroup = { items: string[]; qualifier: string; optional: boolean };
+/**
+ * Items that read the same way ("to taste", "if desired") are written together. `qualifier` is the one that
+ * adds words to the item: a `top_up` line needs none, the verb already says it. Groups are told apart by the
+ * qualifier itself, never by its wording, so they are the same in every language.
+ */
+type ItemGroup = { items: string[]; qualifier?: PreparationQualifier; optional: boolean };
 
-/** Items that read the same way ("to taste", "if desired") are written together. */
-const groupItems = (items: UsedItem[], { locale, formatItem }: RenderContext, kind: ArticleKind): ItemGroup[] => {
+const getWrittenQualifier = (used: UsedItem): PreparationQualifier | undefined => {
+	const qualifier = getItemQualifier(used.item);
+	return qualifier === DrinkIngredientQualifiers.topUp ? undefined : qualifier;
+};
+
+const groupItems = (items: UsedItem[], { formatItem }: RenderContext, kind: ArticleKind): ItemGroup[] => {
 	const groups = new Map<string, ItemGroup>();
 	for (const used of items) {
-		const qualifierKey = getItemQualifier(used.item);
-		const qualifier = qualifierKey ? locale.qualifiers[qualifierKey] : '';
-		const key = `${used.optional}|${qualifier}`;
+		const qualifier = getWrittenQualifier(used);
+		const key = `${used.optional}|${qualifier ?? ''}`;
 		const group = groups.get(key) ?? { items: [], qualifier, optional: used.optional };
 		group.items.push(formatItem(used, kind));
 		groups.set(key, group);
@@ -36,13 +46,13 @@ export const writeItems = (items: UsedItem[], context: RenderContext, kind: Arti
 	const [first, second, ...rest] = groups;
 
 	const isSingle = (group: ItemGroup | undefined): group is ItemGroup =>
-		group !== undefined && group.items.length === 1 && group.qualifier === '';
+		group !== undefined && group.items.length === 1 && group.qualifier === undefined;
 	if (rest.length === 0 && isSingle(first) && isSingle(second) && !first.optional && second.optional) {
 		return [`${first.items[0]} ${locale.and}, ${locale.ifDesired}, ${second.items[0]}`];
 	}
 
 	return groups.map(({ items: written, qualifier, optional }) => {
-		const phrase = words(locale.list(written), qualifier);
+		const phrase = words(locale.list(written), qualifier && locale.qualifiers[qualifier]);
 		return optional ? `${phrase}, ${locale.ifDesired}` : phrase;
 	});
 };

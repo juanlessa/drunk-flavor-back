@@ -7,5 +7,5 @@ export type { StrainAction, StrainEvent } from './strain.types';
 export const strainDefinition: ActionDefinition<'strain'> = {
 	type: 'strain',
 	analyze: analyzeStrain,
-	render: renderStrain,
+	clauses: renderStrain,
 };

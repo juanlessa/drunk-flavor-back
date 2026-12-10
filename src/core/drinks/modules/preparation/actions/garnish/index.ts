@@ -7,6 +7,6 @@ export type { GarnishAction, GarnishEvent } from './garnish.types';
 export const garnishDefinition: ActionDefinition<'garnish'> = {
 	type: 'garnish',
 	analyze: analyzeGarnish,
-	render: renderGarnish,
+	clauses: renderGarnish,
 	merge: mergeGarnish,
 };

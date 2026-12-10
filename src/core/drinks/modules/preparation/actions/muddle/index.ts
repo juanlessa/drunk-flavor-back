@@ -7,5 +7,5 @@ export type { MuddleAction, MuddleEvent } from './muddle.types';
 export const muddleDefinition: ActionDefinition<'muddle'> = {
 	type: 'muddle',
 	analyze: analyzeMuddle,
-	render: renderMuddle,
+	clauses: renderMuddle,
 };

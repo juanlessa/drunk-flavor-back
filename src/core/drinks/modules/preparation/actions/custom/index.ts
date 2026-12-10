@@ -7,5 +7,5 @@ export type { CustomAction, CustomEvent } from './custom.types';
 export const customDefinition: ActionDefinition<'custom'> = {
 	type: 'custom',
 	analyze: analyzeCustom,
-	render: renderCustom,
+	clauses: renderCustom,
 };

@@ -7,6 +7,6 @@ export type { AddAction, AddEvent } from './add.types';
 export const addDefinition: ActionDefinition<'add'> = {
 	type: 'add',
 	analyze: analyzeAdd,
-	render: renderAdd,
+	clauses: renderAdd,
 	merge: mergeAdd,
 };

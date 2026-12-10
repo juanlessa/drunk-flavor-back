@@ -7,5 +7,5 @@ export type { AddIceAction, AddIceEvent } from './addIce.types';
 export const addIceDefinition: ActionDefinition<'add_ice'> = {
 	type: 'add_ice',
 	analyze: analyzeAddIce,
-	render: renderAddIce,
+	clauses: renderAddIce,
 };

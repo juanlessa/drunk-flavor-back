@@ -7,5 +7,5 @@ export type { ShakeAction, ShakeEvent } from './shake.types';
 export const shakeDefinition: ActionDefinition<'shake'> = {
 	type: 'shake',
 	analyze: analyzeShake,
-	render: renderShake,
+	clauses: renderShake,
 };

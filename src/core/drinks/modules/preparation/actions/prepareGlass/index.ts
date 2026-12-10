@@ -7,5 +7,5 @@ export type { PrepareGlassAction, PrepareGlassEvent } from './prepareGlass.types
 export const prepareGlassDefinition: ActionDefinition<'prepare_glass'> = {
 	type: 'prepare_glass',
 	analyze: analyzePrepareGlass,
-	render: renderPrepareGlass,
+	clauses: renderPrepareGlass,
 };
