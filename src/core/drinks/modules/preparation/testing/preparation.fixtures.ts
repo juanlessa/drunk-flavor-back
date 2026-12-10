@@ -7,6 +7,7 @@ import {
 	PreparationQualifier,
 	PreparationUnit,
 } from '@/core/drinks/modules/preparation/entities/preparationDrink.entity';
+import { UnitDisplay } from '@/core/drinks/modules/preparation/types/technique.types';
 import { RecipeItemRef } from '@/core/drinks/modules/preparation/entities/recipeItemRef.entity';
 import { Gender } from '@/shared/types/gender.types';
 
@@ -132,10 +133,10 @@ export const bare = (item: PreparationIngredient): RecipeItemRef => ({ list: 'in
 export const garnishRef = (
 	item: PreparationIngredient,
 	measuredIn?: PreparationUnit,
-	withUnit = false,
+	unitDisplay?: UnitDisplay,
 ): RecipeItemRef => ({
 	list: 'garnishes',
 	ingredientId: item.id,
 	...(measuredIn && { unitId: measuredIn.id }),
-	...(withUnit && { withUnit }),
+	...(unitDisplay && { unitDisplay }),
 });

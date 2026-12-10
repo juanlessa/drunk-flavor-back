@@ -54,7 +54,7 @@ const garnishCases = garnishStyles.map((style) =>
 		`garnish style ${style ?? 'default'}`,
 		[
 			{ type: 'add', target: 'mixing', items: [ml(i.whisky)] },
-			{ type: 'garnish', items: [garnishRef(i.orange, units.twist, true)], ...(style && { style }) },
+			{ type: 'garnish', items: [garnishRef(i.orange, units.twist)], ...(style && { style }) },
 		],
 		twistRecipe,
 	),
@@ -212,8 +212,8 @@ const itemCases: WordingCase[] = [
 		'consecutive garnishes of the same style are written as one sentence',
 		[
 			{ type: 'add', target: 'mixing', items: [ml(i.gin), ml(i.syrup), ml(i.limeJuice)] },
-			{ type: 'garnish', items: [garnishRef(i.mint, units.sprig, true)] },
-			{ type: 'garnish', items: [garnishRef(i.lime, units.wedge, true)] },
+			{ type: 'garnish', items: [garnishRef(i.mint, units.sprig)] },
+			{ type: 'garnish', items: [garnishRef(i.lime, units.wedge)] },
 		],
 		mergeRecipe,
 	),
@@ -221,8 +221,8 @@ const itemCases: WordingCase[] = [
 		'garnishes of different styles stay apart',
 		[
 			{ type: 'add', target: 'mixing', items: [ml(i.gin), ml(i.syrup), ml(i.limeJuice)] },
-			{ type: 'garnish', items: [garnishRef(i.mint, units.sprig, true)], style: 'float' },
-			{ type: 'garnish', items: [garnishRef(i.lime, units.wedge, true)], style: 'skewer' },
+			{ type: 'garnish', items: [garnishRef(i.mint, units.sprig)], style: 'float' },
+			{ type: 'garnish', items: [garnishRef(i.lime, units.wedge)], style: 'skewer' },
 		],
 		mergeRecipe,
 	),
@@ -230,7 +230,7 @@ const itemCases: WordingCase[] = [
 		'a unit is named only when asked, and takes the plural of the quantity',
 		[
 			{ type: 'add', target: 'mixing', items: [ml(i.gin), ml(i.syrup), ml(i.limeJuice)] },
-			{ type: 'garnish', items: [garnishRef(i.lime, units.wedge, true), garnishRef(i.mint, units.sprig)] },
+			{ type: 'garnish', items: [garnishRef(i.lime, units.wedge), garnishRef(i.mint, units.sprig, 'hide')] },
 		],
 		drink(
 			[line(i.gin, exact(60)), line(i.syrup, exact(10)), line(i.limeJuice, exact(20))],
@@ -241,7 +241,7 @@ const itemCases: WordingCase[] = [
 		'the english article is "an" before a vowel',
 		[
 			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
-			{ type: 'garnish', items: [garnishRef(i.orange, ounce, true)] },
+			{ type: 'garnish', items: [garnishRef(i.orange, ounce, 'show')] },
 		],
 		drink([line(i.gin, exact(60))], [garnishLine(i.orange, exact(1, ounce))]),
 	),
@@ -251,7 +251,6 @@ const pinchRef = (): RecipeItemRef => ({
 	list: 'ingredients',
 	ingredientId: i.fleurDeSel.id,
 	unitId: units.pinch.id,
-	withUnit: true,
 });
 const pinchCases: WordingCase[] = [1, 2].map((quantity) =>
 	withRecipe(
@@ -266,7 +265,7 @@ const countedItemCases: WordingCase[] = [
 		'a unit that follows the ingredient in english, singular',
 		[
 			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
-			{ type: 'garnish', items: [garnishRef(i.coffee, units.bean, true)] },
+			{ type: 'garnish', items: [garnishRef(i.coffee, units.bean)] },
 		],
 		drink([line(i.gin, exact(60))], [garnishLine(i.coffee, exact(1, units.bean))]),
 	),
@@ -274,7 +273,7 @@ const countedItemCases: WordingCase[] = [
 		'a unit that follows the ingredient in english, plural',
 		[
 			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
-			{ type: 'garnish', items: [garnishRef(i.coffee, units.bean, true)] },
+			{ type: 'garnish', items: [garnishRef(i.coffee, units.bean)] },
 		],
 		drink([line(i.gin, exact(60))], [garnishLine(i.coffee, exact(3, units.bean))]),
 	),
@@ -282,7 +281,7 @@ const countedItemCases: WordingCase[] = [
 		'a unit that follows the ingredient takes "an" before a vowel',
 		[
 			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
-			{ type: 'garnish', items: [garnishRef(i.orange, units.leaf, true)] },
+			{ type: 'garnish', items: [garnishRef(i.orange, units.leaf)] },
 		],
 		drink([line(i.gin, exact(60))], [garnishLine(i.orange, exact(1, units.leaf))]),
 	),
@@ -385,6 +384,42 @@ const optionalCases: WordingCase[] = [
 	),
 ];
 
+const rimRecipe = drink([line(i.gin, exact(60))], [garnishLine(i.salt, exact(1, units.pinch))]);
+const unitDisplayCases: WordingCase[] = [
+	withRecipe(
+		'a measure is not named, a count is',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'garnish', items: [garnishRef(i.lime, units.wedge)] },
+		],
+		drink([line(i.gin, exact(60))], [garnishLine(i.lime, exact(2, units.wedge))]),
+	),
+	withRecipe(
+		'a counted unit is left out when hidden',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'garnish', items: [garnishRef(i.lime, units.wedge, 'hide')] },
+		],
+		drink([line(i.gin, exact(60))], [garnishLine(i.lime, exact(2, units.wedge))]),
+	),
+	withRecipe(
+		'rimming a glass does not name a counted unit on its own',
+		[
+			{ type: 'prepare_glass', mode: 'rim', item: garnishRef(i.salt, units.pinch) },
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+		],
+		rimRecipe,
+	),
+	withRecipe(
+		'rimming a glass names a counted unit when shown',
+		[
+			{ type: 'prepare_glass', mode: 'rim', item: garnishRef(i.salt, units.pinch, 'show') },
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+		],
+		rimRecipe,
+	),
+];
+
 export const wordingCases: WordingCase[] = [
 	...garnishCases,
 	...strainCases,
@@ -395,4 +430,5 @@ export const wordingCases: WordingCase[] = [
 	...itemCases,
 	...countedItemCases,
 	...optionalCases,
+	...unitDisplayCases,
 ];

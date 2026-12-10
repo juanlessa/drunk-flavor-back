@@ -19,7 +19,7 @@ export const IssueCodes = {
 	invalidItemList: 'invalid_item_list',
 	unknownItem: 'unknown_item',
 	duplicateItemUse: 'duplicate_item_use',
-	withUnitWithoutUnit: 'with_unit_without_unit',
+	showUnitWithoutUnit: 'show_unit_without_unit',
 	unusedRequiredIngredient: 'unused_required_ingredient',
 	unusedGarnish: 'unused_garnish',
 

@@ -14,7 +14,7 @@ const PREPARATION_ISSUE_LOCALE_KEYS = {
 	invalid_item_list: 'apiResponses.drinks.preparation.invalidItemList',
 	unknown_item: 'apiResponses.drinks.preparation.unknownItem',
 	duplicate_item_use: 'apiResponses.drinks.preparation.duplicateItemUse',
-	with_unit_without_unit: 'apiResponses.drinks.preparation.withUnitWithoutUnit',
+	show_unit_without_unit: 'apiResponses.drinks.preparation.showUnitWithoutUnit',
 	unused_required_ingredient: 'apiResponses.drinks.preparation.unusedRequiredIngredient',
 	unused_garnish: 'apiResponses.drinks.preparation.unusedGarnish',
 	glass_prepared_late: 'apiResponses.drinks.preparation.glassPreparedLate',

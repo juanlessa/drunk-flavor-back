@@ -249,7 +249,7 @@ describe('Drink domain persistence mappers', () => {
 				{
 					type: 'add',
 					target: 'mixing',
-					items: [{ list: 'ingredients', ingredientId: 'gin', unitId: 'ml', withUnit: true }],
+					items: [{ list: 'ingredients', ingredientId: 'gin', unitId: 'ml', unitDisplay: 'show' }],
 				},
 				{ type: 'strain', kind: 'single', overIce: true },
 			],
@@ -265,7 +265,7 @@ describe('Drink domain persistence mappers', () => {
 				{
 					type: 'add',
 					target: 'mixing',
-					items: [{ list: 'ingredients', ingredient_id: 'gin', unit_id: 'ml', with_unit: true }],
+					items: [{ list: 'ingredients', ingredient_id: 'gin', unit_id: 'ml', unit_display: 'show' }],
 				},
 				{ type: 'strain', kind: 'single', over_ice: true },
 			],

@@ -33,7 +33,7 @@ const isPlural = (quantity: number, locale: PreparationLocale): boolean =>
  * By default the item is its name with an article ("a vodka"). A counted item reads differently:
  * - a unit that stands for the ingredient itself ("useIngredientName") is written as the ingredient, in the
  *   number of the quantity ("a cherry", "cherries");
- * - when the action asks for the unit ("withUnit") the unit takes over and agrees in number with the quantity
+ * - when the unit is to be named (`UsedItem.withUnit`) the unit takes over and agrees in number with the quantity
  *   ("a wedge of lime", "wedges of lime"). A unit that follows the ingredient in this language
  *   ("ingredientFirst") is written after its name ("a coffee bean", "basil leaves").
  *

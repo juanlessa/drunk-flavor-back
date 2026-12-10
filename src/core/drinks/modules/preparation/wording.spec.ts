@@ -95,8 +95,8 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 		warnings: [],
 	},
 	'muddle gentle': {
-		en: 'In a shaker, add mint. Muddle gently. Add gin. Strain the mixture into a coupe glass.',
-		pt: 'Em uma coqueteleira, adicione a hortelã. Macere gentilmente. Adicione o gin. Coe a mistura para dentro de uma taça coupe.',
+		en: 'In a shaker, add mint leaves. Muddle gently. Add gin. Strain the mixture into a coupe glass.',
+		pt: 'Em uma coqueteleira, adicione folhas de hortelã. Macere gentilmente. Adicione o gin. Coe a mistura para dentro de uma taça coupe.',
 		warnings: [],
 	},
 	'shake normal': {
@@ -105,8 +105,8 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 		warnings: [],
 	},
 	'muddle normal': {
-		en: 'In a shaker, add mint. Muddle. Add gin. Strain the mixture into a coupe glass.',
-		pt: 'Em uma coqueteleira, adicione a hortelã. Macere. Adicione o gin. Coe a mistura para dentro de uma taça coupe.',
+		en: 'In a shaker, add mint leaves. Muddle. Add gin. Strain the mixture into a coupe glass.',
+		pt: 'Em uma coqueteleira, adicione folhas de hortelã. Macere. Adicione o gin. Coe a mistura para dentro de uma taça coupe.',
 		warnings: [],
 	},
 	'shake vigorous': {
@@ -115,8 +115,8 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 		warnings: [],
 	},
 	'muddle vigorous': {
-		en: 'In a shaker, add mint. Muddle firmly. Add gin. Strain the mixture into a coupe glass.',
-		pt: 'Em uma coqueteleira, adicione a hortelã. Macere com firmeza. Adicione o gin. Coe a mistura para dentro de uma taça coupe.',
+		en: 'In a shaker, add mint leaves. Muddle firmly. Add gin. Strain the mixture into a coupe glass.',
+		pt: 'Em uma coqueteleira, adicione folhas de hortelã. Macere com firmeza. Adicione o gin. Coe a mistura para dentro de uma taça coupe.',
 		warnings: [],
 	},
 	'shake for one second': {
@@ -297,6 +297,26 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 	'topping up with an optional ingredient': {
 		en: 'In a rocks glass, add gin. Top up with tonic water, if desired.',
 		pt: 'Em um copo baixo, adicione o gin. Complete com a água tônica, se desejar.',
+		warnings: [],
+	},
+	'a measure is not named, a count is': {
+		en: 'In a rocks glass, add gin. Garnish with wedges of lime.',
+		pt: 'Em um copo baixo, adicione o gin. Decore com gomos de limão.',
+		warnings: [],
+	},
+	'a counted unit is left out when hidden': {
+		en: 'In a rocks glass, add gin. Garnish with lime.',
+		pt: 'Em um copo baixo, adicione o gin. Decore com limão.',
+		warnings: [],
+	},
+	'rimming a glass does not name a counted unit on its own': {
+		en: 'Rim a rocks glass with salt. In the rocks glass, add gin.',
+		pt: 'Passe o sal na borda de um copo baixo. No copo baixo, adicione o gin.',
+		warnings: [],
+	},
+	'rimming a glass names a counted unit when shown': {
+		en: 'Rim a rocks glass with a pinch of salt. In the rocks glass, add gin.',
+		pt: 'Passe uma pitada de sal na borda de um copo baixo. No copo baixo, adicione o gin.',
 		warnings: [],
 	},
 };

@@ -1,10 +1,12 @@
+import { UnitKinds } from '@/core/drinks/constants/unit.constants';
+import { UnitDisplays } from '@/core/drinks/modules/preparation/constants/technique.constants';
 import { RecipeItemRef } from '@/core/drinks/modules/preparation/entities/recipeItemRef.entity';
 import {
 	PreparationQualifier,
 	PreparationRecipeItem,
 	PreparationUnit,
 } from '@/core/drinks/modules/preparation/entities/preparationDrink.entity';
-import { RecipeList } from '@/core/drinks/modules/preparation/types/technique.types';
+import { RecipeList, UnitDisplay } from '@/core/drinks/modules/preparation/types/technique.types';
 
 const NO_UNIT = 'none';
 
@@ -41,10 +43,28 @@ export const getUsageKey = (list: RecipeList, key: string): string => `${list}|$
 export const toRecipeItemRef = (
 	list: RecipeList,
 	item: PreparationRecipeItem,
-	options: { withUnit?: boolean } = {},
+	options: { unitDisplay?: UnitDisplay } = {},
 ): RecipeItemRef => ({
 	list,
 	ingredientId: item.ingredient.id,
 	unitId: getItemUnit(item)?.id,
-	...(options.withUnit ? { withUnit: true } : {}),
+	...(options.unitDisplay ? { unitDisplay: options.unitDisplay } : {}),
 });
+
+/** The units that count things ("a wedge", "two leaves", "a pinch"), as opposed to measures ("60 ml"). */
+const COUNTED_UNIT_KINDS: readonly string[] = [UnitKinds.count, UnitKinds.informal];
+
+/**
+ * Whether the text names the unit of a line. `auto` names counted units only, because a count changes what
+ * the item is ("leaves" or "sprigs" of mint) while a measure is already in the ingredient list.
+ * `autoNamesCountedUnits` is false where even a counted unit reads wrong, such as rimming a glass.
+ */
+export const shouldShowUnit = (
+	display: UnitDisplay,
+	unit: PreparationUnit | undefined,
+	autoNamesCountedUnits = true,
+): boolean => {
+	if (!unit || display === UnitDisplays.hide) return false;
+	if (display === UnitDisplays.show) return true;
+	return autoNamesCountedUnits && COUNTED_UNIT_KINDS.includes(unit.kind);
+};

@@ -5,6 +5,7 @@ import {
 	RecipeLists,
 	RimCoverages,
 	StrainKinds,
+	UnitDisplays,
 } from '@/core/drinks/modules/preparation/constants/technique.constants';
 import { VesselRoles } from '@/core/drinks/modules/preparation/constants/vessel.constants';
 import { LocaleKey } from '@/shared/types/locale.types';
@@ -43,6 +44,9 @@ export const durationValidation = z
 	.int({ error: 'apiResponses.drinks.preparation.invalidDuration' satisfies LocaleKey })
 	.positive({ error: 'apiResponses.drinks.preparation.invalidDuration' satisfies LocaleKey });
 
+export const unitDisplayValidation = z.enum(UnitDisplays, {
+	error: 'apiResponses.drinks.preparation.invalidUnitDisplay' satisfies LocaleKey,
+});
 export const flagValidation = z.boolean({ error: 'apiResponses.drinks.preparation.invalidFlag' satisfies LocaleKey });
 
 const invalidItemRef = 'apiResponses.drinks.preparation.invalidItemRef' satisfies LocaleKey;
@@ -53,7 +57,7 @@ export const recipeItemRefValidation = z.object(
 		list: z.enum(RecipeLists, { error: invalidItemRef }),
 		ingredientId: z.string({ error: invalidItemRef }).trim().min(1, { error: invalidItemRef }),
 		unitId: z.string({ error: invalidItemRef }).trim().min(1, { error: invalidItemRef }).optional(),
-		withUnit: flagValidation.optional(),
+		unitDisplay: unitDisplayValidation.optional(),
 	},
 	{ error: invalidItemRef },
 );

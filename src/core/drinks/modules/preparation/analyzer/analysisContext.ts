@@ -1,5 +1,5 @@
 import { IssueCodes, IssueSeverities } from '@/core/drinks/modules/preparation/constants/issue.constants';
-import { RecipeLists } from '@/core/drinks/modules/preparation/constants/technique.constants';
+import { RecipeLists, UnitDisplays } from '@/core/drinks/modules/preparation/constants/technique.constants';
 import { MixingVessels, VesselRoles } from '@/core/drinks/modules/preparation/constants/vessel.constants';
 import {
 	PreparationDrink,
@@ -15,6 +15,7 @@ import {
 	getItemUnit,
 	getRecipeItemKey,
 	getUsageKey,
+	shouldShowUnit,
 } from '@/core/drinks/modules/preparation/helpers/recipe.helpers';
 import { IssueCode, IssueParams } from '@/core/drinks/modules/preparation/types/issue.types';
 import { RecipeList } from '@/core/drinks/modules/preparation/types/technique.types';
@@ -42,8 +43,16 @@ export type AnalysisContext = {
 	/**
 	 * Resolves a reference, enforcing the lists the action may take from and that each line is used
 	 * only once. Reports the problem and returns undefined when the reference is not usable.
+	 *
+	 * The unit is named according to the reference (see `shouldShowUnit`); an action that never names counted
+	 * units on their own passes `autoNamesCountedUnits: false`.
 	 */
-	useItem(ref: RecipeItemRef, allowed: RecipeList[], actionIndex: number): UsedItem | undefined;
+	useItem(
+		ref: RecipeItemRef,
+		allowed: RecipeList[],
+		actionIndex: number,
+		options?: { autoNamesCountedUnits?: boolean },
+	): UsedItem | undefined;
 	isUsed(list: RecipeList, item: PreparationRecipeItem): boolean;
 };
 
@@ -93,7 +102,7 @@ export const createAnalysisContext = (
 
 		resolveVessel: (role) => (role === VesselRoles.mixing ? plan.mixingVessel : MixingVessels.servingGlass),
 
-		useItem: (ref, allowed, actionIndex) => {
+		useItem: (ref, allowed, actionIndex, options) => {
 			if (!allowed.includes(ref.list)) {
 				error(IssueCodes.invalidItemList, actionIndex, { list: ref.list });
 				return undefined;
@@ -114,11 +123,12 @@ export const createAnalysisContext = (
 			used.add(usageKey);
 
 			const { item, optional } = line;
-			const hasUnit = getItemUnit(item) !== undefined;
-			if (ref.withUnit && !hasUnit) {
-				warn(IssueCodes.withUnitWithoutUnit, actionIndex, { ingredientId: ref.ingredientId });
+			const unit = getItemUnit(item);
+			const display = ref.unitDisplay ?? UnitDisplays.auto;
+			if (display === UnitDisplays.show && !unit) {
+				warn(IssueCodes.showUnitWithoutUnit, actionIndex, { ingredientId: ref.ingredientId });
 			}
-			return { item, withUnit: (ref.withUnit ?? false) && hasUnit, optional };
+			return { item, withUnit: shouldShowUnit(display, unit, options?.autoNamesCountedUnits), optional };
 		},
 
 		isUsed: (list, item) => used.has(getUsageKey(list, getItemKey(item))),

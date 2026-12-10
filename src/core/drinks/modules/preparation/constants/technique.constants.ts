@@ -36,6 +36,16 @@ export const GarnishStyles = {
 	sprinkle: 'sprinkle',
 } as const;
 
+/**
+ * Whether the text names the unit of a recipe line ("a wedge of lime") or only the ingredient ("lime").
+ * `auto` names counted units (wedges, leaves, pinches) and leaves out measures (milliliters, grams), which the
+ * ingredient list already shows.
+ */
+export const UnitDisplays = {
+	auto: 'auto',
+	show: 'show',
+	hide: 'hide',
+} as const;
 /** What `prepare_glass` does to the serving glass. */
 export const GlassPreparationModes = {
 	chill: 'chill',

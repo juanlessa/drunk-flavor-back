@@ -63,7 +63,7 @@ const buildPlan = (): PreparationPlan => ({
 		{
 			type: 'add',
 			target: 'mixing',
-			items: [{ list: 'ingredients', ingredientId: 'gin', unitId: 'ml', withUnit: true }],
+			items: [{ list: 'ingredients', ingredientId: 'gin', unitId: 'ml', unitDisplay: 'show' }],
 		},
 		{ type: 'add_ice', target: 'mixing', kind: 'large_cube' },
 		{ type: 'strain', kind: 'double', to: 'serving', overIce: true },
@@ -606,7 +606,7 @@ describe('DrinksRepository (integration)', () => {
 				serving_glass: 'nick_and_nora',
 				actions: [
 					{ item: { ingredient_id: 'salt' } },
-					{ items: [{ ingredient_id: 'gin', unit_id: 'ml', with_unit: true }] },
+					{ items: [{ ingredient_id: 'gin', unit_id: 'ml', unit_display: 'show' }] },
 					{ kind: 'large_cube' },
 					{ over_ice: true },
 					{ items: [{ ingredient_id: 'cherry' }] },

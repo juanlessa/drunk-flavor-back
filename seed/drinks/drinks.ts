@@ -32,7 +32,8 @@ type SeedRef = {
 	list: 'ingredients' | 'garnishes';
 	ingredient: string;
 	unit?: string;
-	withUnit?: boolean;
+	/** Defaults to `auto`: units that count things are named in the method, measures are not. */
+	unitDisplay?: 'auto' | 'show' | 'hide';
 };
 
 /** The preparation plan with every reference to a recipe line written as a `SeedRef`. */
@@ -62,11 +63,11 @@ const none: SeedNoneAmount = { type: DrinkIngredientAmountTypes.none };
 
 // Plan helpers: the recipe lines of these drinks are measured in milliliters unless said otherwise.
 const ml = (ingredient: string): SeedRef => ({ list: 'ingredients', ingredient, unit: 'milliliter' });
-const leaves = (ingredient: string): SeedRef => ({ list: 'ingredients', ingredient, unit: 'leaf', withUnit: true });
+const leaves = (ingredient: string): SeedRef => ({ list: 'ingredients', ingredient, unit: 'leaf' });
 const garnish = (ingredient: string, unit?: string): SeedRef => ({
 	list: 'garnishes',
 	ingredient,
-	...(unit === undefined ? {} : { unit, withUnit: true }),
+	...(unit === undefined ? {} : { unit }),
 });
 
 const SHAKE_SECONDS = 15;
@@ -305,7 +306,7 @@ const resolvePlanRefs = (value: unknown): unknown => {
 			list: value.list,
 			ingredientId: resolveIngredientId(value.ingredient),
 			...(value.unit === undefined ? {} : { unitId: resolveUnitId(value.unit) }),
-			...(value.withUnit === undefined ? {} : { withUnit: value.withUnit }),
+			...(value.unitDisplay === undefined ? {} : { unitDisplay: value.unitDisplay }),
 		};
 	}
 	if (Array.isArray(value)) return value.map(resolvePlanRefs);

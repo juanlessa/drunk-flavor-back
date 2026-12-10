@@ -88,14 +88,14 @@ const issueCases: IssueCase[] = [
 		params: { ingredientId: 'gin' },
 	},
 	{
-		code: IssueCodes.withUnitWithoutUnit,
+		code: IssueCodes.showUnitWithoutUnit,
 		severity: 'warning',
 		plan: plan([
 			addGin,
 			iceInMixing,
 			{ type: 'shake' },
 			strain,
-			{ type: 'garnish', items: [garnishRef(i.cherry, undefined, true)] },
+			{ type: 'garnish', items: [garnishRef(i.cherry, undefined, 'show')] },
 		]),
 		actionIndex: 4,
 		params: { ingredientId: 'cherry' },

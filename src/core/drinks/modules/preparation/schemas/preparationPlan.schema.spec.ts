@@ -198,12 +198,20 @@ describe('preparationPlanValidation', () => {
 			]);
 		});
 
-		it('rejects withUnit written as text', () => {
-			expect(issuesOf(action({ type: 'top', item: { ...item, withUnit: 'yes' } }))).toEqual([
-				{ path: ['actions', 0, 'item', 'withUnit'], message: `${prefix}.invalidFlag` },
+		it('rejects a unit display that does not exist', () => {
+			expect(issuesOf(action({ type: 'top', item: { ...item, unitDisplay: 'yes' } }))).toEqual([
+				{ path: ['actions', 0, 'item', 'unitDisplay'], message: `${prefix}.invalidUnitDisplay` },
 			]);
 		});
 
+		it.each(['auto', 'show', 'hide'])('accepts the unit display %s', (unitDisplay) => {
+			const parsed = preparationPlanValidation.parse(action({ type: 'top', item: { ...item, unitDisplay } }));
+			expect(parsed.actions[0]).toMatchObject({ item: { unitDisplay } });
+		});
+		it('drops the former withUnit flag, which plans saved before unitDisplay may still carry', () => {
+			const parsed = preparationPlanValidation.parse(action({ type: 'top', item: { ...item, withUnit: true } }));
+			expect(parsed.actions[0]).not.toHaveProperty('item.withUnit');
+		});
 		it('accepts a reference without a unit', () => {
 			expect(issuesOf(action({ type: 'top', item: { list: 'ingredients', ingredientId: 'gin' } }))).toEqual([]);
 		});
