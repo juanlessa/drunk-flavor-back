@@ -11,11 +11,11 @@ const expectedMethods: Record<string, { en: string; pt: string }> = {
 	},
 	'old fashioned (built in the glass)': {
 		en: 'In a rocks glass, add whisky, simple syrup, and dashes of angostura bitters. Add a large ice cube. Stir for 30 seconds. Express a twist of orange over the drink to release the oils, then use as garnish.',
-		pt: 'Em um copo baixo, adicione o whisky, o xarope simples e os dashes de angostura bitters. Adicione uma pedra grande de gelo. Mexa por 30 segundos. Torça um twist de laranja sobre a bebida para liberar os óleos e use para decorar.',
+		pt: 'Em um copo baixo, adicione o whisky, o xarope simples e dashes de angostura bitters. Adicione uma pedra grande de gelo. Mexa por 30 segundos. Torça um twist de laranja sobre a bebida para liberar os óleos e use para decorar.',
 	},
 	'mojito (muddled and built, topped)': {
-		en: 'In a highball glass, add leaves of mint, lime juice, and simple syrup. Muddle gently. Add rum. Add crushed ice. Top up with tonic water. Garnish with a sprig of mint and a wedge of lime.',
-		pt: 'Em um copo long drink, adicione as folhas de hortelã, o suco de limão e o xarope simples. Macere gentilmente. Adicione o rum. Adicione gelo picado. Complete com a água tônica. Decore com um ramo de hortelã e um gomo de limão.',
+		en: 'In a highball glass, add mint leaves, lime juice, and simple syrup. Muddle gently. Add rum. Add crushed ice. Top up with tonic water. Garnish with a sprig of mint and a wedge of lime.',
+		pt: 'Em um copo long drink, adicione folhas de hortelã, o suco de limão e o xarope simples. Macere gentilmente. Adicione o rum. Adicione gelo picado. Complete com a água tônica. Decore com um ramo de hortelã e um gomo de limão.',
 	},
 	'bramble (muddled in the serving glass, shaken, topped)': {
 		en: 'In a rocks glass, add blackberry. Muddle gently. In a shaker, add gin, lemon juice, and simple syrup. Add ice cubes. Shake. In the rocks glass, add crushed ice. Strain the mixture into the rocks glass over the ice. Top up with blackberry liqueur.',

@@ -158,4 +158,26 @@ describe('Unit schemas', () => {
 			expect(createUnitSchema.safeParse(withGender('neuter')).success).toBe(false);
 		});
 	});
+
+	describe('ingredientFirst', () => {
+		const withIngredientFirst = (ingredientFirst: unknown) => ({
+			...validUnit,
+			translations: { ...validUnit.translations, en: { ...validUnit.translations.en, ingredientFirst } },
+		});
+
+		it('is optional and omitted when not sent', () => {
+			const parsed = createUnitSchema.parse(validUnit);
+			expect(parsed.translations.en).not.toHaveProperty('ingredientFirst');
+		});
+
+		it.each([true, false])('accepts %s per language', (ingredientFirst) => {
+			const parsed = createUnitSchema.parse(withIngredientFirst(ingredientFirst));
+			expect(parsed.translations.en.ingredientFirst).toBe(ingredientFirst);
+		});
+
+		it('rejects a value that is not a boolean', () => {
+			expect(createUnitSchema.safeParse(withIngredientFirst('true')).success).toBe(false);
+			expect(createUnitSchema.safeParse(withIngredientFirst(null)).success).toBe(false);
+		});
+	});
 });

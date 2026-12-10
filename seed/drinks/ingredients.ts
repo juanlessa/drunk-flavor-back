@@ -173,9 +173,12 @@ const ingredients = [
 		units: ['wedge'],
 	},
 	{
-		translations: { en: { name: 'Cherry' }, pt: { name: 'Cereja', gender: 'feminine' } },
+		translations: {
+			en: { name: 'Cherry', namePlural: 'Cherries' },
+			pt: { name: 'Cereja', namePlural: 'Cerejas', gender: 'feminine' },
+		},
 		category: 'Fruit',
-		units: [],
+		units: ['unit'],
 	},
 	{
 		translations: { en: { name: 'Passion fruit' }, pt: { name: 'Maracujá', gender: 'masculine' } },

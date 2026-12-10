@@ -45,7 +45,7 @@ const units = [
 	},
 	{
 		translations: {
-			en: { name: 'leaf', namePlural: 'leaves' },
+			en: { name: 'leaf', namePlural: 'leaves', ingredientFirst: true },
 			pt: { name: 'folha', namePlural: 'folhas', gender: 'feminine' },
 		},
 		spaceBeforeSymbol: true,
@@ -86,7 +86,7 @@ const units = [
 	},
 	{
 		translations: {
-			en: { name: 'bean', namePlural: 'beans' },
+			en: { name: 'bean', namePlural: 'beans', ingredientFirst: true },
 			pt: { name: 'grão', namePlural: 'grãos', gender: 'masculine' },
 		},
 		allowDecimal: false,

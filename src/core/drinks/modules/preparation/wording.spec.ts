@@ -209,6 +209,46 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 		pt: 'Em um copo baixo, adicione o gin. Decore com uma onça de laranja.',
 		warnings: [],
 	},
+	'a unit in an add takes an indefinite article': {
+		en: 'In a rocks glass, add gin and a pinch of fleur de sel.',
+		pt: 'Em um copo baixo, adicione o gin e uma pitada de flor de sal.',
+		warnings: [],
+	},
+	'a plural unit in an add takes no article': {
+		en: 'In a rocks glass, add gin and pinches of fleur de sel.',
+		pt: 'Em um copo baixo, adicione o gin e pitadas de flor de sal.',
+		warnings: [],
+	},
+	'a unit that follows the ingredient in english, singular': {
+		en: 'In a rocks glass, add gin. Garnish with a coffee bean.',
+		pt: 'Em um copo baixo, adicione o gin. Decore com um grão de café.',
+		warnings: [],
+	},
+	'a unit that follows the ingredient in english, plural': {
+		en: 'In a rocks glass, add gin. Garnish with coffee beans.',
+		pt: 'Em um copo baixo, adicione o gin. Decore com grãos de café.',
+		warnings: [],
+	},
+	'a unit that follows the ingredient takes "an" before a vowel': {
+		en: 'In a rocks glass, add gin. Garnish with an orange leaf.',
+		pt: 'Em um copo baixo, adicione o gin. Decore com uma folha de laranja.',
+		warnings: [],
+	},
+	'a unit written as the ingredient, singular': {
+		en: 'In a rocks glass, add gin. Garnish with a cherry.',
+		pt: 'Em um copo baixo, adicione o gin. Decore com uma cereja.',
+		warnings: [],
+	},
+	'a unit written as the ingredient, plural': {
+		en: 'In a rocks glass, add gin. Garnish with cherries.',
+		pt: 'Em um copo baixo, adicione o gin. Decore com cerejas.',
+		warnings: [],
+	},
+	'a branded ingredient keeps its capital letter': {
+		en: 'In a rocks glass, add Gabriela and gin.',
+		pt: 'Em um copo baixo, adicione a Gabriela e o gin.',
+		warnings: [],
+	},
 };
 
 describe('wording of the method', () => {

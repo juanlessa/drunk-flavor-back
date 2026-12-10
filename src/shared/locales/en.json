@@ -120,6 +120,7 @@
 			"requiredAllowDecimal": "Allow decimal field is required and must be a boolean",
 			"invalidKindFormat": "Kind must be volume, mass, count, or informal",
 			"invalidUseIngredientNameFormat": "Use ingredient name must be a boolean",
+			"invalidIngredientFirstFormat": "Ingredient first must be a boolean",
 			"ingredientNameRequiresCountKind": "A unit written with the ingredient name must be of the count kind",
 			"ingredientNameNotAllowedWithSymbol": "A unit written with the ingredient name cannot have a symbol"
 		},

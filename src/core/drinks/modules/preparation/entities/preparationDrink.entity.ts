@@ -14,13 +14,15 @@ import { Gender } from '@/shared/types/gender.types';
 export type PreparationUnit = {
 	id: string;
 	kind: (typeof UnitKinds)[keyof typeof UnitKinds];
-	translations: Translations<{ name: string; namePlural: string; gender?: Gender }>;
+	/** The unit is written as the ingredient itself ("2 limes"): the text uses the ingredient's name. */
+	useIngredientName?: boolean;
+	translations: Translations<{ name: string; namePlural: string; gender?: Gender; ingredientFirst?: boolean }>;
 };
 
 export type PreparationIngredient = {
 	id: string;
 	kind: (typeof IngredientKinds)[keyof typeof IngredientKinds];
-	translations: Translations<{ name: string; gender?: Gender }>;
+	translations: Translations<{ name: string; namePlural?: string; gender?: Gender }>;
 };
 
 export type PreparationAmount =

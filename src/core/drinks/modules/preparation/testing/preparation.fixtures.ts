@@ -18,18 +18,24 @@ export const unit = (
 	pt: [singular: string, plural: string],
 	gender: Gender,
 	kind: PreparationUnit['kind'] = 'count',
+	options: { useIngredientName?: boolean; ingredientFirstInEnglish?: boolean } = {},
 ): PreparationUnit => ({
 	id,
 	kind,
+	...(options.useIngredientName && { useIngredientName: true }),
 	translations: {
-		en: { name: en[0], namePlural: en[1] },
+		en: { name: en[0], namePlural: en[1], ...(options.ingredientFirstInEnglish && { ingredientFirst: true }) },
 		pt: { name: pt[0], namePlural: pt[1], gender },
 	},
 });
 
 export const units = {
 	ml: unit('ml', ['milliliter', 'milliliters'], ['mililitro', 'mililitros'], 'masculine', 'volume'),
-	leaf: unit('leaf', ['leaf', 'leaves'], ['folha', 'folhas'], 'feminine'),
+	leaf: unit('leaf', ['leaf', 'leaves'], ['folha', 'folhas'], 'feminine', 'count', { ingredientFirstInEnglish: true }),
+	bean: unit('bean', ['bean', 'beans'], ['grão', 'grãos'], 'masculine', 'count', { ingredientFirstInEnglish: true }),
+	// Written as the ingredient itself ("a cherry", "2 limes").
+	piece: unit('unit', ['unit', 'units'], ['unidade', 'unidades'], 'feminine', 'count', { useIngredientName: true }),
+	pinch: unit('pinch', ['pinch', 'pinches'], ['pitada', 'pitadas'], 'feminine', 'informal'),
 	sprig: unit('sprig', ['sprig', 'sprigs'], ['ramo', 'ramos'], 'masculine'),
 	wedge: unit('wedge', ['wedge', 'wedges'], ['gomo', 'gomos'], 'masculine'),
 	twist: unit('twist', ['twist', 'twists'], ['twist', 'twists'], 'masculine'),
@@ -42,10 +48,14 @@ export const ingredient = (
 	pt: string,
 	gender: Gender,
 	kind: PreparationIngredient['kind'] = 'generic',
+	plurals?: { en: string; pt: string },
 ): PreparationIngredient => ({
 	id,
 	kind,
-	translations: { en: { name: en }, pt: { name: pt, gender } },
+	translations: {
+		en: { name: en, ...(plurals && { namePlural: plurals.en }) },
+		pt: { name: pt, gender, ...(plurals && { namePlural: plurals.pt }) },
+	},
 });
 
 export const ingredients = {
@@ -67,7 +77,10 @@ export const ingredients = {
 	mint: ingredient('mint', 'Mint', 'Hortelã', 'feminine'),
 	lime: ingredient('lime', 'Lime', 'Limão', 'masculine'),
 	orange: ingredient('orange', 'Orange', 'Laranja', 'feminine'),
-	cherry: ingredient('cherry', 'Cherry', 'Cereja', 'feminine'),
+	cherry: ingredient('cherry', 'Cherry', 'Cereja', 'feminine', 'generic', { en: 'Cherries', pt: 'Cerejas' }),
+	coffee: ingredient('coffee', 'Coffee', 'Café', 'masculine'),
+	fleurDeSel: ingredient('fleur-de-sel', 'Fleur de sel', 'Flor de sal', 'feminine'),
+	gabriela: ingredient('gabriela', 'Gabriela', 'Gabriela', 'feminine', 'branded'),
 	salt: ingredient('salt', 'Salt', 'Sal', 'masculine'),
 	blackberry: ingredient('blackberry', 'Blackberry', 'Amora', 'feminine'),
 	cassis: ingredient('cassis', 'Blackberry liqueur', 'Licor de amora', 'masculine'),

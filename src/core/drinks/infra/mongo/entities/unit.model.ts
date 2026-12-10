@@ -18,6 +18,7 @@ const unitTranslationSchema = new Schema(
 		name: { type: String, required: true },
 		name_plural: { type: String, required: true },
 		gender: { type: String, required: false },
+		ingredient_first: { type: Boolean, required: false },
 	},
 	{ _id: false },
 );
@@ -37,7 +38,7 @@ const unitSchemaDefinition = {
 
 export type UnitPersistence = {
 	_id: Types.ObjectId;
-	translations: Translations<{ name: string; name_plural: string; gender?: Gender }>;
+	translations: Translations<{ name: string; name_plural: string; gender?: Gender; ingredient_first?: boolean }>;
 	symbol?: string;
 	space_before_symbol?: boolean;
 	allow_decimal: boolean;

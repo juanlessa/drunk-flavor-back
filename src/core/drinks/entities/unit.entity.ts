@@ -10,6 +10,11 @@ export type UnitTranslation = {
 	namePlural: string;
 	/** Grammatical gender of the name in this language. Not every language needs it (e.g. English). */
 	gender?: Gender;
+	/**
+	 * In this language the unit follows the ingredient name ("basil leaves", "coffee beans") instead of the
+	 * "wedge of lime" pattern. Only used when a method writes the unit next to the ingredient.
+	 */
+	ingredientFirst?: boolean;
 };
 
 export type Unit = AuthoredEntityMetadata & {

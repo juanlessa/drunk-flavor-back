@@ -35,6 +35,10 @@ export const unitAllowDecimalValidation = z.boolean({
 	error: 'apiResponses.units.requiredAllowDecimal' satisfies LocaleKey,
 });
 
+export const unitIngredientFirstValidation = z.boolean({
+	error: 'apiResponses.units.invalidIngredientFirstFormat' satisfies LocaleKey,
+});
+
 export const unitKindValidation = z.enum(UnitKinds, {
 	error: 'apiResponses.units.invalidKindFormat' satisfies LocaleKey,
 });
@@ -62,4 +66,5 @@ export const unitTranslationSchema = z.object({
 	name: unitNameValidation,
 	namePlural: unitNamePluralValidation,
 	gender: genderValidation.optional(),
+	ingredientFirst: unitIngredientFirstValidation.optional(),
 });

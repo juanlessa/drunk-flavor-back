@@ -170,7 +170,7 @@ const drinks: readonly SeedDrink[] = [
 			{ ingredient: 'Grenadine', amount: exact(10) },
 		],
 		garnishes: [
-			{ ingredient: 'Cherry', amount: none },
+			{ ingredient: 'Cherry', amount: exact(1, 'unit') },
 			{ ingredient: 'Mint', amount: exact(1, 'sprig') },
 		],
 		preparation: {
@@ -190,7 +190,7 @@ const drinks: readonly SeedDrink[] = [
 						pt: 'Despeje o grenadine lentamente pelas laterais do copo ou pelo dorso da colher de bar, para que ele desça até o fundo e forme o gradiente em camadas.',
 					},
 				},
-				{ type: 'garnish', items: [garnish('Cherry'), garnish('Mint', 'sprig')] },
+				{ type: 'garnish', items: [garnish('Cherry', 'unit'), garnish('Mint', 'sprig')] },
 			],
 		},
 	},
