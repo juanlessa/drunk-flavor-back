@@ -1,9 +1,9 @@
 import { createIngredientSchema } from '@/core/drinks/useCases/ingredients/create/createIngredient.schema';
 import { updateIngredientSchema } from '@/core/drinks/useCases/ingredients/update/updateIngredient.schema';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { describe, expect, it } from 'vitest';
 
-const id = () => new ObjectId().toString();
+const id = () => new Types.ObjectId().toString();
 
 const names = { en: { name: 'Gabriela' }, pt: { name: 'Gabriela', gender: 'feminine' } };
 

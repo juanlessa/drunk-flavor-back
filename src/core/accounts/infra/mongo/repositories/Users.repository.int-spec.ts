@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { UsersRepository } from './Users.repository';
 import { UserModel } from '../entities/user.model';
 import { createUserFactory } from '@/core/accounts/factories/user.factories';
@@ -36,7 +36,7 @@ describe('UsersRepository (integration)', () => {
 		const second = await repository.create(createUserFactory({ email: 'second@example.com' }));
 		await repository.create(createUserFactory({ email: 'third@example.com' }));
 
-		const found = await repository.findByIds([first.id, second.id, new ObjectId().toString(), 'not-an-id']);
+		const found = await repository.findByIds([first.id, second.id, new Types.ObjectId().toString(), 'not-an-id']);
 
 		expect(found.map((user) => user.email).sort()).toEqual(['first@example.com', 'second@example.com']);
 		expect(found[0] as Record<string, unknown>).not.toHaveProperty('__v');
@@ -70,10 +70,10 @@ describe('UsersRepository (integration)', () => {
 	});
 
 	it('throws NotFoundError on update/delete of a missing id and returns the updated doc on success', async () => {
-		await expect(repository.update({ id: new ObjectId().toString(), name: 'Jane' })).rejects.toBeInstanceOf(
+		await expect(repository.update({ id: new Types.ObjectId().toString(), name: 'Jane' })).rejects.toBeInstanceOf(
 			NotFoundError,
 		);
-		await expect(repository.delete(new ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
+		await expect(repository.delete(new Types.ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
 
 		const created = await repository.create(createUserFactory({ email: 'update@example.com' }));
 		const updated = await repository.update({ id: created.id, name: 'Jane' });
@@ -91,7 +91,7 @@ describe('UsersRepository (integration)', () => {
 		);
 		const previousUpdatedAt = new Date('2020-01-01T00:00:00.000Z');
 		await UserModel.collection.updateOne(
-			{ _id: new ObjectId(created.id) },
+			{ _id: new Types.ObjectId(created.id) },
 			{ $set: { updated_at: previousUpdatedAt } },
 		);
 
@@ -119,7 +119,7 @@ describe('UsersRepository (integration)', () => {
 
 		expect(await UserModel.findById(created.id).lean()).toMatchObject({ session_version: 3 });
 		await expect(repository.incrementSessionVersion('invalid')).rejects.toBeInstanceOf(NotFoundError);
-		await expect(repository.incrementSessionVersion(new ObjectId().toString())).rejects.toBeInstanceOf(
+		await expect(repository.incrementSessionVersion(new Types.ObjectId().toString())).rejects.toBeInstanceOf(
 			NotFoundError,
 		);
 	});
@@ -167,7 +167,7 @@ describe('UsersRepository (integration)', () => {
 
 	it('orders findAll deterministically with the _id tie-breaker under equal sort keys', async () => {
 		const sharedDate = new Date('2024-01-01T00:00:00.000Z');
-		const ids = [new ObjectId(), new ObjectId(), new ObjectId()];
+		const ids = [new Types.ObjectId(), new Types.ObjectId(), new Types.ObjectId()];
 		await UserModel.collection.insertMany(
 			ids.map((id, index) => ({
 				_id: id,

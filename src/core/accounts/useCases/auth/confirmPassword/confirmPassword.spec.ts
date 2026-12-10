@@ -18,7 +18,7 @@ import { TokenTypes } from '@/core/accounts/constants/token.constants';
 import { TokensRepositoryInMemory } from '@/core/accounts/repositories/inMemory/Tokens.repository';
 import { ICredentialsRepository } from '@/core/accounts/repositories/ICredentials.repository';
 import { CredentialsRepositoryInMemory } from '@/core/accounts/repositories/inMemory/Credentials.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { SessionVersionMarkerStoreInMemory } from '@/core/accounts/stores/inMemory/SessionVersionMarker.store';
 
 let cryptoProvider: ICryptoProvider;
@@ -130,7 +130,7 @@ describe('Confirm Password', () => {
 
 	it('rejects a reset token whose user no longer exists', async () => {
 		const token = await cryptoProvider.generateToken(env.VERIFICATION_TOKEN_SIZE);
-		const nonexistentUserId = new ObjectId().toString();
+		const nonexistentUserId = new Types.ObjectId().toString();
 		await tokensRepository.create({
 			tokenHash: cryptoProvider.hashToken(token),
 			userId: nonexistentUserId,

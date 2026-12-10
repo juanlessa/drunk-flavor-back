@@ -3,20 +3,20 @@ import { ICommentsRepository } from '@/core/engagement/repositories/IComments.re
 import { CommentsRepositoryInMemory } from '@/core/engagement/repositories/inMemory/Comments.repository';
 import { Actor } from '@/shared/accessControl/actor.types';
 import { Roles } from '@/shared/accessControl/roles';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CreateCommentService } from './CreateComment.service';
 
 let commentsRepository: ICommentsRepository;
 let service: CreateCommentService;
 let drinkId: string;
-const actor: Actor = { id: new ObjectId().toString(), role: Roles.member };
+const actor: Actor = { id: new Types.ObjectId().toString(), role: Roles.member };
 
 describe('Create Comment', () => {
 	beforeEach(() => {
 		commentsRepository = new CommentsRepositoryInMemory();
 		service = new CreateCommentService(commentsRepository);
-		drinkId = new ObjectId().toString();
+		drinkId = new Types.ObjectId().toString();
 	});
 
 	it('creates a comment owned by the actor and defaults to visible', async () => {

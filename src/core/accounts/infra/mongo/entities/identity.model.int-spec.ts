@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import {
 	IDENTITY_PROVIDER_SUB_UNIQUE_INDEX,
 	IDENTITY_USER_PROVIDER_UNIQUE_INDEX,
@@ -12,9 +12,9 @@ const getIndexes = async (): Promise<IndexInfo[]> =>
 	(await IdentityModel.collection.indexes()) as unknown as IndexInfo[];
 
 const buildIdentity = (overrides?: { user_id?: string; provider_sub?: string }) => ({
-	user_id: overrides?.user_id ?? new ObjectId().toString(),
+	user_id: overrides?.user_id ?? new Types.ObjectId().toString(),
 	provider: 'google' as const,
-	provider_sub: overrides?.provider_sub ?? new ObjectId().toString(),
+	provider_sub: overrides?.provider_sub ?? new Types.ObjectId().toString(),
 	email: 'johndoe@example.com',
 	email_verified: true,
 });
@@ -58,13 +58,13 @@ describe('IdentityModel (integration)', () => {
 	});
 
 	it('rejects a duplicate (provider, provider_sub) with an 11000 error', async () => {
-		const provider_sub = new ObjectId().toString();
+		const provider_sub = new Types.ObjectId().toString();
 		await IdentityModel.create(buildIdentity({ provider_sub }));
 		await expect(IdentityModel.create(buildIdentity({ provider_sub }))).rejects.toMatchObject({ code: 11000 });
 	});
 
 	it('rejects a second identity for the same user and provider', async () => {
-		const user_id = new ObjectId().toString();
+		const user_id = new Types.ObjectId().toString();
 		await IdentityModel.create(buildIdentity({ user_id }));
 		await expect(IdentityModel.create(buildIdentity({ user_id }))).rejects.toMatchObject({ code: 11000 });
 	});

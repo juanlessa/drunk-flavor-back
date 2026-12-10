@@ -1,4 +1,4 @@
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CommentsRepositoryInMemory } from '@/core/engagement/repositories/inMemory/Comments.repository';
 import { DeleteCommentsByUserService } from './DeleteCommentsByUser.service';
@@ -13,12 +13,12 @@ describe('Delete Comments By User', () => {
 	});
 
 	it('deletes every comment owned by a user and returns the count', async () => {
-		const userId = new ObjectId().toString();
-		await commentsRepository.create({ drinkId: new ObjectId().toString(), userId, content: 'first' });
-		await commentsRepository.create({ drinkId: new ObjectId().toString(), userId, content: 'second' });
+		const userId = new Types.ObjectId().toString();
+		await commentsRepository.create({ drinkId: new Types.ObjectId().toString(), userId, content: 'first' });
+		await commentsRepository.create({ drinkId: new Types.ObjectId().toString(), userId, content: 'second' });
 		await commentsRepository.create({
-			drinkId: new ObjectId().toString(),
-			userId: new ObjectId().toString(),
+			drinkId: new Types.ObjectId().toString(),
+			userId: new Types.ObjectId().toString(),
 			content: 'other',
 		});
 

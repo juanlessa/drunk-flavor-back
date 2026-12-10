@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { UsersRepositoryInMemory } from '@/core/accounts/repositories/inMemory/Users.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { SessionRevokedError } from '@/core/accounts/errors/session.errors';
 import { IUsersRepository } from '@/core/accounts/repositories/IUsers.repository';
 import { createUserFactory } from '@/core/accounts/factories/user.factories';
@@ -37,7 +37,7 @@ describe('Refresh Token', () => {
 	});
 
 	it('rejects a missing user', async () => {
-		const nonexistentId = new ObjectId().toString();
+		const nonexistentId = new Types.ObjectId().toString();
 		await expect(service.execute({ userId: nonexistentId, sessionVersion: 1 })).rejects.toBeInstanceOf(
 			SessionRevokedError,
 		);

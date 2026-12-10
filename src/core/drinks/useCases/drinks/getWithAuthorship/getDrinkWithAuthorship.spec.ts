@@ -5,7 +5,7 @@ import { IngredientsRepositoryInMemory } from '@/core/drinks/repositories/inMemo
 import { UnitsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Units.repository';
 import { NotFoundError } from '@/shared/error/error.lib';
 import { MockStorageProvider } from '@/shared/providers/storage/implementations/MockStorage.provider';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GetDrinkWithAuthorshipService } from './GetDrinkWithAuthorship.service';
 
@@ -65,6 +65,6 @@ describe('Get Drink With Authorship', () => {
 	});
 
 	it('rejects a nonexistent drink', async () => {
-		await expect(service.execute({ id: new ObjectId().toString() })).rejects.toBeInstanceOf(NotFoundError);
+		await expect(service.execute({ id: new Types.ObjectId().toString() })).rejects.toBeInstanceOf(NotFoundError);
 	});
 });

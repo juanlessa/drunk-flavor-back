@@ -3,7 +3,7 @@ import { ForbiddenError } from '@/shared/error/error.lib';
 import { withActor } from '@/core/drinks/factories/authorship.factories';
 import { UnitsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Units.repository';
 import { BadRequestError, NotFoundError, ConflictError } from '@/shared/error/error.lib';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { UpdateUnitService } from './UpdateUnit.service';
 
@@ -115,7 +115,7 @@ describe('Update Unit', () => {
 
 	it('rejects a nonexistent unit', async () => {
 		await expect(
-			service.execute(withActor({ id: new ObjectId().toString(), ...createUnitFactory() })),
+			service.execute(withActor({ id: new Types.ObjectId().toString(), ...createUnitFactory() })),
 		).rejects.toBeInstanceOf(NotFoundError);
 	});
 	it.each([

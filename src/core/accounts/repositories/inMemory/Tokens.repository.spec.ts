@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { TokensRepositoryInMemory } from './Tokens.repository';
 import { CreateToken } from '../../dtos/token.dtos';
 import { NotFoundError } from '@/shared/error/error.lib';
 
 const buildToken = (overrides?: Partial<CreateToken>): CreateToken => ({
-	tokenHash: overrides?.tokenHash ?? new ObjectId().toString(),
-	userId: overrides?.userId ?? new ObjectId().toString(),
+	tokenHash: overrides?.tokenHash ?? new Types.ObjectId().toString(),
+	userId: overrides?.userId ?? new Types.ObjectId().toString(),
 	type: overrides?.type ?? 'email-verification',
 	expiresAt: overrides?.expiresAt ?? new Date(Date.now() + 60 * 60 * 1000),
 });
@@ -51,7 +51,7 @@ describe('TokensRepositoryInMemory', () => {
 			await repository.create(data);
 			expect(
 				await repository.findByUserIdAndType({
-					userId: new ObjectId().toString(),
+					userId: new Types.ObjectId().toString(),
 					type: 'email-verification',
 				}),
 			).toBeNull();
@@ -63,22 +63,22 @@ describe('TokensRepositoryInMemory', () => {
 			const data = buildToken();
 			await repository.create(data);
 			expect((await repository.findByTokenHash(data.tokenHash))?.tokenHash).toBe(data.tokenHash);
-			expect(await repository.findByTokenHash(new ObjectId().toString())).toBeNull();
+			expect(await repository.findByTokenHash(new Types.ObjectId().toString())).toBeNull();
 		});
 
 		it('findByUserId returns only the tokens of the given user', async () => {
-			const userId = new ObjectId().toString();
+			const userId = new Types.ObjectId().toString();
 			await repository.create(buildToken({ userId, type: 'email-verification' }));
 			await repository.create(buildToken({ userId, type: 'forgot-password' }));
-			await repository.create(buildToken({ userId: new ObjectId().toString() }));
+			await repository.create(buildToken({ userId: new Types.ObjectId().toString() }));
 			expect(await repository.findByUserId(userId)).toHaveLength(2);
 		});
 	});
 
 	describe('deleteByUserId', () => {
 		it('removes only matching user tokens and returns the removed count', async () => {
-			const userId = new ObjectId().toString();
-			const otherUser = new ObjectId().toString();
+			const userId = new Types.ObjectId().toString();
+			const otherUser = new Types.ObjectId().toString();
 			await repository.create(buildToken({ userId, type: 'email-verification' }));
 			await repository.create(buildToken({ userId, type: 'forgot-password' }));
 			await repository.create(buildToken({ userId: otherUser }));
@@ -88,14 +88,14 @@ describe('TokensRepositoryInMemory', () => {
 		});
 
 		it('returns 0 when no token matches', async () => {
-			expect(await repository.deleteByUserId(new ObjectId().toString())).toBe(0);
+			expect(await repository.deleteByUserId(new Types.ObjectId().toString())).toBe(0);
 		});
 	});
 
 	describe('update', () => {
 		it('deep-merges data, refreshes updatedAt and preserves untouched fields', async () => {
 			const created = await repository.create(buildToken({ type: 'email-verification' }));
-			const tokenHash = new ObjectId().toString();
+			const tokenHash = new Types.ObjectId().toString();
 			const updated = await repository.update({ id: created.id, tokenHash });
 			expect(updated.tokenHash).toBe(tokenHash);
 			expect(updated.type).toBe('email-verification');

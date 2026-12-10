@@ -3,7 +3,7 @@ import { CategoriesRepositoryInMemory } from '@/core/drinks/repositories/inMemor
 import { IngredientsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Ingredients.repository';
 import { UnitsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Units.repository';
 import { NotFoundError } from '@/shared/error/error.lib';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { GetIngredientWithAuthorshipService } from './GetIngredientWithAuthorship.service';
 
@@ -46,6 +46,6 @@ describe('Get Ingredient With Authorship', () => {
 	});
 
 	it('rejects a nonexistent ingredient', async () => {
-		await expect(service.execute({ id: new ObjectId().toString() })).rejects.toBeInstanceOf(NotFoundError);
+		await expect(service.execute({ id: new Types.ObjectId().toString() })).rejects.toBeInstanceOf(NotFoundError);
 	});
 });

@@ -1,13 +1,17 @@
-import { MongoServerError } from 'mongodb';
+import { mongo } from 'mongoose';
 import { ConflictError } from '@/shared/error/error.lib';
 import { LocaleKey } from '@/shared/types/locale.types';
+
+// The error classes come from the driver Mongoose itself uses (`mongoose.mongo`), not from a separate `mongodb`
+// install: Mongoose pins its own driver range, and errors it throws are only `instanceof` its own copy.
+type MongoServerError = InstanceType<typeof mongo.MongoServerError>;
 
 /**
  * Returns true when `error` is a MongoDB duplicate-key (11000) error whose
  * violated index name is one of `indexNames`.
  */
 export const isDuplicateKeyError = (error: unknown, indexNames: readonly string[]): error is MongoServerError =>
-	error instanceof MongoServerError &&
+	error instanceof mongo.MongoServerError &&
 	error.code === 11000 &&
 	indexNames.some((name) => error.message.includes(name));
 

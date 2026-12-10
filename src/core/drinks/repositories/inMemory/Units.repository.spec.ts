@@ -1,4 +1,4 @@
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { withEditor } from '@/core/drinks/factories/authorship.factories';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CreateUnit } from '@/core/drinks/dtos/unit.dtos';
@@ -44,7 +44,7 @@ describe('UnitsRepositoryInMemory', () => {
 		const created = await repository.create(buildUnit(milliliter));
 
 		expect(await repository.findById(created.id)).toBe(created);
-		expect(await repository.findById(new ObjectId().toString())).toBeNull();
+		expect(await repository.findById(new Types.ObjectId().toString())).toBeNull();
 	});
 
 	describe('findByName', () => {
@@ -67,7 +67,7 @@ describe('UnitsRepositoryInMemory', () => {
 	describe('update', () => {
 		it('throws NotFoundError for a missing id', async () => {
 			await expect(
-				repository.update(withEditor({ id: new ObjectId().toString(), allowDecimal: false })),
+				repository.update(withEditor({ id: new Types.ObjectId().toString(), allowDecimal: false })),
 			).rejects.toBeInstanceOf(NotFoundError);
 		});
 
@@ -128,7 +128,7 @@ describe('UnitsRepositoryInMemory', () => {
 
 	describe('delete', () => {
 		it('throws NotFoundError for a missing id', async () => {
-			await expect(repository.delete(new ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
+			await expect(repository.delete(new Types.ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
 		});
 
 		it('removes the unit and returns it', async () => {

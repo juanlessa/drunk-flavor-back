@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { OWNERSHIP_TRANSFER_INVITATION_SCOPE } from '@/core/accounts/constants/ownershipTransfer.constants';
 import {
 	OwnershipTransferAlreadyPendingError,
@@ -125,9 +125,9 @@ describe('OwnershipTransferInvitationsRepository (integration)', () => {
 		);
 		await expect(repository.delete('invalid-id')).rejects.toBeInstanceOf(OwnershipTransferInvitationNotFoundError);
 		await expect(
-			repository.update({ id: new ObjectId().toString(), tokenHash: 'new-token' }),
+			repository.update({ id: new Types.ObjectId().toString(), tokenHash: 'new-token' }),
 		).rejects.toBeInstanceOf(OwnershipTransferInvitationNotFoundError);
-		await expect(repository.delete(new ObjectId().toString())).rejects.toBeInstanceOf(
+		await expect(repository.delete(new Types.ObjectId().toString())).rejects.toBeInstanceOf(
 			OwnershipTransferInvitationNotFoundError,
 		);
 	});

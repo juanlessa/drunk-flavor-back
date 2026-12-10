@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { TokensRepository } from './Tokens.repository';
 import { TokenModel } from '../entities/token.model';
 import { CreateToken } from '@/core/accounts/dtos/token.dtos';
@@ -7,8 +7,8 @@ import { TokenHashAlreadyExistsError, TokenUserTypeAlreadyExistsError } from '@/
 import { NotFoundError } from '@/shared/error/error.lib';
 
 const buildToken = (overrides?: Partial<CreateToken>): CreateToken => ({
-	tokenHash: overrides?.tokenHash ?? new ObjectId().toString(),
-	userId: overrides?.userId ?? new ObjectId().toString(),
+	tokenHash: overrides?.tokenHash ?? new Types.ObjectId().toString(),
+	userId: overrides?.userId ?? new Types.ObjectId().toString(),
 	type: overrides?.type ?? 'email-verification',
 	expiresAt: overrides?.expiresAt ?? new Date(Date.now() + 60 * 60 * 1000),
 });
@@ -51,11 +51,11 @@ describe('TokensRepository (integration)', () => {
 	it('findByTokenHash returns the matching token and null on no match', async () => {
 		const created = await repository.create(buildToken());
 		expect((await repository.findByTokenHash(created.tokenHash))?.tokenHash).toBe(created.tokenHash);
-		expect(await repository.findByTokenHash(new ObjectId().toString())).toBeNull();
+		expect(await repository.findByTokenHash(new Types.ObjectId().toString())).toBeNull();
 	});
 
 	it('findByUserIdAndType returns the right token and null for a missing pair', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		await repository.create(buildToken({ userId, type: 'email-verification' }));
 		await repository.create(buildToken({ userId, type: 'forgot-password' }));
 		expect((await repository.findByUserIdAndType({ userId, type: 'email-verification' }))?.type).toBe(
@@ -65,12 +65,15 @@ describe('TokensRepository (integration)', () => {
 			'forgot-password',
 		);
 		expect(
-			await repository.findByUserIdAndType({ userId: new ObjectId().toString(), type: 'email-verification' }),
+			await repository.findByUserIdAndType({
+				userId: new Types.ObjectId().toString(),
+				type: 'email-verification',
+			}),
 		).toBeNull();
 	});
 
 	it('findByUserId returns all user tokens and excludes others', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		await repository.create(buildToken({ userId, type: 'email-verification' }));
 		await repository.create(buildToken({ userId, type: 'forgot-password' }));
 		await repository.create(buildToken());
@@ -78,8 +81,8 @@ describe('TokensRepository (integration)', () => {
 	});
 
 	it('deleteByUserId removes only user tokens and returns the exact count', async () => {
-		const userId = new ObjectId().toString();
-		const otherUser = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
+		const otherUser = new Types.ObjectId().toString();
 		await repository.create(buildToken({ userId, type: 'email-verification' }));
 		await repository.create(buildToken({ userId, type: 'forgot-password' }));
 		await repository.create(buildToken({ userId: otherUser }));
@@ -104,22 +107,22 @@ describe('TokensRepository (integration)', () => {
 	});
 
 	it('throws NotFoundError on update/delete of a missing or invalid id', async () => {
-		await expect(repository.update({ id: new ObjectId().toString(), tokenHash: 'x' })).rejects.toBeInstanceOf(
+		await expect(repository.update({ id: new Types.ObjectId().toString(), tokenHash: 'x' })).rejects.toBeInstanceOf(
 			NotFoundError,
 		);
-		await expect(repository.delete(new ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
+		await expect(repository.delete(new Types.ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
 		await expect(repository.update({ id: 'invalid-id', tokenHash: 'x' })).rejects.toBeInstanceOf(NotFoundError);
 		await expect(repository.delete('invalid-id')).rejects.toBeInstanceOf(NotFoundError);
 	});
 
 	it('translates a duplicate token hash to a semantic token error', async () => {
-		const tokenHash = new ObjectId().toString();
+		const tokenHash = new Types.ObjectId().toString();
 		await repository.create(buildToken({ tokenHash }));
 		await expect(repository.create(buildToken({ tokenHash }))).rejects.toBeInstanceOf(TokenHashAlreadyExistsError);
 	});
 
 	it('translates a duplicate user and type pair to a semantic token error', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		await repository.create(buildToken({ userId, type: 'forgot-password' }));
 		await expect(repository.create(buildToken({ userId, type: 'forgot-password' }))).rejects.toBeInstanceOf(
 			TokenUserTypeAlreadyExistsError,
@@ -127,7 +130,7 @@ describe('TokensRepository (integration)', () => {
 	});
 
 	it('resolves concurrent duplicate-token creation to one record and one rejection', async () => {
-		const tokenHash = new ObjectId().toString();
+		const tokenHash = new Types.ObjectId().toString();
 		const results = await Promise.allSettled([
 			repository.create(buildToken({ tokenHash })),
 			repository.create(buildToken({ tokenHash })),
@@ -140,7 +143,7 @@ describe('TokensRepository (integration)', () => {
 	});
 
 	it('resolves concurrent duplicate user/type creation to one record and one rejection', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const results = await Promise.allSettled([
 			repository.create(buildToken({ userId, type: 'forgot-password' })),
 			repository.create(buildToken({ userId, type: 'forgot-password' })),

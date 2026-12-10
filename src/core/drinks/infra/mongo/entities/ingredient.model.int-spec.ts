@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import {
 	INGREDIENT_CREATED_BY_INDEX,
 	INGREDIENT_SEARCH_KEYS_INDEX,
@@ -17,7 +17,7 @@ const getIndexes = async (): Promise<IndexInfo[]> =>
 	(await IngredientModel.collection.indexes()) as unknown as IndexInfo[];
 
 const buildCategory = (): CategoryPersistence => ({
-	_id: new ObjectId(),
+	_id: new Types.ObjectId(),
 	translations: { en: { name: 'Syrup' }, pt: { name: 'Xarope' } },
 	is_alcoholic: false,
 	created_at: new Date(),
@@ -25,7 +25,7 @@ const buildCategory = (): CategoryPersistence => ({
 });
 
 const buildUnit = (): UnitPersistence => ({
-	_id: new ObjectId(),
+	_id: new Types.ObjectId(),
 	translations: {
 		en: { name: 'milliliter', name_plural: 'milliliters' },
 		pt: { name: 'mililitro', name_plural: 'mililitros' },

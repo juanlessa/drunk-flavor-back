@@ -4,7 +4,7 @@ import { Unit } from '@/core/drinks/entities/unit.entity';
 import { CategoriesRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Categories.repository';
 import { IngredientsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Ingredients.repository';
 import { UnitsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Units.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DeleteIngredientService } from './DeleteIngredient.service';
 import { NotFoundError } from '@/shared/error/error.lib';
@@ -57,7 +57,7 @@ describe('Delete Ingredient', () => {
 	});
 
 	it('should not be able to delete a nonexistent ingredient', async () => {
-		const nonexistentId = new ObjectId().toString();
+		const nonexistentId = new Types.ObjectId().toString();
 		await expect(service.execute(withActor({ id: nonexistentId }))).rejects.toBeInstanceOf(NotFoundError);
 	});
 });

@@ -5,14 +5,14 @@ import { RatingsRepositoryInMemory } from '@/core/engagement/repositories/inMemo
 import { Roles } from '@/shared/accessControl/roles';
 import { ConflictError } from '@/shared/error/error.lib';
 import { FakeTransactionManager } from '@/shared/transactions/fakes/FakeTransactionManager';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CreateRatingService } from './CreateRating.service';
 
 let ratingsRepository: IRatingsRepository;
 let service: CreateRatingService;
 let drinkId: string;
-const actor: Actor = { id: new ObjectId().toString(), role: Roles.member };
+const actor: Actor = { id: new Types.ObjectId().toString(), role: Roles.member };
 const drinksModule: IDrinksModule = {
 	findDrinkById: vi.fn().mockResolvedValue(null),
 	findDrinksByIds: vi.fn().mockResolvedValue([]),
@@ -24,7 +24,7 @@ describe('Create Rating', () => {
 	beforeEach(() => {
 		ratingsRepository = new RatingsRepositoryInMemory();
 		service = new CreateRatingService(ratingsRepository, drinksModule, new FakeTransactionManager());
-		drinkId = new ObjectId().toString();
+		drinkId = new Types.ObjectId().toString();
 	});
 
 	it('creates a rating with userId derived from the actor', async () => {

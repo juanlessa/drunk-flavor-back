@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { AdministrativeEventActions } from '@/core/accounts/constants/administrativeEvent.constants';
 import {
 	AdminPeerManagementForbiddenError,
@@ -95,9 +95,9 @@ describe('Close User', () => {
 	});
 
 	it('rejects a nonexistent user', async () => {
-		await expect(service.execute({ id: new ObjectId().toString(), actor: admin, reason })).rejects.toBeInstanceOf(
-			NotFoundError,
-		);
+		await expect(
+			service.execute({ id: new Types.ObjectId().toString(), actor: admin, reason }),
+		).rejects.toBeInstanceOf(NotFoundError);
 	});
 
 	it('rejects a member actor', async () => {

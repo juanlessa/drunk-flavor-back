@@ -7,7 +7,7 @@ import { ICredentialsRepository } from '@/core/accounts/repositories/ICredential
 import { createUserFactory } from '@/core/accounts/factories/user.factories';
 import { BcryptHashProvider } from '@/shared/providers/cryptography/implementations/BcryptHash.provider';
 import { IHashProvider } from '@/shared/providers/cryptography/IHash.provider';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { UpdatePasswordService } from './updatePassword.service';
 import { FakeTransactionManager } from '@/shared/transactions/fakes/FakeTransactionManager';
 import { SessionVersionMarkerStoreInMemory } from '@/core/accounts/stores/inMemory/SessionVersionMarker.store';
@@ -59,7 +59,7 @@ describe('Update Password', () => {
 	});
 
 	it('rejects a nonexistent user with an opaque reauthentication error', async () => {
-		const nonexistentUserId = new ObjectId().toString();
+		const nonexistentUserId = new Types.ObjectId().toString();
 
 		await expect(
 			service.execute({

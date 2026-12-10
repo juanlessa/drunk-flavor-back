@@ -2,7 +2,7 @@ import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { withActor, withCreator, withEditor } from '@/core/drinks/factories/authorship.factories';
 import { IngredientsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Ingredients.repository';
 import { UnitsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Units.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { CategoriesRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Categories.repository';
 import { BadRequestError, NotFoundError } from '@/shared/error/error.lib';
 import { ICategoriesRepository } from '@/core/drinks/repositories/ICategories.repository';
@@ -117,7 +117,7 @@ describe('Update Drink', () => {
 		await expect(
 			service.execute(
 				withActor({
-					drinkId: new ObjectId().toString(),
+					drinkId: new Types.ObjectId().toString(),
 					name: fileName,
 					mimetype: 'application/json',
 					fileStream: mockedFileStream,
@@ -130,7 +130,7 @@ describe('Update Drink', () => {
 		await expect(
 			service.execute(
 				withActor({
-					drinkId: new ObjectId().toString(),
+					drinkId: new Types.ObjectId().toString(),
 					name: fileName,
 					mimetype: fileMimetype,
 					fileStream: mockedFileStream,

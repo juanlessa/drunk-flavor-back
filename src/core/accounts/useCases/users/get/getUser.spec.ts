@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { UsersRepositoryInMemory } from '@/core/accounts/repositories/inMemory/Users.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { ForbiddenError, NotFoundError } from '@/shared/error/error.lib';
 import { IUsersRepository } from '@/core/accounts/repositories/IUsers.repository';
 import { createUserFactory } from '@/core/accounts/factories/user.factories';
@@ -44,7 +44,7 @@ describe('Get User', () => {
 	});
 
 	it('rejects a nonexistent user', async () => {
-		const nonexistentId = new ObjectId().toString();
+		const nonexistentId = new Types.ObjectId().toString();
 		await expect(service.execute({ id: nonexistentId, actor: admin })).rejects.toBeInstanceOf(NotFoundError);
 	});
 

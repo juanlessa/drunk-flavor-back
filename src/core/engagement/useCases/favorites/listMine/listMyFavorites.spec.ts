@@ -4,13 +4,13 @@ import { Actor } from '@/shared/accessControl/actor.types';
 import { Roles } from '@/shared/accessControl/roles';
 import { decodeCursor } from '@/shared/helpers/cursor.helpers';
 import { IStorageProvider } from '@/shared/providers/storage/IStorage.provider';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ListMyFavoritesService } from './ListMyFavorites.service';
 
 let favoritesRepository: FavoritesRepositoryInMemory;
 let service: ListMyFavoritesService;
-const actor: Actor = { id: new ObjectId().toString(), role: Roles.member };
+const actor: Actor = { id: new Types.ObjectId().toString(), role: Roles.member };
 
 const findDrinksByIds = vi.fn();
 const drinksModule: IDrinksModule = {
@@ -40,7 +40,7 @@ describe('List My Favorites', () => {
 	});
 
 	it('returns each favorite with its drink, with file urls and without authorship', async () => {
-		const drinkId = new ObjectId().toString();
+		const drinkId = new Types.ObjectId().toString();
 		await favoritesRepository.add({ drinkId, userId: actor.id });
 
 		const page = await service.execute({ query: { limit: 10 }, actor });
@@ -64,7 +64,7 @@ describe('List My Favorites', () => {
 
 	it('returns an opaque cursor that leads to the next page', async () => {
 		for (let index = 0; index < 3; index++) {
-			await favoritesRepository.add({ drinkId: new ObjectId().toString(), userId: actor.id });
+			await favoritesRepository.add({ drinkId: new Types.ObjectId().toString(), userId: actor.id });
 		}
 
 		const first = await service.execute({ query: { limit: 2 }, actor });
@@ -79,7 +79,7 @@ describe('List My Favorites', () => {
 
 	it('leaves out a favorite whose drink no longer exists but keeps the cursor', async () => {
 		for (let index = 0; index < 3; index++) {
-			await favoritesRepository.add({ drinkId: new ObjectId().toString(), userId: actor.id });
+			await favoritesRepository.add({ drinkId: new Types.ObjectId().toString(), userId: actor.id });
 		}
 		findDrinksByIds.mockImplementation(({ drinkIds }: { drinkIds: string[] }) =>
 			Promise.resolve(drinkIds.slice(1).map(makeDrink)),

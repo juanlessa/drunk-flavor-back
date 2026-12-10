@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { FAVORITE_DRINK_USER_UNIQUE_INDEX, FavoriteModel } from '@/core/engagement/infra/mongo/entities/favorite.model';
 
 type IndexInfo = { name: string; key: Record<string, number>; unique?: boolean };
@@ -34,11 +34,11 @@ describe('FavoriteModel (integration)', () => {
 	});
 
 	it('keeps drink_id and user_id immutable on update', async () => {
-		const drinkId = new ObjectId().toString();
-		const userId = new ObjectId().toString();
+		const drinkId = new Types.ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const created = await FavoriteModel.create({ drink_id: drinkId, user_id: userId });
 
-		created.set({ drink_id: new ObjectId().toString(), user_id: new ObjectId().toString() });
+		created.set({ drink_id: new Types.ObjectId().toString(), user_id: new Types.ObjectId().toString() });
 		await created.save();
 
 		const reloaded = await FavoriteModel.findById(created._id).lean();
@@ -48,8 +48,8 @@ describe('FavoriteModel (integration)', () => {
 
 	it('stores created_at and no updated_at', async () => {
 		const created = await FavoriteModel.create({
-			drink_id: new ObjectId().toString(),
-			user_id: new ObjectId().toString(),
+			drink_id: new Types.ObjectId().toString(),
+			user_id: new Types.ObjectId().toString(),
 		});
 
 		const stored = await FavoriteModel.findById(created._id).lean();

@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import request from 'supertest';
 import { app } from '@/infrastructure/fastify/app';
 import { AdministrativeEventActions } from '@/core/accounts/constants/administrativeEvent.constants';
@@ -49,12 +49,12 @@ describe('Close User', () => {
 		const commentsRepository = resolveCommentsRepository();
 		const ratingsRepository = resolveRatingsRepository();
 		const comment = await commentsRepository.create({
-			drinkId: new ObjectId().toString(),
+			drinkId: new Types.ObjectId().toString(),
 			userId: target.id,
 			content: 'Comment that must be erased with the account',
 		});
 		const rating = await ratingsRepository.create({
-			drinkId: new ObjectId().toString(),
+			drinkId: new Types.ObjectId().toString(),
 			userId: target.id,
 			value: 4,
 		});

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { MongoServerError } from 'mongodb';
+import { mongo } from 'mongoose';
 import { isDuplicateKeyError, mapDuplicateKeyError } from './duplicateKey.helpers';
 import { ConflictError } from '@/shared/error/error.lib';
 
 const INDEX_NAMES = ['entity_translations_en_name_unique', 'entity_translations_pt_name_unique'] as const;
 
-const buildDuplicateKeyError = (indexName: string): MongoServerError => {
-	const error = new MongoServerError({
+const buildDuplicateKeyError = (indexName: string): InstanceType<typeof mongo.MongoServerError> => {
+	const error = new mongo.MongoServerError({
 		message: `E11000 duplicate key error collection: db.entities index: ${indexName} dup key: { name: "x" }`,
 	});
 	error.code = 11000;

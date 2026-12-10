@@ -7,11 +7,11 @@ import { RatingPermissionModel } from '@/shared/accessControl/entities/rating';
 import { UnitPermissionModel } from '@/shared/accessControl/entities/unit';
 import { UserPermissionModel } from '@/shared/accessControl/entities/user';
 import { Roles } from '@/shared/accessControl/roles';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { describe, expect, it } from 'vitest';
 
-const ownerId = new ObjectId().toString();
-const foreignId = new ObjectId().toString();
+const ownerId = new Types.ObjectId().toString();
+const foreignId = new Types.ObjectId().toString();
 
 const makeUser = (role: UserPermissionModel['role'], id = ownerId): UserPermissionModel => ({
 	__typename: 'User',
@@ -21,17 +21,17 @@ const makeUser = (role: UserPermissionModel['role'], id = ownerId): UserPermissi
 
 const ownRating: RatingPermissionModel = {
 	__typename: 'Rating',
-	id: new ObjectId().toString(),
+	id: new Types.ObjectId().toString(),
 	userId: ownerId,
-	drinkId: new ObjectId().toString(),
+	drinkId: new Types.ObjectId().toString(),
 };
 const foreignRating: RatingPermissionModel = { ...ownRating, userId: foreignId };
 
 const ownComment: CommentPermissionModel = {
 	__typename: 'Comment',
-	id: new ObjectId().toString(),
+	id: new Types.ObjectId().toString(),
 	userId: ownerId,
-	drinkId: new ObjectId().toString(),
+	drinkId: new Types.ObjectId().toString(),
 };
 const foreignComment: CommentPermissionModel = { ...ownComment, userId: foreignId };
 
@@ -104,7 +104,7 @@ describe('User administration permissions', () => {
 const catalogRecord = (typename: 'Category' | 'Unit' | 'Ingredient' | 'Drink', createdBy?: string) =>
 	({
 		__typename: typename,
-		id: new ObjectId().toString(),
+		id: new Types.ObjectId().toString(),
 		...(createdBy ? { createdBy } : {}),
 	}) as CategoryPermissionModel | UnitPermissionModel | IngredientPermissionModel | DrinkPermissionModel;
 

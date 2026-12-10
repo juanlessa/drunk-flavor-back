@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { withActor, withCreator, withEditor } from '@/core/drinks/factories/authorship.factories';
 import { IngredientsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Ingredients.repository';
 import { UnitsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Units.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { UpdateDrinkService } from './UpdateDrink.service';
 import { CategoriesRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Categories.repository';
 import { NotFoundError, ConflictError, BadRequestError, FieldValidationError } from '@/shared/error/error.lib';
@@ -96,7 +96,7 @@ describe('Update Drink', () => {
 		await expect(
 			service.execute(
 				withActor({
-					id: new ObjectId().toString(),
+					id: new Types.ObjectId().toString(),
 					translations: updatedTranslations,
 					ingredients: [createDrinkIngredientInputFactory(ingredient.id, { unitId: unit.id })],
 					garnishes: [],
@@ -131,7 +131,9 @@ describe('Update Drink', () => {
 				withActor({
 					id: createdDrink.id,
 					translations: updatedTranslations,
-					ingredients: [createDrinkIngredientInputFactory(new ObjectId().toString(), { unitId: unit.id })],
+					ingredients: [
+						createDrinkIngredientInputFactory(new Types.ObjectId().toString(), { unitId: unit.id }),
+					],
 					garnishes: [],
 				}),
 			),
@@ -167,7 +169,7 @@ describe('Update Drink', () => {
 						id: createdDrink.id,
 						translations: updatedTranslations,
 						ingredients: [mainLine()],
-						garnishes: [garnishLine(new ObjectId().toString())],
+						garnishes: [garnishLine(new Types.ObjectId().toString())],
 					}),
 				),
 			).rejects.toBeInstanceOf(BadRequestError);

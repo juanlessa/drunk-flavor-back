@@ -1,4 +1,4 @@
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { FACTORY_CREATOR_ID } from '@/core/drinks/factories/authorship.factories';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DrinkGarnish, DrinkIngredient } from '@/core/drinks/entities/drink.entity';
@@ -14,10 +14,10 @@ import { IDrinksRepository } from '@/core/drinks/repositories/IDrinks.repository
  */
 export const describeFindByIngredientsContract = (getRepository: () => IDrinksRepository) => {
 	const buildIngredient = (name: string): Ingredient => ({
-		id: new ObjectId().toString(),
+		id: new Types.ObjectId().toString(),
 		translations: { en: { name }, pt: { name } },
 		category: {
-			id: new ObjectId().toString(),
+			id: new Types.ObjectId().toString(),
 			translations: { en: { name: 'Category' }, pt: { name: 'Categoria' } },
 			isAlcoholic: false,
 			createdAt: new Date(),
@@ -25,7 +25,7 @@ export const describeFindByIngredientsContract = (getRepository: () => IDrinksRe
 		},
 		units: [
 			{
-				id: new ObjectId().toString(),
+				id: new Types.ObjectId().toString(),
 				translations: {
 					en: { name: 'milliliter', namePlural: 'milliliters' },
 					pt: { name: 'mililitro', namePlural: 'mililitros' },

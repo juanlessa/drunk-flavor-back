@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { CREDENTIAL_USER_ID_UNIQUE_INDEX, CredentialModel } from './credential.model';
 
 type IndexInfo = { name: string; key: Record<string, number>; unique?: boolean };
@@ -7,7 +7,7 @@ type IndexInfo = { name: string; key: Record<string, number>; unique?: boolean }
 const getIndexes = async (): Promise<IndexInfo[]> =>
 	(await CredentialModel.collection.indexes()) as unknown as IndexInfo[];
 
-const buildCredentialDocument = (userId = new ObjectId().toString(), passwordHash = 'hashed-password') => ({
+const buildCredentialDocument = (userId = new Types.ObjectId().toString(), passwordHash = 'hashed-password') => ({
 	user_id: userId,
 	password_hash: passwordHash,
 });
@@ -35,14 +35,14 @@ describe('CredentialModel (integration)', () => {
 	});
 
 	it('persists user_id and password_hash on create', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const created = await CredentialModel.create(buildCredentialDocument(userId));
 		expect(created.user_id).toBe(userId);
 		expect(created.password_hash).toBe('hashed-password');
 	});
 
 	it('rejects a duplicate user_id with an 11000 error', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		await CredentialModel.create(buildCredentialDocument(userId));
 		await expect(CredentialModel.create(buildCredentialDocument(userId, 'other-hash'))).rejects.toMatchObject({
 			code: 11000,

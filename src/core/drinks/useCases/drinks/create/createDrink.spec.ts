@@ -4,7 +4,7 @@ import { Unit } from '@/core/drinks/entities/unit.entity';
 import { CategoriesRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Categories.repository';
 import { IngredientsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Ingredients.repository';
 import { UnitsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Units.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CreateDrinkService } from './CreateDrink.service';
 import { Ingredient } from '@/core/drinks/entities/ingredient.entity';
@@ -113,7 +113,9 @@ describe('Create Drink', () => {
 				withActor({
 					translations,
 					ingredients: [
-						createDrinkIngredientInputFactory(createdIngredient.id, { unitId: new ObjectId().toString() }),
+						createDrinkIngredientInputFactory(createdIngredient.id, {
+							unitId: new Types.ObjectId().toString(),
+						}),
 					],
 				}),
 			),
@@ -144,7 +146,7 @@ describe('Create Drink', () => {
 				withActor({
 					translations,
 					ingredients: [
-						createDrinkIngredientInputFactory(new ObjectId().toString(), { unitId: createdUnit.id }),
+						createDrinkIngredientInputFactory(new Types.ObjectId().toString(), { unitId: createdUnit.id }),
 					],
 				}),
 			),
@@ -254,7 +256,7 @@ describe('Create Drink', () => {
 					withActor({
 						translations,
 						ingredients: [mainLine()],
-						garnishes: [exactLine(new ObjectId().toString(), createdUnit.id)],
+						garnishes: [exactLine(new Types.ObjectId().toString(), createdUnit.id)],
 					}),
 				),
 			).rejects.toBeInstanceOf(BadRequestError);

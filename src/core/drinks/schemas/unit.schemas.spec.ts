@@ -1,7 +1,7 @@
 import { createUnitSchema } from '@/core/drinks/useCases/units/create/createUnit.schema';
 import { listUnitsQuerySchema } from '@/core/drinks/useCases/units/list/listUnits.schema';
 import { updateUnitSchema } from '@/core/drinks/useCases/units/update/updateUnit.schema';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { describe, expect, it } from 'vitest';
 
 const validUnit = {
@@ -19,7 +19,8 @@ describe('Unit schemas', () => {
 	it.each([createUnitSchema, updateUnitSchema])(
 		'normalizes names and symbol without adding optional defaults',
 		(schema) => {
-			const input = schema === updateUnitSchema ? { id: new ObjectId().toString(), ...validUnit } : validUnit;
+			const input =
+				schema === updateUnitSchema ? { id: new Types.ObjectId().toString(), ...validUnit } : validUnit;
 			const parsed = schema.parse(input);
 			expect(parsed.translations.en).toEqual({ name: 'milliliter', namePlural: 'milliliters' });
 			expect(parsed.symbol).toBe('mL');
@@ -30,7 +31,7 @@ describe('Unit schemas', () => {
 
 	it.each([createUnitSchema, updateUnitSchema])('keeps optional root fields omitted', (schema) => {
 		const { symbol: _, spaceBeforeSymbol: __, ...unit } = validUnit;
-		const input = schema === updateUnitSchema ? { id: new ObjectId().toString(), ...unit } : unit;
+		const input = schema === updateUnitSchema ? { id: new Types.ObjectId().toString(), ...unit } : unit;
 		const parsed = schema.parse(input);
 		expect(parsed).not.toHaveProperty('symbol');
 		expect(parsed).not.toHaveProperty('spaceBeforeSymbol');
@@ -59,7 +60,8 @@ describe('Unit schemas', () => {
 		['create', createUnitSchema],
 		['update', updateUnitSchema],
 	] as const)('requires both supported translations for %s', (_, schema) => {
-		const baseInput = schema === updateUnitSchema ? { id: new ObjectId().toString(), ...validUnit } : validUnit;
+		const baseInput =
+			schema === updateUnitSchema ? { id: new Types.ObjectId().toString(), ...validUnit } : validUnit;
 		const { en, pt } = validUnit.translations;
 		expect(schema.safeParse({ ...baseInput, translations: { pt } }).success).toBe(false);
 		expect(schema.safeParse({ ...baseInput, translations: { en } }).success).toBe(false);
@@ -69,7 +71,7 @@ describe('Unit schemas', () => {
 		const countUnit = { ...validUnit, kind: 'count', symbol: undefined };
 		const parse = (schema: typeof createUnitSchema | typeof updateUnitSchema, extra: object) =>
 			schema.safeParse({
-				...(schema === updateUnitSchema ? { id: new ObjectId().toString() } : {}),
+				...(schema === updateUnitSchema ? { id: new Types.ObjectId().toString() } : {}),
 				...countUnit,
 				...extra,
 			});

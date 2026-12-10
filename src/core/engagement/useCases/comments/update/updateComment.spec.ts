@@ -4,16 +4,16 @@ import { CommentsRepositoryInMemory } from '@/core/engagement/repositories/inMem
 import { Actor } from '@/shared/accessControl/actor.types';
 import { Roles } from '@/shared/accessControl/roles';
 import { ForbiddenError, NotFoundError } from '@/shared/error/error.lib';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { UpdateCommentService } from './UpdateComment.service';
 
 let commentsRepository: ICommentsRepository;
 let service: UpdateCommentService;
-const ownerId = new ObjectId().toString();
-const drinkId = new ObjectId().toString();
+const ownerId = new Types.ObjectId().toString();
+const drinkId = new Types.ObjectId().toString();
 const owner: Actor = { id: ownerId, role: Roles.member };
-const foreign: Actor = { id: new ObjectId().toString(), role: Roles.member };
+const foreign: Actor = { id: new Types.ObjectId().toString(), role: Roles.member };
 
 describe('Update Comment', () => {
 	beforeEach(() => {
@@ -31,7 +31,7 @@ describe('Update Comment', () => {
 
 	it('rejects a nonexistent comment', async () => {
 		await expect(
-			service.execute({ id: new ObjectId().toString(), content: 'x', actor: owner }),
+			service.execute({ id: new Types.ObjectId().toString(), content: 'x', actor: owner }),
 		).rejects.toBeInstanceOf(NotFoundError);
 	});
 

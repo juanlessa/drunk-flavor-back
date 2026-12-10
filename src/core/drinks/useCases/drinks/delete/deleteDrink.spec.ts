@@ -4,7 +4,7 @@ import { Unit } from '@/core/drinks/entities/unit.entity';
 import { CategoriesRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Categories.repository';
 import { IngredientsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Ingredients.repository';
 import { UnitsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Units.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DeleteDrinkService } from './DeleteDrink.service';
 import { NotFoundError } from '@/shared/error/error.lib';
@@ -84,7 +84,7 @@ describe('Delete Drink', () => {
 	});
 
 	it('should not be able to delete a nonexistent drink', async () => {
-		const nonexistentId = new ObjectId().toString();
+		const nonexistentId = new Types.ObjectId().toString();
 		await expect(service.execute(withActor({ id: nonexistentId }))).rejects.toBeInstanceOf(NotFoundError);
 	});
 
@@ -130,7 +130,7 @@ describe('Delete Drink', () => {
 	});
 
 	it('should not enqueue any cleanup when the drink does not exist', async () => {
-		await expect(service.execute(withActor({ id: new ObjectId().toString() }))).rejects.toBeInstanceOf(
+		await expect(service.execute(withActor({ id: new Types.ObjectId().toString() }))).rejects.toBeInstanceOf(
 			NotFoundError,
 		);
 		expect(cleanupQueueProvider.addMock).not.toHaveBeenCalled();

@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { COMMENT_CONTENT_MAX_LENGTH } from '@/core/engagement/constants/comment.constants';
 import { CommentStatuses } from '@/core/engagement/entities/comment.entity';
 import { CommentModel } from '@/core/engagement/infra/mongo/entities/comment.model';
@@ -38,8 +38,8 @@ describe('CommentModel (integration)', () => {
 	});
 
 	it('allows multiple comments for the same (drink_id, user_id) pair', async () => {
-		const drinkId = new ObjectId().toString();
-		const userId = new ObjectId().toString();
+		const drinkId = new Types.ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 
 		await CommentModel.create({ drink_id: drinkId, user_id: userId, content: 'first' });
 		await CommentModel.create({ drink_id: drinkId, user_id: userId, content: 'second' });
@@ -50,8 +50,8 @@ describe('CommentModel (integration)', () => {
 
 	it('defaults status to visible', async () => {
 		const created = await CommentModel.create({
-			drink_id: new ObjectId().toString(),
-			user_id: new ObjectId().toString(),
+			drink_id: new Types.ObjectId().toString(),
+			user_id: new Types.ObjectId().toString(),
 			content: 'hello',
 		});
 
@@ -59,11 +59,11 @@ describe('CommentModel (integration)', () => {
 	});
 
 	it('keeps drink_id and user_id immutable on update', async () => {
-		const drinkId = new ObjectId().toString();
-		const userId = new ObjectId().toString();
+		const drinkId = new Types.ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const created = await CommentModel.create({ drink_id: drinkId, user_id: userId, content: 'keep' });
 
-		created.set({ drink_id: new ObjectId().toString(), user_id: new ObjectId().toString() });
+		created.set({ drink_id: new Types.ObjectId().toString(), user_id: new Types.ObjectId().toString() });
 		await created.save();
 
 		const reloaded = await CommentModel.findById(created._id).lean();
@@ -72,7 +72,7 @@ describe('CommentModel (integration)', () => {
 	});
 
 	it('trims content and enforces min/max length at the persistence boundary', async () => {
-		const base = { drink_id: new ObjectId().toString(), user_id: new ObjectId().toString() };
+		const base = { drink_id: new Types.ObjectId().toString(), user_id: new Types.ObjectId().toString() };
 
 		const trimmed = await CommentModel.create({ ...base, content: '  spaced  ' });
 		expect(trimmed.content).toBe('spaced');
@@ -85,8 +85,8 @@ describe('CommentModel (integration)', () => {
 
 	it('preserves created_at and advances updated_at on update', async () => {
 		const created = await CommentModel.create({
-			drink_id: new ObjectId().toString(),
-			user_id: new ObjectId().toString(),
+			drink_id: new Types.ObjectId().toString(),
+			user_id: new Types.ObjectId().toString(),
 			content: 'first',
 		});
 		const originalCreatedAt = created.created_at.getTime();

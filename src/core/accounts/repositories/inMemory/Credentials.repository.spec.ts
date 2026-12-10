@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { CredentialsRepositoryInMemory } from './Credentials.repository';
 
 let repository: CredentialsRepositoryInMemory;
@@ -10,7 +10,7 @@ describe('CredentialsRepositoryInMemory', () => {
 	});
 
 	it('assigns id and timestamps on create', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const created = await repository.create({ userId, passwordHash: 'hashed-password' });
 
 		expect(created.id).toEqual(expect.any(String));
@@ -21,15 +21,15 @@ describe('CredentialsRepositoryInMemory', () => {
 	});
 
 	it('findByUserId returns the single credential or null', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		await repository.create({ userId, passwordHash: 'hashed-password' });
 
 		expect((await repository.findByUserId(userId))?.passwordHash).toBe('hashed-password');
-		expect(await repository.findByUserId(new ObjectId().toString())).toBeNull();
+		expect(await repository.findByUserId(new Types.ObjectId().toString())).toBeNull();
 	});
 
 	it('update replaces the passwordHash of an existing credential', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		await repository.create({ userId, passwordHash: 'hashed-password' });
 
 		await repository.update({ userId, passwordHash: 'new-hash' });
@@ -38,8 +38,8 @@ describe('CredentialsRepositoryInMemory', () => {
 	});
 
 	it('deleteByUserId removes only the matching credential', async () => {
-		const userId = new ObjectId().toString();
-		const otherUser = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
+		const otherUser = new Types.ObjectId().toString();
 		await repository.create({ userId, passwordHash: 'a' });
 		await repository.create({ userId: otherUser, passwordHash: 'b' });
 

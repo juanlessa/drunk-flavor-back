@@ -1,20 +1,20 @@
 import { FavoritesRepositoryInMemory } from '@/core/engagement/repositories/inMemory/Favorites.repository';
 import { Actor } from '@/shared/accessControl/actor.types';
 import { Roles } from '@/shared/accessControl/roles';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { RemoveFavoriteService } from './RemoveFavorite.service';
 
 let favoritesRepository: FavoritesRepositoryInMemory;
 let service: RemoveFavoriteService;
 let drinkId: string;
-const actor: Actor = { id: new ObjectId().toString(), role: Roles.member };
+const actor: Actor = { id: new Types.ObjectId().toString(), role: Roles.member };
 
 describe('Remove Favorite', () => {
 	beforeEach(() => {
 		favoritesRepository = new FavoritesRepositoryInMemory();
 		service = new RemoveFavoriteService(favoritesRepository);
-		drinkId = new ObjectId().toString();
+		drinkId = new Types.ObjectId().toString();
 	});
 
 	it('removes the favorite of the actor', async () => {
@@ -30,7 +30,7 @@ describe('Remove Favorite', () => {
 	});
 
 	it('leaves the favorite of another user untouched', async () => {
-		const otherUserId = new ObjectId().toString();
+		const otherUserId = new Types.ObjectId().toString();
 		await favoritesRepository.add({ drinkId, userId: otherUserId });
 
 		await service.execute({ drinkId, actor });

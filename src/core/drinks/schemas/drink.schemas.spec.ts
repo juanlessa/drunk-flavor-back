@@ -1,9 +1,9 @@
 import { createDrinkSchema } from '@/core/drinks/useCases/drinks/create/createDrink.schema';
 import { updateDrinkSchema } from '@/core/drinks/useCases/drinks/update/updateDrink.schema';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { describe, expect, it } from 'vitest';
 
-const id = () => new ObjectId().toString();
+const id = () => new Types.ObjectId().toString();
 
 const translations = {
 	en: { name: '  MOJITO  ', method: '  Muddle and stir  ' },

@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import {
 	TOKEN_EXPIRES_AT_TTL_INDEX,
 	TOKEN_UNIQUE_INDEX,
@@ -14,8 +14,8 @@ type IndexInfo = { name: string; key: Record<string, number>; unique?: boolean; 
 const getIndexes = async (): Promise<IndexInfo[]> => (await TokenModel.collection.indexes()) as unknown as IndexInfo[];
 
 const buildToken = (overrides?: Partial<CreateToken>): CreateToken => ({
-	tokenHash: overrides?.tokenHash ?? new ObjectId().toString(),
-	userId: overrides?.userId ?? new ObjectId().toString(),
+	tokenHash: overrides?.tokenHash ?? new Types.ObjectId().toString(),
+	userId: overrides?.userId ?? new Types.ObjectId().toString(),
 	type: overrides?.type ?? 'email-verification',
 	expiresAt: overrides?.expiresAt ?? new Date(Date.now() + 60 * 60 * 1000),
 });
@@ -61,13 +61,13 @@ describe('TokenModel (integration)', () => {
 	});
 
 	it('rejects a duplicate token with an 11000 error', async () => {
-		const tokenHash = new ObjectId().toString();
+		const tokenHash = new Types.ObjectId().toString();
 		await TokenModel.create(buildTokenDocument({ tokenHash }));
 		await expect(TokenModel.create(buildTokenDocument({ tokenHash }))).rejects.toMatchObject({ code: 11000 });
 	});
 
 	it('rejects a duplicate (user_id, type) pair with an 11000 error', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		await TokenModel.create(buildTokenDocument({ userId, type: 'forgot-password' }));
 		await expect(TokenModel.create(buildTokenDocument({ userId, type: 'forgot-password' }))).rejects.toMatchObject({
 			code: 11000,
@@ -75,7 +75,7 @@ describe('TokenModel (integration)', () => {
 	});
 
 	it('allows the same user_id with distinct token types', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		await TokenModel.create(buildTokenDocument({ userId, type: 'email-verification' }));
 		await expect(TokenModel.create(buildTokenDocument({ userId, type: 'forgot-password' }))).resolves.toBeDefined();
 	});
@@ -84,7 +84,7 @@ describe('TokenModel (integration)', () => {
 		const created = await TokenModel.create(buildTokenDocument());
 		const originalCreatedAt = created.created_at.getTime();
 		const originalUpdatedAt = created.updated_at.getTime();
-		created.token_hash = new ObjectId().toString();
+		created.token_hash = new Types.ObjectId().toString();
 		const updated = await created.save();
 		expect(updated.created_at.getTime()).toBe(originalCreatedAt);
 		expect(updated.updated_at.getTime()).toBeGreaterThanOrEqual(originalUpdatedAt);

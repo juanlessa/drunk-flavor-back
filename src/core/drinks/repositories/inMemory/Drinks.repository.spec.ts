@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { withCreator, withEditor } from '@/core/drinks/factories/authorship.factories';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { DrinksRepositoryInMemory } from './Drinks.repository';
 import { Category } from '@/core/drinks/entities/category.entity';
 import { Unit } from '@/core/drinks/entities/unit.entity';
@@ -11,7 +11,7 @@ import { createDrinkIngredientFactory } from '@/core/drinks/factories/drink.fact
 import { describeFindByIngredientsContract } from '../testing/findByIngredients.contract';
 
 const buildCategory = (): Category => ({
-	id: new ObjectId().toString(),
+	id: new Types.ObjectId().toString(),
 	translations: { en: { name: 'Syrup' }, pt: { name: 'Xarope' } },
 	isAlcoholic: false,
 	createdAt: new Date(),
@@ -19,7 +19,7 @@ const buildCategory = (): Category => ({
 });
 
 const buildUnit = (): Unit => ({
-	id: new ObjectId().toString(),
+	id: new Types.ObjectId().toString(),
 	translations: {
 		en: { name: 'milliliter', namePlural: 'milliliters' },
 		pt: { name: 'mililitro', namePlural: 'mililitros' },
@@ -31,7 +31,7 @@ const buildUnit = (): Unit => ({
 });
 
 const buildIngredient = (): Ingredient => ({
-	id: new ObjectId().toString(),
+	id: new Types.ObjectId().toString(),
 	translations: { en: { name: 'Lime' }, pt: { name: 'Limão' } },
 	category: buildCategory(),
 	units: [buildUnit()],
@@ -86,7 +86,7 @@ describe('DrinksRepositoryInMemory', () => {
 
 	it('throws NotFoundError when updating a missing id', async () => {
 		await expect(
-			repository.update(withEditor({ id: new ObjectId().toString(), translations: { en: { name: 'X' } } })),
+			repository.update(withEditor({ id: new Types.ObjectId().toString(), translations: { en: { name: 'X' } } })),
 		).rejects.toBeInstanceOf(NotFoundError);
 	});
 
@@ -117,7 +117,7 @@ describe('DrinksRepositoryInMemory', () => {
 	});
 
 	it('throws NotFoundError when deleting a missing id', async () => {
-		await expect(repository.delete(new ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
+		await expect(repository.delete(new Types.ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
 	});
 
 	it('applies rating deltas and resets the average when the count reaches zero', async () => {

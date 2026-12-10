@@ -1,4 +1,4 @@
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DrinkIngredientAmountTypes } from '@/core/drinks/constants/drink.constants';
 import { Category } from '@/core/drinks/entities/category.entity';
@@ -35,7 +35,7 @@ export type CatalogAuthorshipSubject = {
 
 /** Snapshots of a category and a unit, for the repositories whose records embed them. */
 export const buildCategorySnapshot = (): Category => ({
-	id: new ObjectId().toString(),
+	id: new Types.ObjectId().toString(),
 	translations: { en: { name: 'Syrup' }, pt: { name: 'Xarope' } },
 	isAlcoholic: false,
 	createdAt: new Date(),
@@ -43,7 +43,7 @@ export const buildCategorySnapshot = (): Category => ({
 });
 
 export const buildUnitSnapshot = (): Unit => ({
-	id: new ObjectId().toString(),
+	id: new Types.ObjectId().toString(),
 	translations: {
 		en: { name: 'milliliter', namePlural: 'milliliters' },
 		pt: { name: 'mililitro', namePlural: 'mililitros' },
@@ -55,7 +55,7 @@ export const buildUnitSnapshot = (): Unit => ({
 });
 
 export const buildIngredientSnapshot = (): Ingredient => ({
-	id: new ObjectId().toString(),
+	id: new Types.ObjectId().toString(),
 	translations: { en: { name: 'Gin' }, pt: { name: 'Gin' } },
 	category: buildCategorySnapshot(),
 	units: [buildUnitSnapshot()],

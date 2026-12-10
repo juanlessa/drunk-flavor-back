@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { FACTORY_CREATOR_ID } from '@/core/drinks/factories/authorship.factories';
 import { withEditor } from '@/core/drinks/factories/authorship.factories';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { CategoriesRepository } from './Categories.repository';
 import { CategoryModel } from '../entities/category.model';
 import { CreateCategory } from '@/core/drinks/dtos/category.dtos';
@@ -50,9 +50,9 @@ describe('CategoriesRepository (integration)', () => {
 
 	it('throws NotFoundError on update/delete of a missing id and returns the updated doc on success', async () => {
 		await expect(
-			repository.update(withEditor({ id: new ObjectId().toString(), isAlcoholic: true })),
+			repository.update(withEditor({ id: new Types.ObjectId().toString(), isAlcoholic: true })),
 		).rejects.toBeInstanceOf(NotFoundError);
-		await expect(repository.delete(new ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
+		await expect(repository.delete(new Types.ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
 
 		const created = await repository.create(buildCategory({ en: 'Citrus', pt: 'Cítrico' }));
 		const updated = await repository.update(withEditor({ id: created.id, isAlcoholic: true }));
@@ -95,7 +95,7 @@ describe('CategoriesRepository (integration)', () => {
 
 	it('orders findAll deterministically with the _id tie-breaker under equal sort keys', async () => {
 		const sharedDate = new Date('2024-01-01T00:00:00.000Z');
-		const ids = [new ObjectId(), new ObjectId(), new ObjectId()];
+		const ids = [new Types.ObjectId(), new Types.ObjectId(), new Types.ObjectId()];
 		await CategoryModel.collection.insertMany(
 			ids.map((id, index) => ({
 				_id: id,
@@ -132,7 +132,7 @@ describe('CategoriesRepository (integration)', () => {
 		});
 
 		it('returns null for an id that is valid but does not exist', async () => {
-			expect(await repository.findById(new ObjectId().toString())).toBeNull();
+			expect(await repository.findById(new Types.ObjectId().toString())).toBeNull();
 		});
 
 		it.each([
@@ -140,7 +140,7 @@ describe('CategoriesRepository (integration)', () => {
 			{ title: 'while changing the names', data: { translations: { en: { name: 'Other' } } } },
 		])('throws NotFoundError when updating a missing document {{title}}', async ({ data }) => {
 			await expect(
-				repository.update(withEditor({ id: new ObjectId().toString(), ...data })),
+				repository.update(withEditor({ id: new Types.ObjectId().toString(), ...data })),
 			).rejects.toBeInstanceOf(NotFoundError);
 		});
 

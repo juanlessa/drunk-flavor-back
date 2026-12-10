@@ -1,4 +1,4 @@
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { withCreator } from '@/core/drinks/factories/authorship.factories';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Ingredient } from '@/core/drinks/entities/ingredient.entity';
@@ -98,7 +98,7 @@ describe('Generate Method', () => {
 	it('should not be able to write a method for a recipe with a nonexistent ingredient', async () => {
 		await expect(
 			service.execute({
-				ingredients: [createDrinkIngredientInputFactory(new ObjectId().toString(), { unitId: unit.id })],
+				ingredients: [createDrinkIngredientInputFactory(new Types.ObjectId().toString(), { unitId: unit.id })],
 				preparation: buildPlan([addIngredient()]),
 			}),
 		).rejects.toBeInstanceOf(BadRequestError);

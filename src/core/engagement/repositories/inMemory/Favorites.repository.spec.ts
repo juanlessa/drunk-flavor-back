@@ -1,10 +1,10 @@
 import { FavoritesRepositoryInMemory } from '@/core/engagement/repositories/inMemory/Favorites.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 let repository: FavoritesRepositoryInMemory;
-const drinkId = new ObjectId().toString();
-const userId = new ObjectId().toString();
+const drinkId = new Types.ObjectId().toString();
+const userId = new Types.ObjectId().toString();
 
 describe('FavoritesRepositoryInMemory', () => {
 	beforeEach(() => {
@@ -31,11 +31,11 @@ describe('FavoritesRepositoryInMemory', () => {
 		const added: string[] = [];
 		for (let index = 0; index < 5; index++) {
 			vi.setSystemTime(new Date(2025, 0, 1, 0, 0, index));
-			const created = await repository.add({ drinkId: new ObjectId().toString(), userId });
+			const created = await repository.add({ drinkId: new Types.ObjectId().toString(), userId });
 			added.push(created.drinkId);
 		}
 		vi.useRealTimers();
-		await repository.add({ drinkId: new ObjectId().toString(), userId: new ObjectId().toString() });
+		await repository.add({ drinkId: new Types.ObjectId().toString(), userId: new Types.ObjectId().toString() });
 
 		const first = await repository.findPageByUser(userId, { limit: 2 });
 		const second = await repository.findPageByUser(userId, { limit: 2, cursor: first.nextCursor ?? undefined });

@@ -1,4 +1,4 @@
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { describe, expect, it } from 'vitest';
 import { userAdministrationReasonValidation, userIdValidation } from './user.schemas';
 
@@ -7,8 +7,8 @@ const firstIssueMessage = (result: { success: boolean; error?: { issues: { messa
 
 describe('User schemas', () => {
 	describe('userIdValidation', () => {
-		it('accepts a valid ObjectId', () => {
-			const id = new ObjectId().toString();
+		it('accepts a valid Types.ObjectId', () => {
+			const id = new Types.ObjectId().toString();
 
 			expect(userIdValidation.parse(id)).toBe(id);
 		});

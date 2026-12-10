@@ -4,14 +4,14 @@ import { FavoritesRepositoryInMemory } from '@/core/engagement/repositories/inMe
 import { Actor } from '@/shared/accessControl/actor.types';
 import { Roles } from '@/shared/accessControl/roles';
 import { ConflictError, NotFoundError } from '@/shared/error/error.lib';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AddFavoriteService } from './AddFavorite.service';
 
 let favoritesRepository: FavoritesRepositoryInMemory;
 let service: AddFavoriteService;
 let drinkId: string;
-const actor: Actor = { id: new ObjectId().toString(), role: Roles.member };
+const actor: Actor = { id: new Types.ObjectId().toString(), role: Roles.member };
 
 const findDrinkById = vi.fn();
 const drinksModule: IDrinksModule = {
@@ -25,7 +25,7 @@ describe('Add Favorite', () => {
 	beforeEach(() => {
 		favoritesRepository = new FavoritesRepositoryInMemory();
 		service = new AddFavoriteService(favoritesRepository, drinksModule);
-		drinkId = new ObjectId().toString();
+		drinkId = new Types.ObjectId().toString();
 		findDrinkById.mockReset().mockResolvedValue({ id: drinkId });
 	});
 
@@ -53,7 +53,7 @@ describe('Add Favorite', () => {
 	describe('favorites limit', () => {
 		const fill = async (count: number) => {
 			for (let index = 0; index < count; index++) {
-				await favoritesRepository.add({ drinkId: new ObjectId().toString(), userId: actor.id });
+				await favoritesRepository.add({ drinkId: new Types.ObjectId().toString(), userId: actor.id });
 			}
 		};
 

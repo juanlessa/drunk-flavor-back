@@ -1,9 +1,12 @@
 import { HTTP_STATUS } from '@/shared/constants/http.constants';
 import { ErrorResponse } from '@/shared/error/error.dtos';
 import { logger } from '@/shared/providers/logger';
-import { MongoError } from 'mongodb';
+import { mongo } from 'mongoose';
 
-export const instanceOfMongoError = (error: unknown): error is MongoError => error instanceof MongoError;
+// The class comes from the driver Mongoose itself uses, so errors it throws are always `instanceof` it.
+type MongoError = InstanceType<typeof mongo.MongoError>;
+
+export const instanceOfMongoError = (error: unknown): error is MongoError => error instanceof mongo.MongoError;
 
 export const handleMongoError = (error: MongoError): ErrorResponse => {
 	logger.error({ err: error }, `mongo.handleMongoError(${error.name}): ${error.code} - ${error.message}`);

@@ -1,5 +1,4 @@
-import { CollationOptions } from 'mongodb';
-import { IndexOptions, Schema } from 'mongoose';
+import { IndexOptions, mongo, Schema } from 'mongoose';
 import { TranslationName, Translations, Languages, Language } from '@/core/drinks/types/translations';
 import { TranslationSchema } from '../types/translations.types';
 import { DeepPartial } from '@/shared/types/utility.types';
@@ -9,7 +8,7 @@ import { DeepPartial } from '@/shared/types/utility.types';
  * so "Limão", "limao" and "LIMÃO" are the same name.
  * Queries must use the same collation as the index to be able to use it.
  */
-export const NAME_COLLATION_BY_LANGUAGE: Readonly<Record<Language, CollationOptions>> = {
+export const NAME_COLLATION_BY_LANGUAGE: Readonly<Record<Language, mongo.CollationOptions>> = {
 	en: { locale: 'en', strength: 1 },
 	pt: { locale: 'pt', strength: 1 },
 };
@@ -30,7 +29,7 @@ const TRANSLATED_FIELD_PATTERN = /^translations\.(\w+)\./;
  * language's alphabetical order ("Água" before "Zebra") instead of binary order.
  * The first translated sort field decides the language; other sorts keep the default collation.
  */
-export const getSortCollation = (sort: Record<string, unknown> | undefined): CollationOptions | undefined => {
+export const getSortCollation = (sort: Record<string, unknown> | undefined): mongo.CollationOptions | undefined => {
 	const language = Object.keys(sort ?? {})
 		.map((field) => TRANSLATED_FIELD_PATTERN.exec(field)?.[1])
 		.find((value): value is Language => value !== undefined && value in Languages);
@@ -43,7 +42,7 @@ export const getSortCollation = (sort: Record<string, unknown> | undefined): Col
  */
 export const findByTranslatedName = async <T>(
 	names: DeepPartial<Translations<TranslationName>>,
-	findOne: (filter: Record<string, string>, collation: CollationOptions) => Promise<T | null>,
+	findOne: (filter: Record<string, string>, collation: mongo.CollationOptions) => Promise<T | null>,
 ): Promise<T | null> => {
 	const languages = Object.keys(Languages) as Language[];
 	for (const language of languages) {

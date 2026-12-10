@@ -4,7 +4,7 @@ import { Unit } from '@/core/drinks/entities/unit.entity';
 import { CategoriesRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Categories.repository';
 import { IngredientsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Ingredients.repository';
 import { UnitsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Units.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CreateIngredientService } from './CreateIngredient.service';
 import { Ingredient } from '@/core/drinks/entities/ingredient.entity';
@@ -99,7 +99,7 @@ describe('Create Ingredient', () => {
 			service.execute(
 				withActor({
 					translations,
-					categoryId: new ObjectId().toString(),
+					categoryId: new Types.ObjectId().toString(),
 					unitIds: [createdUnit.id],
 				}),
 			),
@@ -112,7 +112,7 @@ describe('Create Ingredient', () => {
 				withActor({
 					translations,
 					categoryId: createdCategory.id,
-					unitIds: [new ObjectId().toString()],
+					unitIds: [new Types.ObjectId().toString()],
 				}),
 			),
 		).rejects.toBeInstanceOf(BadRequestError);

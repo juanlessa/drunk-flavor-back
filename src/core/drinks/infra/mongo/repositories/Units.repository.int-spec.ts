@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { FACTORY_CREATOR_ID } from '@/core/drinks/factories/authorship.factories';
 import { withEditor } from '@/core/drinks/factories/authorship.factories';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { UnitsRepository } from './Units.repository';
 import { UnitModel } from '../entities/unit.model';
 import { CreateUnit } from '@/core/drinks/dtos/unit.dtos';
@@ -54,9 +54,9 @@ describe('UnitsRepository (integration)', () => {
 
 	it('throws NotFoundError on update/delete of a missing id and returns the updated doc on success', async () => {
 		await expect(
-			repository.update(withEditor({ id: new ObjectId().toString(), allowDecimal: false })),
+			repository.update(withEditor({ id: new Types.ObjectId().toString(), allowDecimal: false })),
 		).rejects.toBeInstanceOf(NotFoundError);
-		await expect(repository.delete(new ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
+		await expect(repository.delete(new Types.ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
 
 		const created = await repository.create(buildUnit({ en: 'milliliter', pt: 'mililitro' }));
 		const updated = await repository.update(withEditor({ id: created.id, allowDecimal: false }));
@@ -99,7 +99,7 @@ describe('UnitsRepository (integration)', () => {
 
 	it('orders findAll deterministically with the _id tie-breaker under equal sort keys', async () => {
 		const sharedDate = new Date('2024-01-01T00:00:00.000Z');
-		const ids = [new ObjectId(), new ObjectId(), new ObjectId()];
+		const ids = [new Types.ObjectId(), new Types.ObjectId(), new Types.ObjectId()];
 		await UnitModel.collection.insertMany(
 			ids.map((id, index) => ({
 				_id: id,
@@ -140,7 +140,7 @@ describe('UnitsRepository (integration)', () => {
 
 			expect((await repository.findById(each.id))?.useIngredientName).toBe(true);
 			expect(await repository.findById(plain.id)).not.toHaveProperty('useIngredientName');
-			const raw = await UnitModel.collection.findOne({ _id: new ObjectId(each.id) });
+			const raw = await UnitModel.collection.findOne({ _id: new Types.ObjectId(each.id) });
 			expect(raw?.['use_ingredient_name']).toBe(true);
 		});
 
@@ -171,7 +171,7 @@ describe('UnitsRepository (integration)', () => {
 		});
 
 		it('returns null for an id that is valid but does not exist', async () => {
-			expect(await repository.findById(new ObjectId().toString())).toBeNull();
+			expect(await repository.findById(new Types.ObjectId().toString())).toBeNull();
 		});
 
 		it.each([
@@ -183,7 +183,7 @@ describe('UnitsRepository (integration)', () => {
 			{ title: 'while changing the symbol', data: { symbol: 'ml' } },
 		])('throws NotFoundError when updating a missing document {{title}}', async ({ data }) => {
 			await expect(
-				repository.update(withEditor({ id: new ObjectId().toString(), ...data })),
+				repository.update(withEditor({ id: new Types.ObjectId().toString(), ...data })),
 			).rejects.toBeInstanceOf(NotFoundError);
 		});
 
@@ -248,7 +248,9 @@ describe('UnitsRepository (integration)', () => {
 			const updated = await repository.update(withEditor({ id: created.id, symbol: null }));
 
 			expect(updated).not.toHaveProperty('symbol');
-			expect(await UnitModel.collection.findOne({ _id: new ObjectId(created.id) })).not.toHaveProperty('symbol');
+			expect(await UnitModel.collection.findOne({ _id: new Types.ObjectId(created.id) })).not.toHaveProperty(
+				'symbol',
+			);
 			expect(await rawSearchKeys(created.id)).toEqual(['liter', 'liters', 'litro', 'litros']);
 		});
 

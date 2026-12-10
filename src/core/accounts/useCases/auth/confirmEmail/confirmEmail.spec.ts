@@ -14,7 +14,7 @@ import { NodeCryptoProvider } from '@/shared/providers/cryptography/implementati
 import { env } from '@/env';
 import { TokenTypes } from '@/core/accounts/constants/token.constants';
 import { TokensRepositoryInMemory } from '@/core/accounts/repositories/inMemory/Tokens.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { SessionVersionMarkerStoreInMemory } from '@/core/accounts/stores/inMemory/SessionVersionMarker.store';
 import { FakeTransactionManager } from '@/shared/transactions/fakes/FakeTransactionManager';
 
@@ -113,7 +113,7 @@ describe('Confirm Email', () => {
 
 	it('rejects a verification token whose user no longer exists', async () => {
 		const token = await cryptoProvider.generateToken(env.VERIFICATION_TOKEN_SIZE);
-		const nonexistentUserId = new ObjectId().toString();
+		const nonexistentUserId = new Types.ObjectId().toString();
 		await tokensRepository.create({
 			tokenHash: cryptoProvider.hashToken(token),
 			userId: nonexistentUserId,

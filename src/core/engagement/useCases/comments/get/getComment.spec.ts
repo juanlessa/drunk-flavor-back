@@ -2,14 +2,14 @@ import { CommentStatuses } from '@/core/engagement/entities/comment.entity';
 import { ICommentsRepository } from '@/core/engagement/repositories/IComments.repository';
 import { CommentsRepositoryInMemory } from '@/core/engagement/repositories/inMemory/Comments.repository';
 import { NotFoundError } from '@/shared/error/error.lib';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { GetCommentService } from './GetComment.service';
 
 let commentsRepository: ICommentsRepository;
 let service: GetCommentService;
-const drinkId = new ObjectId().toString();
-const userId = new ObjectId().toString();
+const drinkId = new Types.ObjectId().toString();
+const userId = new Types.ObjectId().toString();
 
 describe('Get Comment', () => {
 	beforeEach(() => {
@@ -30,6 +30,6 @@ describe('Get Comment', () => {
 	});
 
 	it('rejects a nonexistent comment', async () => {
-		await expect(service.execute({ id: new ObjectId().toString() })).rejects.toBeInstanceOf(NotFoundError);
+		await expect(service.execute({ id: new Types.ObjectId().toString() })).rejects.toBeInstanceOf(NotFoundError);
 	});
 });

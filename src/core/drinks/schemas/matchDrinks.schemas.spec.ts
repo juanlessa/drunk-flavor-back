@@ -1,10 +1,10 @@
 import { MAX_QUERY_LIMIT } from '@/shared/constants/query.constants';
 import { matchDrinksQuerySchema, matchDrinksSchema } from '@/core/drinks/useCases/drinks/match/matchDrinks.schema';
 import { MAX_DRINK_MATCH_INGREDIENTS } from '@/core/drinks/constants/drink.constants';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { describe, expect, it } from 'vitest';
 
-const id = () => new ObjectId().toString();
+const id = () => new Types.ObjectId().toString();
 const parseBody = (body: unknown) => matchDrinksSchema.safeParse(body);
 const parseQuery = (query: unknown) => matchDrinksQuerySchema.safeParse(query);
 const issuesOf = (result: ReturnType<typeof parseBody> | ReturnType<typeof parseQuery>) =>
@@ -52,7 +52,7 @@ describe('Match drinks schemas', () => {
 			]);
 		});
 
-		it('points at the id that is not a valid ObjectId', () => {
+		it('points at the id that is not a valid Types.ObjectId', () => {
 			expect(issuesOf(parseBody({ ingredientIds: [id(), 'not-an-id'] }))).toEqual([
 				{ path: ['ingredientIds', 1], message: 'apiResponses.drinks.invalidIngredientIdFormat' },
 			]);

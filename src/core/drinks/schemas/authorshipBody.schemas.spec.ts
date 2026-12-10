@@ -1,4 +1,4 @@
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { describe, expect, it } from 'vitest';
 import { createCategoryFactory } from '@/core/drinks/factories/category.factories';
 import { createDrinkFactory, createDrinkIngredientInputFactory } from '@/core/drinks/factories/drink.factories';
@@ -13,7 +13,7 @@ import { updateIngredientSchema } from '@/core/drinks/useCases/ingredients/updat
 import { createUnitSchema } from '@/core/drinks/useCases/units/create/createUnit.schema';
 import { updateUnitSchema } from '@/core/drinks/useCases/units/update/updateUnit.schema';
 
-const id = () => new ObjectId().toString();
+const id = () => new Types.ObjectId().toString();
 const { createdBy: _unit, ...unit } = createUnitFactory();
 const { createdBy: _category, ...category } = createCategoryFactory();
 const ingredient = { ...createIngredientFactory(), categoryId: id(), unitIds: [id()] };

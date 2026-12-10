@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { withCreator, withEditor } from '@/core/drinks/factories/authorship.factories';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { IngredientsRepositoryInMemory } from './Ingredients.repository';
 import { Category } from '@/core/drinks/entities/category.entity';
 import { Unit } from '@/core/drinks/entities/unit.entity';
@@ -8,7 +8,7 @@ import { Ingredient } from '@/core/drinks/entities/ingredient.entity';
 import { NotFoundError } from '@/shared/error/error.lib';
 
 const buildCategory = (): Category => ({
-	id: new ObjectId().toString(),
+	id: new Types.ObjectId().toString(),
 	translations: { en: { name: 'Syrup' }, pt: { name: 'Xarope' } },
 	isAlcoholic: false,
 	createdAt: new Date(),
@@ -16,7 +16,7 @@ const buildCategory = (): Category => ({
 });
 
 const buildUnit = (): Unit => ({
-	id: new ObjectId().toString(),
+	id: new Types.ObjectId().toString(),
 	translations: {
 		en: { name: 'milliliter', namePlural: 'milliliters' },
 		pt: { name: 'mililitro', namePlural: 'mililitros' },
@@ -50,7 +50,7 @@ describe('IngredientsRepositoryInMemory', () => {
 		const first = await createIngredient(repository, { en: 'Lime', pt: 'Limão' });
 		const second = await createIngredient(repository, { en: 'Mint', pt: 'Hortelã' });
 
-		const result = await repository.findByIdList([first.id, second.id, new ObjectId().toString()]);
+		const result = await repository.findByIdList([first.id, second.id, new Types.ObjectId().toString()]);
 
 		expect(result.map((ingredient) => ingredient.id).sort()).toEqual([first.id, second.id].sort());
 	});
@@ -59,12 +59,12 @@ describe('IngredientsRepositoryInMemory', () => {
 		await createIngredient(repository, { en: 'Lime', pt: 'Limão' });
 
 		expect(await repository.findByIdList([])).toEqual([]);
-		expect(await repository.findByIdList([new ObjectId().toString()])).toEqual([]);
+		expect(await repository.findByIdList([new Types.ObjectId().toString()])).toEqual([]);
 	});
 
 	it('throws NotFoundError when updating a missing id', async () => {
 		await expect(
-			repository.update(withEditor({ id: new ObjectId().toString(), translations: { en: { name: 'X' } } })),
+			repository.update(withEditor({ id: new Types.ObjectId().toString(), translations: { en: { name: 'X' } } })),
 		).rejects.toBeInstanceOf(NotFoundError);
 	});
 
@@ -87,7 +87,7 @@ describe('IngredientsRepositoryInMemory', () => {
 	});
 
 	it('throws NotFoundError when deleting a missing id', async () => {
-		await expect(repository.delete(new ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
+		await expect(repository.delete(new Types.ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
 	});
 
 	it('finds an ingredient by name across languages', async () => {

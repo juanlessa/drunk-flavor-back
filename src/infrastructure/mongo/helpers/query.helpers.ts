@@ -1,5 +1,4 @@
-import { CollationOptions } from 'mongodb';
-import { Model, PipelineStage, QueryFilter } from 'mongoose';
+import { Model, mongo, PipelineStage, QueryFilter } from 'mongoose';
 import { DEFAULT_QUERY_PARAMS } from '@/shared/constants/query.constants';
 import { QueryParams, SortOrder } from '@/shared/types/query.types';
 import { escapeRegExp } from '@/shared/helpers/regex.helpers';
@@ -12,7 +11,7 @@ import {
 } from '../constants/search.constants';
 
 export type BuildQueryOptions<T> = {
-	collation?: CollationOptions;
+	collation?: mongo.CollationOptions;
 	/** Extra conditions every returned document must also match, on top of the search. */
 	filter?: QueryFilter<T>;
 	/** Replaces the pagination derived from the `limit` and `page` of the query parameters. */

@@ -1,6 +1,6 @@
 import { User } from '@/core/accounts/entities/user.entity';
 import { UsersRepositoryInMemory } from '@/core/accounts/repositories/inMemory/Users.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { NotFoundError, ForbiddenError } from '@/shared/error/error.lib';
 import { IUsersRepository } from '@/core/accounts/repositories/IUsers.repository';
@@ -80,7 +80,7 @@ describe('Update User Role', () => {
 	});
 
 	it('rejects a nonexistent user', async () => {
-		const nonexistentId = new ObjectId().toString();
+		const nonexistentId = new Types.ObjectId().toString();
 		await expect(
 			service.execute({
 				userId: nonexistentId,

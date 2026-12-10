@@ -1,4 +1,4 @@
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { FavoritesRepositoryInMemory } from '@/core/engagement/repositories/inMemory/Favorites.repository';
 import { DeleteFavoritesByUserService } from './DeleteFavoritesByUser.service';
@@ -13,10 +13,10 @@ describe('Delete Favorites By User', () => {
 	});
 
 	it('deletes every favorite of a user and returns the count', async () => {
-		const userId = new ObjectId().toString();
-		await favoritesRepository.add({ drinkId: new ObjectId().toString(), userId });
-		await favoritesRepository.add({ drinkId: new ObjectId().toString(), userId });
-		await favoritesRepository.add({ drinkId: new ObjectId().toString(), userId: new ObjectId().toString() });
+		const userId = new Types.ObjectId().toString();
+		await favoritesRepository.add({ drinkId: new Types.ObjectId().toString(), userId });
+		await favoritesRepository.add({ drinkId: new Types.ObjectId().toString(), userId });
+		await favoritesRepository.add({ drinkId: new Types.ObjectId().toString(), userId: new Types.ObjectId().toString() });
 
 		await expect(service.execute({ userId })).resolves.toBe(2);
 		expect(favoritesRepository.collection).toHaveLength(1);

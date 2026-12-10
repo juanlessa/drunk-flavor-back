@@ -5,7 +5,7 @@ import { ICommentsRepository } from '@/core/engagement/repositories/IComments.re
 import { CommentsRepositoryInMemory } from '@/core/engagement/repositories/inMemory/Comments.repository';
 import { IAccountsModule, PublicProfile } from '@/core/accounts/public';
 import { Roles } from '@/shared/accessControl/roles';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ListCommentsService } from './ListComments.service';
 import { ListCommentsByDrinkService } from '../listByDrink/ListCommentsByDrink.service';
@@ -13,8 +13,8 @@ import { ListMyCommentsService } from '../listMine/ListMyComments.service';
 
 const query: CommentListQuery = { page: 1, limit: 50, sort: { createdAt: -1, id: -1 } };
 let commentsRepository: ICommentsRepository;
-const drinkId = new ObjectId().toString();
-const actor: Actor = { id: new ObjectId().toString(), role: Roles.member };
+const drinkId = new Types.ObjectId().toString();
+const actor: Actor = { id: new Types.ObjectId().toString(), role: Roles.member };
 const actorProfile: PublicProfile = { id: actor.id, name: 'Ada', surname: 'Lovelace', avatarUrl: 'https://a.png' };
 
 const findPublicProfilesByIds = vi.fn<IAccountsModule['findPublicProfilesByIds']>();
@@ -61,7 +61,7 @@ describe('List Comments', () => {
 	});
 
 	it('returns a null author when the account no longer exists', async () => {
-		await commentsRepository.create({ drinkId, userId: new ObjectId().toString(), content: 'orphan' });
+		await commentsRepository.create({ drinkId, userId: new Types.ObjectId().toString(), content: 'orphan' });
 
 		const result = await new ListCommentsByDrinkService(commentsRepository, accountsModule).execute({
 			drinkId,
@@ -74,7 +74,7 @@ describe('List Comments', () => {
 	it('returns an empty array for a valid nonexistent drink without resolving authors', async () => {
 		expect(
 			await new ListCommentsByDrinkService(commentsRepository, accountsModule).execute({
-				drinkId: new ObjectId().toString(),
+				drinkId: new Types.ObjectId().toString(),
 				query,
 			}),
 		).toEqual([]);

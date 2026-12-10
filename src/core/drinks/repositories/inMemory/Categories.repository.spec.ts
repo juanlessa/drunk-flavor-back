@@ -1,4 +1,4 @@
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { FACTORY_CREATOR_ID } from '@/core/drinks/factories/authorship.factories';
 import { withEditor } from '@/core/drinks/factories/authorship.factories';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -32,7 +32,7 @@ describe('CategoriesRepositoryInMemory', () => {
 		const created = await repository.create(buildCategory({ en: 'Citrus', pt: 'Cítrico' }));
 
 		expect(await repository.findById(created.id)).toBe(created);
-		expect(await repository.findById(new ObjectId().toString())).toBeNull();
+		expect(await repository.findById(new Types.ObjectId().toString())).toBeNull();
 	});
 
 	describe('findByName', () => {
@@ -59,7 +59,7 @@ describe('CategoriesRepositoryInMemory', () => {
 	describe('update', () => {
 		it('throws NotFoundError for a missing id', async () => {
 			await expect(
-				repository.update(withEditor({ id: new ObjectId().toString(), isAlcoholic: true })),
+				repository.update(withEditor({ id: new Types.ObjectId().toString(), isAlcoholic: true })),
 			).rejects.toBeInstanceOf(NotFoundError);
 		});
 
@@ -89,7 +89,7 @@ describe('CategoriesRepositoryInMemory', () => {
 
 	describe('delete', () => {
 		it('throws NotFoundError for a missing id', async () => {
-			await expect(repository.delete(new ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
+			await expect(repository.delete(new Types.ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
 		});
 
 		it('removes the category and returns it', async () => {

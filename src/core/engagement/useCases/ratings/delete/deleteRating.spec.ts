@@ -5,17 +5,17 @@ import { RatingsRepositoryInMemory } from '@/core/engagement/repositories/inMemo
 import { Roles } from '@/shared/accessControl/roles';
 import { ForbiddenError, NotFoundError } from '@/shared/error/error.lib';
 import { FakeTransactionManager } from '@/shared/transactions/fakes/FakeTransactionManager';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DeleteRatingService } from './DeleteRating.service';
 
 let ratingsRepository: IRatingsRepository;
 let service: DeleteRatingService;
-const ownerId = new ObjectId().toString();
-const drinkId = new ObjectId().toString();
+const ownerId = new Types.ObjectId().toString();
+const drinkId = new Types.ObjectId().toString();
 const owner: Actor = { id: ownerId, role: Roles.member };
-const admin: Actor = { id: new ObjectId().toString(), role: Roles.admin };
-const foreignMember: Actor = { id: new ObjectId().toString(), role: Roles.member };
+const admin: Actor = { id: new Types.ObjectId().toString(), role: Roles.admin };
+const foreignMember: Actor = { id: new Types.ObjectId().toString(), role: Roles.member };
 const drinksModule: IDrinksModule = {
 	findDrinkById: vi.fn().mockResolvedValue(null),
 	findDrinksByIds: vi.fn().mockResolvedValue([]),
@@ -47,7 +47,7 @@ describe('Delete Rating', () => {
 	});
 
 	it('rejects a nonexistent rating', async () => {
-		await expect(service.execute({ id: new ObjectId().toString(), actor: owner })).rejects.toBeInstanceOf(
+		await expect(service.execute({ id: new Types.ObjectId().toString(), actor: owner })).rejects.toBeInstanceOf(
 			NotFoundError,
 		);
 	});

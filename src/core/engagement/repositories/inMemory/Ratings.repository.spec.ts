@@ -1,14 +1,14 @@
 import { RatingListQuery } from '@/core/engagement/dtos/rating.dtos';
 import { RatingsRepositoryInMemory } from '@/core/engagement/repositories/inMemory/Ratings.repository';
 import { ConflictError } from '@/shared/error/error.lib';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 const query: RatingListQuery = { page: 1, limit: 50, sort: { createdAt: -1, id: -1 } };
 
 let repository: RatingsRepositoryInMemory;
-const drinkId = new ObjectId().toString();
-const userId = new ObjectId().toString();
+const drinkId = new Types.ObjectId().toString();
+const userId = new Types.ObjectId().toString();
 
 describe('RatingsRepositoryInMemory', () => {
 	beforeEach(() => {
@@ -30,7 +30,7 @@ describe('RatingsRepositoryInMemory', () => {
 	});
 
 	it('finds by drink and by user', async () => {
-		const otherUser = new ObjectId().toString();
+		const otherUser = new Types.ObjectId().toString();
 		await repository.create({ drinkId, userId, value: 4 });
 		await repository.create({ drinkId, userId: otherUser, value: 3 });
 
@@ -40,13 +40,13 @@ describe('RatingsRepositoryInMemory', () => {
 	});
 
 	it('returns an empty array for a valid nonexistent drink', async () => {
-		expect(await repository.findByDrink(new ObjectId().toString(), query)).toEqual([]);
+		expect(await repository.findByDrink(new Types.ObjectId().toString(), query)).toEqual([]);
 	});
 
 	it('applies sort and deterministic id tie-breaker for equal timestamps', async () => {
 		const sameDate = new Date('2024-01-01T00:00:00Z');
-		const first = await repository.create({ drinkId, userId: new ObjectId().toString(), value: 1 });
-		const second = await repository.create({ drinkId, userId: new ObjectId().toString(), value: 2 });
+		const first = await repository.create({ drinkId, userId: new Types.ObjectId().toString(), value: 1 });
+		const second = await repository.create({ drinkId, userId: new Types.ObjectId().toString(), value: 2 });
 		first.createdAt = sameDate;
 		second.createdAt = sameDate;
 
@@ -57,7 +57,7 @@ describe('RatingsRepositoryInMemory', () => {
 
 	it('returns exact bulk delete counts including zero', async () => {
 		await repository.create({ drinkId, userId, value: 4 });
-		await repository.create({ drinkId, userId: new ObjectId().toString(), value: 3 });
+		await repository.create({ drinkId, userId: new Types.ObjectId().toString(), value: 3 });
 
 		expect(await repository.deleteByDrink(drinkId)).toBe(2);
 		expect(await repository.deleteByDrink(drinkId)).toBe(0);
@@ -66,7 +66,7 @@ describe('RatingsRepositoryInMemory', () => {
 
 	it('paginates results', async () => {
 		for (let index = 0; index < 5; index += 1) {
-			await repository.create({ drinkId: new ObjectId().toString(), userId, value: 3 });
+			await repository.create({ drinkId: new Types.ObjectId().toString(), userId, value: 3 });
 		}
 		const page = await repository.findByUser(userId, { page: 2, limit: 2, sort: { createdAt: -1, id: -1 } });
 		expect(page.length).toBe(2);

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { withActor, withCreator } from '@/core/drinks/factories/authorship.factories';
 import { CategoriesRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Categories.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { NotFoundError } from '@/shared/error/error.lib';
 import { DeleteCategoryService } from './DeleteCategory.service';
 import { ICategoriesRepository } from '@/core/drinks/repositories/ICategories.repository';
@@ -29,7 +29,7 @@ describe('Delete category', () => {
 	});
 
 	it('should not be able to delete a nonexistent ingredient', async () => {
-		const nonexistentId = new ObjectId().toString();
+		const nonexistentId = new Types.ObjectId().toString();
 		await expect(service.execute(withActor({ id: nonexistentId }))).rejects.toBeInstanceOf(NotFoundError);
 	});
 });

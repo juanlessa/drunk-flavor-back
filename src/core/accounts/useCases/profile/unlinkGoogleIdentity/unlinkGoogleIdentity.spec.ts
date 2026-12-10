@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { IdentityProviders } from '@/core/accounts/constants/identity.constants';
 import { createUserFactory } from '@/core/accounts/factories/user.factories';
 import { CredentialsRepositoryInMemory } from '@/core/accounts/repositories/inMemory/Credentials.repository';
@@ -85,7 +85,7 @@ describe('Unlink Google Identity', () => {
 	it('only touches the identity of the user who asked', async () => {
 		const user = await seedAccount({ password: true, google: true });
 		await identitiesRepository.create({
-			userId: new ObjectId().toString(),
+			userId: new Types.ObjectId().toString(),
 			provider: IdentityProviders.google,
 			providerSubject: 'another-google-sub',
 		});
@@ -132,7 +132,9 @@ describe('Unlink Google Identity', () => {
 	});
 
 	it('rejects a user that does not exist', async () => {
-		await expect(service.execute({ userId: new ObjectId().toString() })).rejects.toBeInstanceOf(NotFoundError);
+		await expect(service.execute({ userId: new Types.ObjectId().toString() })).rejects.toBeInstanceOf(
+			NotFoundError,
+		);
 	});
 
 	it('fails when the marker cannot be raised, so a disconnection is never left without it', async () => {

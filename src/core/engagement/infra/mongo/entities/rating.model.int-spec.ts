@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { RATING_DRINK_USER_UNIQUE_INDEX, RatingModel } from '@/core/engagement/infra/mongo/entities/rating.model';
 
 type IndexInfo = { name: string; key: Record<string, number>; unique?: boolean };
@@ -48,11 +48,11 @@ describe('RatingModel (integration)', () => {
 	});
 
 	it('keeps drink_id and user_id immutable on update', async () => {
-		const drinkId = new ObjectId().toString();
-		const userId = new ObjectId().toString();
+		const drinkId = new Types.ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const created = await RatingModel.create({ drink_id: drinkId, user_id: userId, value: 3 });
 
-		created.set({ drink_id: new ObjectId().toString(), user_id: new ObjectId().toString() });
+		created.set({ drink_id: new Types.ObjectId().toString(), user_id: new Types.ObjectId().toString() });
 		await created.save();
 
 		const reloaded = await RatingModel.findById(created._id).lean();
@@ -62,8 +62,8 @@ describe('RatingModel (integration)', () => {
 
 	it('preserves created_at and advances updated_at on update', async () => {
 		const created = await RatingModel.create({
-			drink_id: new ObjectId().toString(),
-			user_id: new ObjectId().toString(),
+			drink_id: new Types.ObjectId().toString(),
+			user_id: new Types.ObjectId().toString(),
 			value: 3,
 		});
 		const originalCreatedAt = created.created_at.getTime();
@@ -77,7 +77,7 @@ describe('RatingModel (integration)', () => {
 	});
 
 	it('rejects out-of-range and non-integer values at the Mongoose boundary', async () => {
-		const base = { drink_id: new ObjectId().toString(), user_id: new ObjectId().toString() };
+		const base = { drink_id: new Types.ObjectId().toString(), user_id: new Types.ObjectId().toString() };
 
 		await expect(RatingModel.create({ ...base, value: 0 })).rejects.toThrow();
 		await expect(RatingModel.create({ ...base, value: 6 })).rejects.toThrow();

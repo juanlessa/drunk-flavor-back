@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { UsersRepositoryInMemory } from './Users.repository';
 import { createUserFactory } from '@/core/accounts/factories/user.factories';
 import { NotFoundError } from '@/shared/error/error.lib';
@@ -39,7 +39,7 @@ describe('UsersRepositoryInMemory', () => {
 			const created = await repository.create(createUserFactory({ email: 'byid@example.com' }));
 
 			expect((await repository.findById(created.id))?.email).toBe('byid@example.com');
-			expect(await repository.findById(new ObjectId().toString())).toBeNull();
+			expect(await repository.findById(new Types.ObjectId().toString())).toBeNull();
 		});
 	});
 
@@ -48,7 +48,7 @@ describe('UsersRepositoryInMemory', () => {
 			const first = await repository.create(createUserFactory({ email: 'first@example.com' }));
 			await repository.create(createUserFactory({ email: 'second@example.com' }));
 
-			const found = await repository.findByIds([first.id, new ObjectId().toString()]);
+			const found = await repository.findByIds([first.id, new Types.ObjectId().toString()]);
 
 			expect(found.map((user) => user.email)).toEqual(['first@example.com']);
 		});
@@ -67,9 +67,9 @@ describe('UsersRepositoryInMemory', () => {
 		});
 
 		it('throws NotFoundError when the id is missing', async () => {
-			await expect(repository.update({ id: new ObjectId().toString(), name: 'Jane' })).rejects.toBeInstanceOf(
-				NotFoundError,
-			);
+			await expect(
+				repository.update({ id: new Types.ObjectId().toString(), name: 'Jane' }),
+			).rejects.toBeInstanceOf(NotFoundError);
 		});
 	});
 
@@ -115,7 +115,7 @@ describe('UsersRepositoryInMemory', () => {
 		});
 
 		it('throws NotFoundError when the id is missing', async () => {
-			await expect(repository.delete(new ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
+			await expect(repository.delete(new Types.ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
 		});
 	});
 });

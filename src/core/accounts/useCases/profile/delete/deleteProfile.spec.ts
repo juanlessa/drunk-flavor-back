@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { UsersRepositoryInMemory } from '@/core/accounts/repositories/inMemory/Users.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { NotFoundError } from '@/shared/error/error.lib';
 import { IUsersRepository } from '@/core/accounts/repositories/IUsers.repository';
 import { createUserFactory } from '@/core/accounts/factories/user.factories';
@@ -75,7 +75,7 @@ describe('Delete Profile', () => {
 	});
 
 	it('rejects a nonexistent profile', async () => {
-		const nonexistentId = new ObjectId().toString();
+		const nonexistentId = new Types.ObjectId().toString();
 		await expect(service.execute({ id: nonexistentId })).rejects.toBeInstanceOf(NotFoundError);
 	});
 
@@ -170,7 +170,7 @@ describe('Delete Profile', () => {
 	});
 
 	it('does not enqueue any cleanup when the profile does not exist', async () => {
-		await expect(service.execute({ id: new ObjectId().toString() })).rejects.toBeInstanceOf(NotFoundError);
+		await expect(service.execute({ id: new Types.ObjectId().toString() })).rejects.toBeInstanceOf(NotFoundError);
 		expect(cleanupQueueProvider.addMock).not.toHaveBeenCalled();
 	});
 

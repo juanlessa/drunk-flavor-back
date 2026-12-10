@@ -1,14 +1,14 @@
 import { CommentStatuses } from '@/core/engagement/entities/comment.entity';
 import { CommentListQuery } from '@/core/engagement/dtos/comment.dtos';
 import { CommentsRepositoryInMemory } from '@/core/engagement/repositories/inMemory/Comments.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 const query: CommentListQuery = { page: 1, limit: 50, sort: { createdAt: -1, id: -1 } };
 
 let repository: CommentsRepositoryInMemory;
-const drinkId = new ObjectId().toString();
-const userId = new ObjectId().toString();
+const drinkId = new Types.ObjectId().toString();
+const userId = new Types.ObjectId().toString();
 
 describe('CommentsRepositoryInMemory', () => {
 	beforeEach(() => {

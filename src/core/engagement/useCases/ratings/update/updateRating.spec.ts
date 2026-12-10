@@ -5,16 +5,16 @@ import { RatingsRepositoryInMemory } from '@/core/engagement/repositories/inMemo
 import { Roles } from '@/shared/accessControl/roles';
 import { ForbiddenError, NotFoundError } from '@/shared/error/error.lib';
 import { FakeTransactionManager } from '@/shared/transactions/fakes/FakeTransactionManager';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { UpdateRatingService } from './UpdateRating.service';
 
 let ratingsRepository: IRatingsRepository;
 let service: UpdateRatingService;
-const ownerId = new ObjectId().toString();
-const drinkId = new ObjectId().toString();
+const ownerId = new Types.ObjectId().toString();
+const drinkId = new Types.ObjectId().toString();
 const owner: Actor = { id: ownerId, role: Roles.member };
-const foreign: Actor = { id: new ObjectId().toString(), role: Roles.member };
+const foreign: Actor = { id: new Types.ObjectId().toString(), role: Roles.member };
 const drinksModule: IDrinksModule = {
 	findDrinkById: vi.fn().mockResolvedValue(null),
 	findDrinksByIds: vi.fn().mockResolvedValue([]),
@@ -39,9 +39,9 @@ describe('Update Rating', () => {
 	});
 
 	it('rejects a nonexistent rating', async () => {
-		await expect(service.execute({ id: new ObjectId().toString(), value: 3, actor: owner })).rejects.toBeInstanceOf(
-			NotFoundError,
-		);
+		await expect(
+			service.execute({ id: new Types.ObjectId().toString(), value: 3, actor: owner }),
+		).rejects.toBeInstanceOf(NotFoundError);
 	});
 
 	it('forbids updating a foreign rating', async () => {

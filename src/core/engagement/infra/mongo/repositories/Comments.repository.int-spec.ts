@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { CommentListQuery } from '@/core/engagement/dtos/comment.dtos';
 import { CommentStatuses } from '@/core/engagement/entities/comment.entity';
 import { CommentModel } from '@/core/engagement/infra/mongo/entities/comment.model';
@@ -20,8 +20,8 @@ describe('CommentsRepository (integration)', () => {
 
 	it('persists multiple comments for the same drink and user pair', async () => {
 		repository = new CommentsRepository();
-		const drinkId = new ObjectId().toString();
-		const userId = new ObjectId().toString();
+		const drinkId = new Types.ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		await repository.create({ drinkId, userId, content: 'first' });
 		await repository.create({ drinkId, userId, content: 'second' });
 		expect(await repository.findByUser(userId, query)).toHaveLength(2);
@@ -29,8 +29,8 @@ describe('CommentsRepository (integration)', () => {
 
 	it('maps snake_case persistence to camelCase domain data', async () => {
 		repository = new CommentsRepository();
-		const drinkId = new ObjectId().toString();
-		const userId = new ObjectId().toString();
+		const drinkId = new Types.ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const created = await repository.create({ drinkId, userId, content: 'first' });
 		const persisted = await CommentModel.findById(created.id).lean();
 
@@ -41,8 +41,8 @@ describe('CommentsRepository (integration)', () => {
 
 	it('updates only content and preserves associations and status', async () => {
 		repository = new CommentsRepository();
-		const drinkId = new ObjectId().toString();
-		const userId = new ObjectId().toString();
+		const drinkId = new Types.ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const created = await repository.create({ drinkId, userId, content: 'first' });
 		const updated = await repository.update({ id: created.id, content: 'edited' });
 
@@ -51,8 +51,8 @@ describe('CommentsRepository (integration)', () => {
 
 	it('updates only status and preserves content and associations', async () => {
 		repository = new CommentsRepository();
-		const drinkId = new ObjectId().toString();
-		const userId = new ObjectId().toString();
+		const drinkId = new Types.ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const created = await repository.create({ drinkId, userId, content: 'keep' });
 		const updated = await repository.updateStatus({ id: created.id, status: CommentStatuses.hidden });
 
@@ -62,8 +62,8 @@ describe('CommentsRepository (integration)', () => {
 	it('returns domain documents without Mongo internals', async () => {
 		repository = new CommentsRepository();
 		const created = await repository.create({
-			drinkId: new ObjectId().toString(),
-			userId: new ObjectId().toString(),
+			drinkId: new Types.ObjectId().toString(),
+			userId: new Types.ObjectId().toString(),
 			content: 'lean',
 		});
 		const found = await repository.findById(created.id);
@@ -75,8 +75,8 @@ describe('CommentsRepository (integration)', () => {
 
 	it('applies visibility and find variants correctly', async () => {
 		repository = new CommentsRepository();
-		const drinkId = new ObjectId().toString();
-		const userId = new ObjectId().toString();
+		const drinkId = new Types.ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const visible = await repository.create({ drinkId, userId, content: 'visible' });
 		const hidden = await repository.create({ drinkId, userId, content: 'hidden' });
 		await repository.updateStatus({ id: hidden.id, status: CommentStatuses.hidden });
@@ -88,8 +88,8 @@ describe('CommentsRepository (integration)', () => {
 
 	it('lists all statuses globally and deletes one comment by id', async () => {
 		repository = new CommentsRepository();
-		const drinkId = new ObjectId().toString();
-		const userId = new ObjectId().toString();
+		const drinkId = new Types.ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const visible = await repository.create({ drinkId, userId, content: 'visible' });
 		const hidden = await repository.create({ drinkId, userId, content: 'hidden' });
 		await repository.updateStatus({ id: hidden.id, status: CommentStatuses.hidden });
@@ -102,7 +102,7 @@ describe('CommentsRepository (integration)', () => {
 
 	it('handles invalid and missing ids consistently', async () => {
 		repository = new CommentsRepository();
-		const missingId = new ObjectId().toString();
+		const missingId = new Types.ObjectId().toString();
 
 		expect(await repository.findById('invalid-id')).toBeNull();
 		await expect(repository.update({ id: missingId, content: 'missing' })).rejects.toBeInstanceOf(NotFoundError);
@@ -115,10 +115,10 @@ describe('CommentsRepository (integration)', () => {
 
 	it('returns exact bulk delete counts including zero on repeat', async () => {
 		repository = new CommentsRepository();
-		const drinkId = new ObjectId().toString();
-		const userId = new ObjectId().toString();
+		const drinkId = new Types.ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		await repository.create({ drinkId, userId, content: 'a' });
-		await repository.create({ drinkId, userId: new ObjectId().toString(), content: 'b' });
+		await repository.create({ drinkId, userId: new Types.ObjectId().toString(), content: 'b' });
 
 		expect(await repository.deleteByDrink(drinkId)).toBe(2);
 		expect(await repository.deleteByDrink(drinkId)).toBe(0);
@@ -127,13 +127,13 @@ describe('CommentsRepository (integration)', () => {
 
 	it('maps createdAt and id sort fields to Mongo across pages', async () => {
 		repository = new CommentsRepository();
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const sharedDate = new Date('2024-01-01T00:00:00.000Z');
-		const ids = [new ObjectId(), new ObjectId(), new ObjectId()];
+		const ids = [new Types.ObjectId(), new Types.ObjectId(), new Types.ObjectId()];
 		await CommentModel.collection.insertMany(
 			ids.map((id) => ({
 				_id: id,
-				drink_id: new ObjectId().toString(),
+				drink_id: new Types.ObjectId().toString(),
 				user_id: userId,
 				content: 'ordered',
 				status: CommentStatuses.visible,

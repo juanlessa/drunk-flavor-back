@@ -1,6 +1,6 @@
 import { CategoriesRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Categories.repository';
 import { withActor, withCreator } from '@/core/drinks/factories/authorship.factories';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { UpdateCategoryService } from './UpdateCategory.service';
 import { Category } from '@/core/drinks/entities/category.entity';
@@ -45,7 +45,7 @@ describe('Update Category', () => {
 		await expect(
 			service.execute(
 				withActor({
-					id: new ObjectId().toString(),
+					id: new Types.ObjectId().toString(),
 					translations: updatedTranslations,
 					isAlcoholic: updatedIsAlcoholic,
 				}),

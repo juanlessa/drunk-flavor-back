@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { FavoriteModel } from '@/core/engagement/infra/mongo/entities/favorite.model';
 import { FavoritesRepository } from '@/core/engagement/infra/mongo/repositories/Favorites.repository';
 
@@ -17,8 +17,8 @@ describe('FavoritesRepository (integration)', () => {
 
 	describe('add', () => {
 		it('returns the existing favorite when the pair is added again', async () => {
-			const drinkId = new ObjectId().toString();
-			const userId = new ObjectId().toString();
+			const drinkId = new Types.ObjectId().toString();
+			const userId = new Types.ObjectId().toString();
 
 			const first = await repository.add({ drinkId, userId });
 			const second = await repository.add({ drinkId, userId });
@@ -29,8 +29,8 @@ describe('FavoritesRepository (integration)', () => {
 		});
 
 		it('resolves a concurrent first add to one record and no error', async () => {
-			const drinkId = new ObjectId().toString();
-			const userId = new ObjectId().toString();
+			const drinkId = new Types.ObjectId().toString();
+			const userId = new Types.ObjectId().toString();
 
 			const results = await Promise.all(Array.from({ length: 8 }, () => repository.add({ drinkId, userId })));
 
@@ -41,8 +41,8 @@ describe('FavoritesRepository (integration)', () => {
 
 	describe('remove', () => {
 		it('reports whether a favorite was removed', async () => {
-			const drinkId = new ObjectId().toString();
-			const userId = new ObjectId().toString();
+			const drinkId = new Types.ObjectId().toString();
+			const userId = new Types.ObjectId().toString();
 			await repository.add({ drinkId, userId });
 
 			await expect(repository.remove({ drinkId, userId })).resolves.toBe(true);
@@ -54,7 +54,7 @@ describe('FavoritesRepository (integration)', () => {
 		const seed = async (userId: string, count: number) => {
 			const created: { drinkId: string; createdAt: Date }[] = [];
 			for (let index = 0; index < count; index++) {
-				const drinkId = new ObjectId().toString();
+				const drinkId = new Types.ObjectId().toString();
 				// Fixed, distinct dates, because a real clock would make the order depend on timing.
 				const createdAt = new Date(Date.UTC(2025, 0, 1, 0, 0, index));
 				await FavoriteModel.create({ drink_id: drinkId, user_id: userId, created_at: createdAt });
@@ -64,9 +64,9 @@ describe('FavoritesRepository (integration)', () => {
 		};
 
 		it('pages newest first without repeating or skipping any favorite', async () => {
-			const userId = new ObjectId().toString();
+			const userId = new Types.ObjectId().toString();
 			const created = await seed(userId, 5);
-			await seed(new ObjectId().toString(), 2);
+			await seed(new Types.ObjectId().toString(), 2);
 
 			const first = await repository.findPageByUser(userId, { limit: 2 });
 			const second = await repository.findPageByUser(userId, { limit: 2, cursor: first.nextCursor ?? undefined });
@@ -81,7 +81,7 @@ describe('FavoritesRepository (integration)', () => {
 		});
 
 		it('returns no cursor when the page is the last one, even if it is full', async () => {
-			const userId = new ObjectId().toString();
+			const userId = new Types.ObjectId().toString();
 			await seed(userId, 2);
 
 			const page = await repository.findPageByUser(userId, { limit: 2 });
@@ -91,11 +91,11 @@ describe('FavoritesRepository (integration)', () => {
 		});
 
 		it('breaks ties between favorites created at the same instant by id', async () => {
-			const userId = new ObjectId().toString();
+			const userId = new Types.ObjectId().toString();
 			const createdAt = new Date(Date.UTC(2025, 0, 1));
 			for (let index = 0; index < 5; index++) {
 				await FavoriteModel.create({
-					drink_id: new ObjectId().toString(),
+					drink_id: new Types.ObjectId().toString(),
 					user_id: userId,
 					created_at: createdAt,
 				});
@@ -116,10 +116,10 @@ describe('FavoritesRepository (integration)', () => {
 
 	describe('findDrinkIdsByUser', () => {
 		it('lists the drink ids of the user only', async () => {
-			const userId = new ObjectId().toString();
-			const drinkId = new ObjectId().toString();
+			const userId = new Types.ObjectId().toString();
+			const drinkId = new Types.ObjectId().toString();
 			await repository.add({ drinkId, userId });
-			await repository.add({ drinkId: new ObjectId().toString(), userId: new ObjectId().toString() });
+			await repository.add({ drinkId: new Types.ObjectId().toString(), userId: new Types.ObjectId().toString() });
 
 			await expect(repository.findDrinkIdsByUser(userId)).resolves.toEqual([drinkId]);
 		});
@@ -127,25 +127,25 @@ describe('FavoritesRepository (integration)', () => {
 
 	describe('findByDrinkAndUser and countByUser', () => {
 		it('finds the pair and counts the favorites of the user only', async () => {
-			const userId = new ObjectId().toString();
-			const drinkId = new ObjectId().toString();
+			const userId = new Types.ObjectId().toString();
+			const drinkId = new Types.ObjectId().toString();
 			await repository.add({ drinkId, userId });
-			await repository.add({ drinkId: new ObjectId().toString(), userId });
-			await repository.add({ drinkId, userId: new ObjectId().toString() });
+			await repository.add({ drinkId: new Types.ObjectId().toString(), userId });
+			await repository.add({ drinkId, userId: new Types.ObjectId().toString() });
 
 			expect((await repository.findByDrinkAndUser(drinkId, userId))?.drinkId).toBe(drinkId);
-			expect(await repository.findByDrinkAndUser(new ObjectId().toString(), userId)).toBeNull();
+			expect(await repository.findByDrinkAndUser(new Types.ObjectId().toString(), userId)).toBeNull();
 			expect(await repository.countByUser(userId)).toBe(2);
 		});
 	});
 
 	describe('deleteByUser and deleteByDrink', () => {
 		it('deletes only what matches', async () => {
-			const userId = new ObjectId().toString();
-			const drinkId = new ObjectId().toString();
+			const userId = new Types.ObjectId().toString();
+			const drinkId = new Types.ObjectId().toString();
 			await repository.add({ drinkId, userId });
-			await repository.add({ drinkId, userId: new ObjectId().toString() });
-			await repository.add({ drinkId: new ObjectId().toString(), userId });
+			await repository.add({ drinkId, userId: new Types.ObjectId().toString() });
+			await repository.add({ drinkId: new Types.ObjectId().toString(), userId });
 
 			await expect(repository.deleteByDrink(drinkId)).resolves.toBe(2);
 			await expect(repository.deleteByUser(userId)).resolves.toBe(1);

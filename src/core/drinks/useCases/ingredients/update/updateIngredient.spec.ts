@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { withActor, withCreator } from '@/core/drinks/factories/authorship.factories';
 import { IngredientsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Ingredients.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { UpdateIngredientService } from './UpdateIngredient.service';
 import { CategoriesRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Categories.repository';
 import { UnitsRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Units.repository';
@@ -106,7 +106,7 @@ describe('Update Ingredient', () => {
 		await expect(
 			service.execute(
 				withActor({
-					id: new ObjectId().toString(),
+					id: new Types.ObjectId().toString(),
 					translations: updatedTranslations,
 					categoryId: updatedCategory.id,
 					unitIds: [updatedUnit.id],
@@ -141,7 +141,7 @@ describe('Update Ingredient', () => {
 				withActor({
 					id: createdIngredient.id,
 					translations: updatedTranslations,
-					categoryId: new ObjectId().toString(),
+					categoryId: new Types.ObjectId().toString(),
 					unitIds: [updatedUnit.id],
 				}),
 			),
@@ -154,7 +154,7 @@ describe('Update Ingredient', () => {
 					id: createdIngredient.id,
 					translations: updatedTranslations,
 					categoryId: updatedCategory.id,
-					unitIds: [new ObjectId().toString()],
+					unitIds: [new Types.ObjectId().toString()],
 				}),
 			),
 		).rejects.toBeInstanceOf(BadRequestError);

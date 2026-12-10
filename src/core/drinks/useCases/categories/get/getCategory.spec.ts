@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { withCreator } from '@/core/drinks/factories/authorship.factories';
 import { CategoriesRepositoryInMemory } from '@/core/drinks/repositories/inMemory/Categories.repository';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { GetCategoryService } from './GetCategory.service';
 import { NotFoundError } from '@/shared/error/error.lib';
 import { ICategoriesRepository } from '@/core/drinks/repositories/ICategories.repository';
@@ -28,7 +28,7 @@ describe('Get Ingredient', () => {
 	});
 
 	it('should not be able to find a nonexistent category', async () => {
-		const nonexistentId = new ObjectId().toString();
+		const nonexistentId = new Types.ObjectId().toString();
 
 		await expect(service.execute({ id: nonexistentId })).rejects.toBeInstanceOf(NotFoundError);
 	});

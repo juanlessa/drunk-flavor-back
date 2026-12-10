@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { CredentialsRepository } from './Credentials.repository';
 import { CredentialModel } from '../entities/credential.model';
 import { CredentialAlreadyExistsError } from '@/core/accounts/errors/credential.errors';
@@ -18,7 +18,7 @@ describe('CredentialsRepository (integration)', () => {
 	});
 
 	it('creates and reads back a camelCase credential without __v', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const created = await repository.create({ userId, passwordHash: 'hashed-password' });
 		expect(created.userId).toBe(userId);
 		expect(created.id).toEqual(expect.any(String));
@@ -28,11 +28,11 @@ describe('CredentialsRepository (integration)', () => {
 	});
 
 	it('findByUserId returns null when there is no credential', async () => {
-		expect(await repository.findByUserId(new ObjectId().toString())).toBeNull();
+		expect(await repository.findByUserId(new Types.ObjectId().toString())).toBeNull();
 	});
 
 	it('reports whether a user has a password credential', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		expect(await repository.existsByUserId(userId)).toBe(false);
 
 		await repository.create({ userId, passwordHash: 'hashed-password' });
@@ -41,21 +41,21 @@ describe('CredentialsRepository (integration)', () => {
 	});
 
 	it('updates the passwordHash of an existing credential', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		await repository.create({ userId, passwordHash: 'hashed-password' });
 		await repository.update({ userId, passwordHash: 'new-hash' });
 		expect((await repository.findByUserId(userId))?.passwordHash).toBe('new-hash');
 	});
 
 	it('deleteByUserId removes the credential', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		await repository.create({ userId, passwordHash: 'hashed-password' });
 		await repository.deleteByUserId(userId);
 		expect(await repository.findByUserId(userId)).toBeNull();
 	});
 
 	it('translates duplicate credentials to CredentialAlreadyExistsError', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		await repository.create({ userId, passwordHash: 'hashed-password' });
 		await expect(repository.create({ userId, passwordHash: 'other-hash' })).rejects.toBeInstanceOf(
 			CredentialAlreadyExistsError,
@@ -63,7 +63,7 @@ describe('CredentialsRepository (integration)', () => {
 	});
 
 	it('resolves a concurrent duplicate userId race to one record and one rejection', async () => {
-		const userId = new ObjectId().toString();
+		const userId = new Types.ObjectId().toString();
 		const results = await Promise.allSettled([
 			repository.create({ userId, passwordHash: 'hashed-password' }),
 			repository.create({ userId, passwordHash: 'other-hash' }),

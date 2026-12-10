@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { IdentityProviders } from '@/core/accounts/constants/identity.constants';
 import { createUserFactory } from '@/core/accounts/factories/user.factories';
 import { ICredentialsRepository } from '@/core/accounts/repositories/ICredentials.repository';
@@ -78,6 +78,6 @@ describe('Get Profile', () => {
 	});
 
 	it('rejects a nonexistent profile', async () => {
-		await expect(service.execute({ id: new ObjectId().toString() })).rejects.toBeInstanceOf(NotFoundError);
+		await expect(service.execute({ id: new Types.ObjectId().toString() })).rejects.toBeInstanceOf(NotFoundError);
 	});
 });

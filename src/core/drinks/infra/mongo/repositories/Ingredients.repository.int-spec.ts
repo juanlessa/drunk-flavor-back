@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { FACTORY_CREATOR_ID } from '@/core/drinks/factories/authorship.factories';
 import { withCreator, withEditor } from '@/core/drinks/factories/authorship.factories';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { IngredientsRepository } from './Ingredients.repository';
 import { IngredientModel } from '../entities/ingredient.model';
 import { CreateIngredient } from '@/core/drinks/dtos/ingredient.dtos';
@@ -10,7 +10,7 @@ import { Unit } from '@/core/drinks/entities/unit.entity';
 import { ConflictError, NotFoundError } from '@/shared/error/error.lib';
 
 const buildCategory = (): Category => ({
-	id: new ObjectId().toString(),
+	id: new Types.ObjectId().toString(),
 	translations: { en: { name: 'Syrup' }, pt: { name: 'Xarope' } },
 	isAlcoholic: false,
 	createdAt: new Date(),
@@ -18,7 +18,7 @@ const buildCategory = (): Category => ({
 });
 
 const buildUnit = (): Unit => ({
-	id: new ObjectId().toString(),
+	id: new Types.ObjectId().toString(),
 	translations: {
 		en: { name: 'milliliter', namePlural: 'milliliters' },
 		pt: { name: 'mililitro', namePlural: 'mililitros' },
@@ -72,17 +72,17 @@ describe('IngredientsRepository (integration)', () => {
 		const first = await repository.create(buildIngredient({ en: 'Lime', pt: 'Limão' }));
 		const second = await repository.create(buildIngredient({ en: 'Mint', pt: 'Hortelã' }));
 
-		const matched = await repository.findByIdList([first.id, second.id, new ObjectId().toString()]);
+		const matched = await repository.findByIdList([first.id, second.id, new Types.ObjectId().toString()]);
 		expect(matched.map((item) => item.id).sort()).toEqual([first.id, second.id].sort());
 		expect(await repository.findByIdList([])).toEqual([]);
-		expect(await repository.findByIdList([new ObjectId().toString()])).toEqual([]);
+		expect(await repository.findByIdList([new Types.ObjectId().toString()])).toEqual([]);
 	});
 
 	it('throws NotFoundError on update/delete of a missing id and returns the updated doc on success', async () => {
 		await expect(
-			repository.update(withEditor({ id: new ObjectId().toString(), translations: { en: { name: 'X' } } })),
+			repository.update(withEditor({ id: new Types.ObjectId().toString(), translations: { en: { name: 'X' } } })),
 		).rejects.toBeInstanceOf(NotFoundError);
-		await expect(repository.delete(new ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
+		await expect(repository.delete(new Types.ObjectId().toString())).rejects.toBeInstanceOf(NotFoundError);
 
 		const created = await repository.create(buildIngredient({ en: 'Lime', pt: 'Limão' }));
 		const updated = await repository.update(
@@ -130,7 +130,7 @@ describe('IngredientsRepository (integration)', () => {
 
 	it('orders findAll deterministically with the _id tie-breaker under equal sort keys', async () => {
 		const sharedDate = new Date('2024-01-01T00:00:00.000Z');
-		const ids = [new ObjectId(), new ObjectId(), new ObjectId()];
+		const ids = [new Types.ObjectId(), new Types.ObjectId(), new Types.ObjectId()];
 		await IngredientModel.collection.insertMany(
 			ids.map((id, index) => ({
 				_id: id,
@@ -239,7 +239,7 @@ describe('IngredientsRepository (integration)', () => {
 				expect(byId?.translations.en.namePlural).toBe('Limes');
 				expect(byId?.translations.pt.namePlural).toBe('Limões');
 				expect(byId?.units[0]?.useIngredientName).toBe(true);
-				const raw = await IngredientModel.collection.findOne({ _id: new ObjectId(created.id) });
+				const raw = await IngredientModel.collection.findOne({ _id: new Types.ObjectId(created.id) });
 				expect((raw?.translations as { en: Record<string, unknown> }).en['name_plural']).toBe('Limes');
 			});
 
@@ -272,7 +272,7 @@ describe('IngredientsRepository (integration)', () => {
 
 				expect(updated.translations.pt).toEqual({ name: 'Limão' });
 				expect(updated.translations.en.namePlural).toBe('Limes');
-				const raw = await IngredientModel.collection.findOne({ _id: new ObjectId(created.id) });
+				const raw = await IngredientModel.collection.findOne({ _id: new Types.ObjectId(created.id) });
 				expect((raw?.translations as { pt: object }).pt).not.toHaveProperty('name_plural');
 			});
 		});
@@ -308,7 +308,7 @@ describe('IngredientsRepository (integration)', () => {
 			expect(updated.translations.pt).toEqual({ name: 'Gabriela' });
 			expect(updated.translations.en.description).toBe('Clove and cinnamon cachaça');
 
-			const raw = await IngredientModel.collection.findOne({ _id: new ObjectId(created.id) });
+			const raw = await IngredientModel.collection.findOne({ _id: new Types.ObjectId(created.id) });
 			expect(raw).not.toHaveProperty('brand');
 			expect((raw?.translations as { pt: object }).pt).not.toHaveProperty('description');
 		});
@@ -600,7 +600,7 @@ describe('IngredientsRepository (integration)', () => {
 		});
 
 		it('returns null for an id that is valid but does not exist', async () => {
-			expect(await repository.findById(new ObjectId().toString())).toBeNull();
+			expect(await repository.findById(new Types.ObjectId().toString())).toBeNull();
 		});
 
 		it.each([
@@ -609,7 +609,7 @@ describe('IngredientsRepository (integration)', () => {
 			{ title: 'while changing the brand', data: { brand: 'Other' } },
 		])('throws NotFoundError when updating a missing document {{title}}', async ({ data }) => {
 			await expect(
-				repository.update(withEditor({ id: new ObjectId().toString(), ...data })),
+				repository.update(withEditor({ id: new Types.ObjectId().toString(), ...data })),
 			).rejects.toBeInstanceOf(NotFoundError);
 		});
 
