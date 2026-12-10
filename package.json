@@ -46,7 +46,7 @@
 		"@fastify/accepts": "5.0.7",
 		"@fastify/cookie": "11.1.5",
 		"@fastify/cors": "11.4.3",
-		"@fastify/helmet": "13.2.0",
+		"@fastify/helmet": "13.2.1",
 		"@fastify/jwt": "10.2.9",
 		"@fastify/multipart": "10.1.9",
 		"@fastify/rate-limit": "11.3.0",
