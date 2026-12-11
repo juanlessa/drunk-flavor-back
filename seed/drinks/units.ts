@@ -26,16 +26,6 @@ const units = [
 		kind: 'mass',
 	},
 	{
-		// Written with the name of the ingredient ("3 limes"), so ingredients that use it need a plural name.
-		translations: {
-			en: { name: 'unit', namePlural: 'units' },
-			pt: { name: 'unidade', namePlural: 'unidades', gender: 'feminine' },
-		},
-		allowDecimal: false,
-		kind: 'count',
-		useIngredientName: true,
-	},
-	{
 		translations: {
 			en: { name: 'dash', namePlural: 'dashes' },
 			pt: { name: 'dash', namePlural: 'dashes', gender: 'masculine' },
@@ -48,7 +38,7 @@ const units = [
 			en: { name: 'leaf', namePlural: 'leaves', ingredientFirst: true },
 			pt: { name: 'folha', namePlural: 'folhas', gender: 'feminine' },
 		},
-		spaceBeforeSymbol: true,
+		spaceBeforeSymbol: false,
 		allowDecimal: false,
 		kind: 'count',
 	},
@@ -91,6 +81,25 @@ const units = [
 		},
 		allowDecimal: false,
 		kind: 'count',
+	},
+	{
+		translations: {
+			en: { name: 'pinch', namePlural: 'pinches' },
+			pt: { name: 'pitada', namePlural: 'pitadas', gender: 'feminine' },
+		},
+		spaceBeforeSymbol: false,
+		allowDecimal: true,
+		kind: 'informal',
+	},
+	{
+		// Written with the name of the ingredient ("3 limes"), so ingredients that use it need a plural name.
+		translations: {
+			en: { name: 'unit', namePlural: 'units' },
+			pt: { name: 'unidade', namePlural: 'unidades', gender: 'feminine' },
+		},
+		allowDecimal: false,
+		kind: 'count',
+		useIngredientName: true,
 	},
 ] as const satisfies readonly UnitData[];
 
