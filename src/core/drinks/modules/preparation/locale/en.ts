@@ -53,6 +53,13 @@ export const en: PreparationLocale = {
 		large_cube: 'a large ice cube',
 		sphere: 'an ice sphere',
 	},
+	freshIce: {
+		cubes: 'fresh ice cubes',
+		crushed: 'fresh crushed ice',
+		large_cube: 'a fresh large ice cube',
+		sphere: 'a fresh ice sphere',
+	},
+	onTop: 'on top',
 	adverbs: { gentle: 'gently', normal: '', vigorous: 'vigorously' },
 	muddleAdverbs: { gentle: 'gently', normal: '', vigorous: 'firmly' },
 	qualifiers: { top_up: '', to_taste: 'to taste', as_needed: 'as needed' },

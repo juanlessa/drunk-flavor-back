@@ -5,6 +5,7 @@ import {
 } from '@/core/drinks/modules/preparation/entities/preparationAction.entity';
 import { PreparationEventOf } from '@/core/drinks/modules/preparation/entities/preparationEvent.entity';
 import { Clause } from '@/core/drinks/modules/preparation/renderer/clause.types';
+import { PhysicalVessel } from '@/core/drinks/modules/preparation/types/vessel.types';
 import { RenderContext } from '@/core/drinks/modules/preparation/renderer/renderContext';
 
 /**
@@ -23,6 +24,11 @@ export type ActionDefinition<Type extends PreparationActionType> = {
 	 * each one starts (`breaksSentence`).
 	 */
 	clauses(event: PreparationEventOf<Type>, context: RenderContext): Clause[];
+	/**
+	 * Optional. The vessel the text is about once the event is written, for the event that follows it in the same
+	 * sentence ("Rim the glass, then add ice": the ice goes to that glass without naming it again).
+	 */
+	focusAfter?(event: PreparationEventOf<Type>): PhysicalVessel | undefined;
 	/**
 	 * Optional. Folds an event into the previous one of the same type when they read better as a single
 	 * sentence. Returns undefined when they cannot be folded.

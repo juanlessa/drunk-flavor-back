@@ -11,7 +11,7 @@ const syrup = used(line(i.syrup, exact(10)));
 
 const addGin: PreparationEvent = { type: 'add', vessel: 'shaker', items: [gin] };
 const addSyrup: PreparationEvent = { type: 'add', vessel: 'shaker', items: [syrup] };
-const addIce: PreparationEvent = { type: 'add_ice', vessel: 'shaker', kind: 'cubes' };
+const addIce: PreparationEvent = { type: 'add_ice', vessel: 'shaker', kind: 'cubes', fresh: false, onTop: false };
 const shake: PreparationEvent = { type: 'shake', dry: false, intensity: 'normal' };
 const custom: PreparationEvent = { type: 'custom', text: { en: 'Wait.', pt: 'Aguarde.' } };
 

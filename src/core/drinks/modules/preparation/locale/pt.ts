@@ -66,6 +66,13 @@ export const pt: PreparationLocale = {
 		large_cube: 'uma pedra grande de gelo',
 		sphere: 'uma esfera de gelo',
 	},
+	freshIce: {
+		cubes: 'gelo novo em cubos',
+		crushed: 'gelo picado novo',
+		large_cube: 'uma pedra grande de gelo nova',
+		sphere: 'uma esfera de gelo nova',
+	},
+	onTop: 'por cima',
 	adverbs: { gentle: 'gentilmente', normal: '', vigorous: 'vigorosamente' },
 	muddleAdverbs: { gentle: 'gentilmente', normal: '', vigorous: 'com firmeza' },
 	qualifiers: { top_up: '', to_taste: 'a gosto', as_needed: 'conforme necessário' },

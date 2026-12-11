@@ -420,6 +420,46 @@ const unitDisplayCases: WordingCase[] = [
 	),
 ];
 
+const shakenWithSalt = drink([line(i.gin, exact(60))], [garnishLine(i.salt)]);
+const iceReferenceCases: WordingCase[] = [
+	{
+		title: 'a rimmed glass and its ice are written in the same sentence',
+		drink: shakenWithSalt,
+		plan: {
+			...shakerPlan(),
+			actions: [
+				...shakerPlan().actions,
+				{ type: 'shake' },
+				{ type: 'prepare_glass', mode: 'rim', item: garnishRef(i.salt), coverage: 'half' },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'single', overIce: true },
+			],
+		},
+	},
+	{
+		title: 'the ice of the serving glass and the strain over it are written in the same sentence',
+		drink: shakerRecipe,
+		plan: {
+			...shakerPlan(),
+			actions: [
+				...shakerPlan().actions,
+				{ type: 'shake' },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double', overIce: true },
+			],
+		},
+	},
+	withRecipe(
+		'ice of another kind goes on top of the ice already there',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+			{ type: 'add_ice', target: 'mixing', kind: 'crushed' },
+		],
+		shakerRecipe,
+	),
+];
+
 const joinedCases: WordingCase[] = [
 	withRecipe(
 		'ice before the ingredients is written in the same sentence',
@@ -504,4 +544,5 @@ export const wordingCases: WordingCase[] = [
 	...optionalCases,
 	...unitDisplayCases,
 	...joinedCases,
+	...iceReferenceCases,
 ];

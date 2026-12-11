@@ -29,6 +29,10 @@ export type PreparationLocale = {
 	vessels: Record<Exclude<PhysicalVessel, 'serving_glass'>, Noun>;
 	glasses: Record<ServingGlass, Noun>;
 	ice: Record<IceKind, string>;
+	/** The same ice when it is new, not the ice that was shaken ("fresh ice cubes"). */
+	freshIce: Record<IceKind, string>;
+	/** Written after ice that goes over the ice already there ("on top"). */
+	onTop: string;
 	adverbs: Record<Intensity, string>;
 	/** Muddling has its own wording: "vigorously" fits a shake, not crushing fruit. */
 	muddleAdverbs: Record<Intensity, string>;

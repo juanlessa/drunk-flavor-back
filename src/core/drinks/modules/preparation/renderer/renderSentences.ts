@@ -12,7 +12,13 @@ export const renderSentences = (events: PreparationEvent[], plan: PreparationPla
 	return planSentences(events).flatMap((group) =>
 		// The clauses are written in order, because writing one can change what the next one names.
 		composeSentences(
-			group.flatMap((event) => definitionOf(event).clauses(event, context)),
+			group.flatMap((event, index) => {
+				// What the previous event of the sentence was about is what this one is about, unless it says otherwise.
+				const previous = group[index - 1];
+				const focus = previous && definitionOf(previous).focusAfter?.(previous);
+				if (focus) context.narrator.focusOn(focus);
+				return definitionOf(event).clauses(event, context);
+			}),
 			context.locale,
 		),
 	);

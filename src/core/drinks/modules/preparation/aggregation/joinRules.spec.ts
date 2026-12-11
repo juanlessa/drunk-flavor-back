@@ -20,7 +20,22 @@ const add = (vessel: 'shaker' | 'serving_glass', ...items: UsedItem[]): Preparat
 	vessel,
 	items,
 });
-const ice = (vessel: 'shaker' | 'serving_glass'): PreparationEvent => ({ type: 'add_ice', vessel, kind: 'cubes' });
+const ice = (vessel: 'shaker' | 'serving_glass'): PreparationEvent => ({
+	type: 'add_ice',
+	vessel,
+	kind: 'cubes',
+	fresh: false,
+	onTop: false,
+});
+const strainToGlass = (overIce: boolean): PreparationEvent => ({
+	type: 'strain',
+	destination: 'serving',
+	kind: 'single',
+	overIce,
+	iceIncluded: false,
+});
+const shake: PreparationEvent = { type: 'shake', dry: false, intensity: 'normal' };
+const rim: PreparationEvent = { type: 'prepare_glass', mode: 'chill' };
 const stir = (vessel: 'shaker' | 'serving_glass'): PreparationEvent => ({ type: 'stir', vessel, intensity: 'gentle' });
 const top: PreparationEvent = { type: 'top', item: tonic };
 
@@ -63,10 +78,40 @@ describe('joinRules', () => {
 		});
 	});
 
+	describe('ice of the serving glass and straining over it', () => {
+		it('join when the mixture goes over the ice', () => {
+			expect(joins(ice('serving_glass'), strainToGlass(true))).toBe(true);
+		});
+
+		it('do not join when the mixture does not go over ice, or the ice is in another vessel', () => {
+			expect(joins(ice('serving_glass'), strainToGlass(false))).toBe(false);
+			expect(joins(ice('shaker'), strainToGlass(true))).toBe(false);
+		});
+	});
+
+	describe('preparing the glass and its ice', () => {
+		it('join when the ice goes to the serving glass', () => {
+			expect(joins(rim, ice('serving_glass'))).toBe(true);
+		});
+
+		it('do not join when the ice goes to another vessel', () => {
+			expect(joins(rim, ice('shaker'))).toBe(false);
+		});
+	});
+
+	describe('shaking and straining', () => {
+		it('join, whether the mixture goes to the glass or back to the shaker', () => {
+			expect(joins(shake, strainToGlass(false))).toBe(true);
+			const back: PreparationEvent = { type: 'strain', destination: 'mixing', vessel: 'shaker' };
+			expect(joins(shake, back)).toBe(true);
+		});
+
+		it('do not join the other way round', () => {
+			expect(joins(strainToGlass(false), shake)).toBe(false);
+		});
+	});
+
 	it('does not join anything else', () => {
-		const shake: PreparationEvent = { type: 'shake', dry: false, intensity: 'normal' };
-		const strain: PreparationEvent = { type: 'strain', kind: 'single', overIce: false, destination: 'serving' };
-		expect(joins(shake, strain)).toBe(false);
 		expect(joins(ice('shaker'), shake)).toBe(false);
 		expect(joins(add('shaker', gin), add('shaker', lime))).toBe(false);
 	});

@@ -249,6 +249,53 @@ describe('analyzePlan', () => {
 		expect(events.map(({ type }) => type)).toEqual(['add', 'add_ice', 'shake', 'strain', 'garnish']);
 	});
 
+	describe('the ice that is added', () => {
+		const iceEvents = (actions: PreparationAction[], mixingVessel?: MixingVessel) =>
+			analyzePlan(recipe, plan(actions, mixingVessel)).events.filter(({ type }) => type === 'add_ice');
+
+		it('is fresh in the serving glass when the plan also shakes or stirs with ice', () => {
+			expect(iceEvents([iceInServing, addGin, iceInMixing, { type: 'shake' }, strain])).toEqual([
+				expect.objectContaining({ vessel: 'serving_glass', fresh: true, onTop: false }),
+				expect.objectContaining({ vessel: 'shaker', fresh: false, onTop: false }),
+			]);
+		});
+
+		it('is not fresh when the drink is built in the glass, or the mixing vessel gets no ice', () => {
+			expect(iceEvents([iceInServing, addGin], 'serving_glass')).toEqual([
+				expect.objectContaining({ fresh: false }),
+			]);
+			expect(iceEvents([iceInServing, addGin, { type: 'shake' }, strain])).toEqual([
+				expect.objectContaining({ fresh: false }),
+			]);
+		});
+
+		it('goes on top when the vessel holds ice of another kind, without a warning', () => {
+			const crushed: PreparationAction = { type: 'add_ice', target: 'serving', kind: 'crushed' };
+			const { events, issues } = analyzePlan(recipe, plan([addGin, iceInServing, crushed], 'serving_glass'));
+			expect(events.filter(({ type }) => type === 'add_ice')).toEqual([
+				expect.objectContaining({ kind: 'cubes', onTop: false }),
+				expect.objectContaining({ kind: 'crushed', onTop: true, fresh: false }),
+			]);
+			expect(issues.map(({ code }) => code)).not.toContain(IssueCodes.iceAlreadyPresent);
+		});
+
+		it('is a repetition, with a warning, when it is the same kind', () => {
+			const { issues } = analyzePlan(recipe, plan([addGin, iceInServing, iceInServing], 'serving_glass'));
+			expect(issues.map(({ code }) => code)).toContain(IssueCodes.iceAlreadyPresent);
+		});
+	});
+
+	it('tells when a pour without a strainer carries the ice of the mixing vessel', () => {
+		const withIce = analyzePlan(
+			recipe,
+			plan([addGin, iceInMixing, { type: 'shake' }, { type: 'strain', kind: 'none' }]),
+		);
+		const withoutIce = analyzePlan(recipe, plan([addGin, { type: 'shake' }, { type: 'strain', kind: 'none' }]));
+		const strains = (events: typeof withIce.events) => events.filter(({ type }) => type === 'strain');
+		expect(strains(withIce.events)).toEqual([expect.objectContaining({ iceIncluded: true })]);
+		expect(strains(withoutIce.events)).toEqual([expect.objectContaining({ iceIncluded: false })]);
+	});
+
 	it('treats a shake without ice as a dry shake', () => {
 		const { events } = analyzePlan(recipe, plan([addGin, { type: 'shake' }, iceInMixing, { type: 'shake' }]));
 

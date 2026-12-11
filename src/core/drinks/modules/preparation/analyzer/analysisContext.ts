@@ -18,11 +18,16 @@ import {
 	shouldShowUnit,
 } from '@/core/drinks/modules/preparation/helpers/recipe.helpers';
 import { IssueCode, IssueParams } from '@/core/drinks/modules/preparation/types/issue.types';
-import { RecipeList } from '@/core/drinks/modules/preparation/types/technique.types';
+import { IceKind, RecipeList } from '@/core/drinks/modules/preparation/types/technique.types';
 import { PhysicalVessel, VesselRole } from '@/core/drinks/modules/preparation/types/vessel.types';
 
 /** What the simulation knows about a vessel at a point of the plan. */
-export type VesselState = { items: number; ice: boolean };
+export type VesselState = {
+	items: number;
+	ice: boolean;
+	/** The kind of the ice added last; only meaningful while the vessel holds ice. */
+	iceKind?: IceKind;
+};
 
 /**
  * Everything the action analyzers share while walking a plan: the simulated state of the vessels,

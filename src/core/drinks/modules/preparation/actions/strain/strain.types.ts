@@ -9,5 +9,12 @@ import { PhysicalVessel, VesselRole } from '@/core/drinks/modules/preparation/ty
 export type StrainAction = { type: 'strain'; kind: StrainKind; to?: VesselRole; overIce?: boolean };
 
 export type StrainEvent =
-	| { type: 'strain'; destination: typeof VesselRoles.serving; kind: StrainKind; overIce: boolean }
+	| {
+			type: 'strain';
+			destination: typeof VesselRoles.serving;
+			kind: StrainKind;
+			overIce: boolean;
+			/** The ice of the mixing vessel goes to the glass with the drink (poured without a strainer). */
+			iceIncluded: boolean;
+	  }
 	| { type: 'strain'; destination: typeof VesselRoles.mixing; vessel: PhysicalVessel };

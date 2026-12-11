@@ -29,6 +29,9 @@ export const createVesselNarrator = (locale: PreparationLocale, servingGlass: Se
 			return mention(vessel, 'in');
 		},
 
+		/** Whether the text is already about this vessel, so an action on it does not need to name it. */
+		isFocusedOn: (vessel: PhysicalVessel): boolean => focus === vessel,
+
 		/** Moves the focus without writing anything, for actions that carry the drink elsewhere. */
 		focusOn: (vessel: PhysicalVessel): void => {
 			focus = vessel;

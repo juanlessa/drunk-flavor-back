@@ -21,6 +21,7 @@ export const analyzeStrain: ActionDefinition<'strain'>['analyze'] = (action, con
 			warn(IssueCodes.strainWithoutIce, actionIndex);
 		}
 		source.ice = false;
+		source.iceKind = undefined;
 		emit({ type: 'strain', destination: VesselRoles.mixing, vessel: from });
 		return;
 	}
@@ -33,18 +34,22 @@ export const analyzeStrain: ActionDefinition<'strain'>['analyze'] = (action, con
 	if (action.overIce && !serving.ice) {
 		warn(IssueCodes.strainOverIceWithoutIce, actionIndex);
 	}
-	if (action.kind === StrainKinds.none && source.ice) {
+	const iceIncluded = action.kind === StrainKinds.none && source.ice;
+	if (iceIncluded) {
 		warn(IssueCodes.icePouredIntoGlass, actionIndex);
 		serving.ice = true;
+		serving.iceKind = source.iceKind;
 	}
 
 	serving.items += source.items;
 	source.items = 0;
 	source.ice = false;
+	source.iceKind = undefined;
 	emit({
 		type: 'strain',
 		destination: VesselRoles.serving,
 		kind: action.kind,
 		overIce: action.overIce ?? false,
+		iceIncluded,
 	});
 };
