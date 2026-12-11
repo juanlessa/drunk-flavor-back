@@ -1,6 +1,7 @@
 import { CreateDrinkCommand } from '@/core/drinks/useCases/drinks/create/createDrink.dtos';
 import { resolveCreateDrinkService } from '@/core/drinks/useCases/drinks/create/createDrink.container';
 import { DrinkGarnishInput, DrinkIngredientInput } from '@/core/drinks/dtos/drink.dtos';
+import { DrinkIngredientQualifier } from '@/core/drinks/entities/drink.entity';
 import { PreparationPlan } from '@/core/drinks/modules/preparation';
 import { DrinkIngredientAmountTypes } from '@/core/drinks/constants/drink.constants';
 import { Actor } from '@/shared/accessControl/actor.types';
@@ -16,8 +17,15 @@ type SeedExactAmount = {
 	quantity: number;
 	unit: string;
 };
+/** How much to use when there is no exact amount (top up, to taste), with an approximate hint. */
+type SeedQualitativeAmount = {
+	type: typeof DrinkIngredientAmountTypes.qualitative;
+	qualifier: DrinkIngredientQualifier;
+	quantity?: number;
+	unit?: string;
+};
 type SeedNoneAmount = { type: typeof DrinkIngredientAmountTypes.none };
-type SeedAmount = SeedExactAmount | SeedNoneAmount;
+type SeedAmount = SeedExactAmount | SeedQualitativeAmount | SeedNoneAmount;
 
 type SeedRecipeItem = {
 	ingredient: string;
@@ -59,11 +67,26 @@ const exact = (quantity: number, unit = 'milliliter'): SeedExactAmount => ({
 	quantity,
 	unit,
 });
+const qualitative = (
+	qualifier: DrinkIngredientQualifier,
+	quantity: number,
+	unit = 'milliliter',
+): SeedQualitativeAmount => ({
+	type: DrinkIngredientAmountTypes.qualitative,
+	qualifier,
+	quantity,
+	unit,
+});
 const none: SeedNoneAmount = { type: DrinkIngredientAmountTypes.none };
 
 // Plan helpers: the recipe lines of these drinks are measured in milliliters unless said otherwise.
 const ml = (ingredient: string): SeedRef => ({ list: 'ingredients', ingredient, unit: 'milliliter' });
 const leaves = (ingredient: string): SeedRef => ({ list: 'ingredients', ingredient, unit: 'leaf' });
+const pinch = (ingredient: string): SeedRef => ({ list: 'ingredients', ingredient, unit: 'pinch' });
+/** An ingredient line counted in a unit, such as blackberries. */
+const unitOf = (ingredient: string, unit: string): SeedRef => ({ list: 'ingredients', ingredient, unit });
+/** An ingredient line with no unit, such as a foam. */
+const bare = (ingredient: string): SeedRef => ({ list: 'ingredients', ingredient });
 const garnish = (ingredient: string, unit?: string): SeedRef => ({
 	list: 'garnishes',
 	ingredient,
@@ -105,7 +128,7 @@ const drinks: readonly SeedDrink[] = [
 			{ ingredient: 'Lime juice', amount: exact(25) },
 			{ ingredient: 'Simple syrup', amount: exact(20) },
 			{ ingredient: 'Basil', amount: exact(10, 'leaf') },
-			{ ingredient: 'Tonic water', amount: exact(107) },
+			{ ingredient: 'Tonic water', amount: qualitative('to_taste', 30) },
 		],
 		garnishes: [{ ingredient: 'Basil', amount: exact(3, 'leaf') }],
 		preparation: {
@@ -134,7 +157,7 @@ const drinks: readonly SeedDrink[] = [
 	{
 		names: { en: 'Jorge amado', pt: 'Jorge amado' },
 		ingredients: [
-			{ ingredient: 'Gabriela cachaça (clove and cinnamon)', amount: exact(60) },
+			{ ingredient: 'Gabriela', amount: exact(60) },
 			{ ingredient: 'Passion fruit purée', amount: exact(40) },
 			{ ingredient: 'Lime juice', amount: exact(20) },
 			{ ingredient: 'Simple syrup', amount: exact(10) },
@@ -147,12 +170,7 @@ const drinks: readonly SeedDrink[] = [
 				{
 					type: 'add',
 					target: 'mixing',
-					items: [
-						ml('Passion fruit purée'),
-						ml('Lime juice'),
-						ml('Simple syrup'),
-						ml('Gabriela cachaça (clove and cinnamon)'),
-					],
+					items: [ml('Passion fruit purée'), ml('Lime juice'), ml('Simple syrup'), ml('Gabriela')],
 				},
 				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
 				{ type: 'shake', intensity: 'vigorous', seconds: SHAKE_SECONDS },
@@ -198,7 +216,7 @@ const drinks: readonly SeedDrink[] = [
 	{
 		names: { en: 'Passion fruit margarita', pt: 'Margarita de maracujá' },
 		ingredients: [
-			{ ingredient: 'Tequila', amount: exact(50) },
+			{ ingredient: 'Blanco tequila', amount: exact(50) },
 			{ ingredient: 'Triple sec', amount: exact(25) },
 			{ ingredient: 'Passion fruit purée', amount: exact(30) },
 			{ ingredient: 'Lime juice', amount: exact(20) },
@@ -216,7 +234,7 @@ const drinks: readonly SeedDrink[] = [
 					type: 'add',
 					target: 'mixing',
 					items: [
-						ml('Tequila'),
+						ml('Blanco tequila'),
 						ml('Triple sec'),
 						ml('Passion fruit purée'),
 						ml('Lime juice'),
@@ -243,7 +261,7 @@ const drinks: readonly SeedDrink[] = [
 	{
 		names: { en: 'Watermelon kiss', pt: 'Watermelon kiss' },
 		ingredients: [
-			{ ingredient: 'Tequila', amount: exact(50) },
+			{ ingredient: 'Blanco tequila', amount: exact(50) },
 			{ ingredient: 'Limoncello', amount: exact(30) },
 			{ ingredient: 'Watermelon juice', amount: exact(90) },
 			{ ingredient: 'Simple syrup', amount: exact(10) },
@@ -259,7 +277,7 @@ const drinks: readonly SeedDrink[] = [
 				{
 					type: 'add',
 					target: 'mixing',
-					items: [ml('Tequila'), ml('Limoncello'), ml('Watermelon juice'), ml('Simple syrup')],
+					items: [ml('Blanco tequila'), ml('Limoncello'), ml('Watermelon juice'), ml('Simple syrup')],
 				},
 				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
 				{ type: 'shake', intensity: 'vigorous', seconds: SHAKE_SECONDS },
@@ -267,6 +285,142 @@ const drinks: readonly SeedDrink[] = [
 				{ type: 'strain', kind: 'double', overIce: true },
 				{ type: 'garnish', items: [garnish('Watermelon', 'wedge')], style: 'rim_perch' },
 				{ type: 'garnish', items: [garnish('Mint', 'sprig')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Espresso martini', pt: 'Espresso martini' },
+		ingredients: [
+			{ ingredient: 'Vodka', amount: exact(50) },
+			{ ingredient: 'Coffee liqueur', amount: exact(30) },
+			{ ingredient: 'Espresso', amount: exact(30) },
+			{ ingredient: 'Simple syrup', amount: exact(10), optional: true },
+			{ ingredient: 'Fleur de sel', amount: exact(1, 'pinch'), optional: true },
+		],
+		garnishes: [{ ingredient: 'Coffee', amount: exact(3, 'bean') }],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'martini',
+			actions: [
+				{
+					type: 'add',
+					target: 'mixing',
+					items: [
+						ml('Vodka'),
+						ml('Coffee liqueur'),
+						ml('Espresso'),
+						ml('Simple syrup'),
+						pinch('Fleur de sel'),
+					],
+				},
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: SHAKE_SECONDS },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'garnish', items: [garnish('Coffee', 'bean')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Moscow mule', pt: 'Moscow mule' },
+		ingredients: [
+			{ ingredient: 'Vodka', amount: exact(45) },
+			{ ingredient: 'Lime juice', amount: exact(15) },
+			{ ingredient: 'Ginger beer', amount: qualitative('top_up', 120) },
+			{ ingredient: 'Ginger foam', amount: none, optional: true },
+		],
+		garnishes: [{ ingredient: 'Lime', amount: exact(1, 'slice') }],
+		preparation: {
+			// Built in the glass.
+			mixingVessel: 'serving_glass',
+			servingGlass: 'copper_mug',
+			actions: [
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'add', target: 'mixing', items: [ml('Vodka'), ml('Lime juice')] },
+				{ type: 'top', item: ml('Ginger beer') },
+				{ type: 'stir', intensity: 'gentle' },
+				{ type: 'add', target: 'serving', items: [bare('Ginger foam')] },
+				{ type: 'garnish', items: [garnish('Lime', 'slice')], style: 'float' },
+			],
+		},
+	},
+	{
+		names: { en: 'Mai tai', pt: 'Mai tai' },
+		ingredients: [
+			{ ingredient: 'Lime juice', amount: exact(25) },
+			{ ingredient: 'Pineapple juice', amount: exact(25) },
+			{ ingredient: 'Amaretto', amount: exact(25) },
+			{ ingredient: 'White rum', amount: exact(60) },
+			{ ingredient: 'Dark rum', amount: qualitative('top_up', 10), optional: true },
+		],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'rocks',
+			actions: [
+				{
+					type: 'add',
+					target: 'mixing',
+					items: [ml('Lime juice'), ml('Pineapple juice'), ml('Amaretto'), ml('White rum')],
+				},
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: SHAKE_SECONDS },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double', overIce: true },
+				{ type: 'top', item: ml('Dark rum') },
+			],
+		},
+	},
+	{
+		names: { en: 'Cuba libre', pt: 'Cuba libre' },
+		ingredients: [
+			{ ingredient: 'White rum', amount: exact(60) },
+			{ ingredient: 'Lime juice', amount: exact(10), optional: true },
+			{ ingredient: 'Cola', amount: qualitative('top_up', 120) },
+		],
+		garnishes: [{ ingredient: 'Lime', amount: exact(1, 'slice') }],
+		preparation: {
+			// Built in the glass.
+			mixingVessel: 'serving_glass',
+			servingGlass: 'highball',
+			actions: [
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'add', target: 'serving', items: [ml('White rum'), ml('Lime juice')] },
+				{ type: 'top', item: ml('Cola') },
+				{ type: 'stir', intensity: 'gentle' },
+				{ type: 'garnish', items: [garnish('Lime', 'slice')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Bramble', pt: 'Bramble' },
+		ingredients: [
+			{ ingredient: 'Blackberry', amount: exact(6, 'unit') },
+			{ ingredient: 'Gin', amount: exact(50) },
+			{ ingredient: 'Lemon juice', amount: exact(25) },
+			{ ingredient: 'Simple syrup', amount: exact(12.5) },
+			{ ingredient: 'Blackberry liqueur', amount: exact(15) },
+		],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'rocks',
+			actions: [
+				// The blackberries are muddled at the bottom of the serving glass, and the rest is shaken apart.
+				{ type: 'add', target: 'serving', items: [unitOf('Blackberry', 'unit')] },
+				{ type: 'muddle', target: 'serving', intensity: 'gentle' },
+				{ type: 'add', target: 'mixing', items: [ml('Gin'), ml('Lemon juice'), ml('Simple syrup')] },
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: SHAKE_SECONDS },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double', overIce: true },
+				{ type: 'add_ice', target: 'serving', kind: 'crushed' },
+				{
+					type: 'custom',
+					items: [ml('Blackberry liqueur')],
+					into: 'serving',
+					text: {
+						en: 'Drizzle the blackberry liqueur over the crushed ice.',
+						pt: 'Regue o licor de amora por cima do gelo picado.',
+					},
+				},
 			],
 		},
 	},
@@ -291,6 +445,13 @@ const toAmountInput = (amount: SeedAmount): DrinkIngredientInput['amount'] => {
 	switch (amount.type) {
 		case DrinkIngredientAmountTypes.exact:
 			return { type: amount.type, quantity: amount.quantity, unitId: resolveUnitId(amount.unit) };
+		case DrinkIngredientAmountTypes.qualitative:
+			return {
+				type: amount.type,
+				qualifier: amount.qualifier,
+				...(amount.quantity === undefined ? {} : { quantity: amount.quantity }),
+				...(amount.unit === undefined ? {} : { unitId: resolveUnitId(amount.unit) }),
+			};
 		case DrinkIngredientAmountTypes.none:
 			return { type: amount.type };
 	}
