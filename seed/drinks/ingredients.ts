@@ -104,11 +104,6 @@ const ingredients = [
 		units: ['milliliter'],
 	},
 	{
-		translations: { en: { name: 'Lemon juice' }, pt: { name: 'Suco de limão siciliano', gender: 'masculine' } },
-		category: 'Juice',
-		units: ['milliliter'],
-	},
-	{
 		translations: { en: { name: 'Orange juice' }, pt: { name: 'Suco de laranja', gender: 'masculine' } },
 		category: 'Juice',
 		units: ['milliliter'],
@@ -397,6 +392,244 @@ const ingredients = [
 		},
 		category: 'Fruit',
 		units: ['unit'],
+	},
+	{
+		translations: {
+			en: { name: 'Blueberry', namePlural: 'Blueberries' },
+			pt: { name: 'Mirtilo', namePlural: 'Mirtilos', gender: 'masculine' },
+		},
+		category: 'Fruit',
+		units: ['unit'],
+	},
+	{
+		translations: {
+			en: { name: 'Raspberry', namePlural: 'Raspberries' },
+			pt: { name: 'Framboesa', namePlural: 'Framboesas', gender: 'feminine' },
+		},
+		category: 'Fruit',
+		units: ['unit'],
+	},
+	{
+		translations: {
+			en: { name: 'Orange', namePlural: 'Oranges' },
+			pt: { name: 'Laranja', namePlural: 'Laranjas', gender: 'feminine' },
+		},
+		category: 'Fruit',
+		units: ['unit', 'slice', 'wedge'],
+	},
+	{
+		translations: {
+			en: { name: 'Lemon', namePlural: 'Lemons' },
+			pt: { name: 'Limão-siciliano', namePlural: 'Limões-sicilianos', gender: 'masculine' },
+		},
+		category: 'Fruit',
+		units: ['unit', 'slice', 'wedge'],
+	},
+	{
+		translations: {
+			en: { name: 'Grape', namePlural: 'Grapes' },
+			pt: { name: 'Uva', namePlural: 'Uvas', gender: 'feminine' },
+		},
+		category: 'Fruit',
+		units: ['unit'],
+	},
+	{
+		translations: {
+			en: { name: 'Lychee', namePlural: 'Lychees' },
+			pt: { name: 'Lichia', namePlural: 'Lichias', gender: 'feminine' },
+		},
+		category: 'Fruit',
+		units: ['unit'],
+	},
+	{
+		translations: {
+			en: { name: 'Kiwi', namePlural: 'Kiwis' },
+			pt: { name: 'Kiwi', namePlural: 'Kiwis', gender: 'masculine' },
+		},
+		category: 'Fruit',
+		units: ['unit', 'slice'],
+	},
+	{
+		translations: {
+			en: { name: 'Olive', namePlural: 'Olives' },
+			pt: { name: 'Azeitona', namePlural: 'Azeitonas', gender: 'feminine' },
+		},
+		category: 'Fruit',
+		units: ['unit'],
+	},
+	{
+		translations: {
+			en: { name: 'Blue curaçao', description: 'Orange liqueur colored blue' },
+			pt: { name: 'Curaçau blue', description: 'Licor de laranja de cor azul', gender: 'masculine' },
+		},
+		category: 'Liqueur',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: { name: 'Aperol', description: 'Italian bitter orange aperitif' },
+			pt: { name: 'Aperol', description: 'Aperitivo italiano amargo de laranja', gender: 'masculine' },
+		},
+		category: 'Liqueur',
+		units: ['milliliter'],
+		kind: 'branded',
+		brand: 'Aperol',
+	},
+	{
+		translations: {
+			en: { name: 'Demerara syrup' },
+			pt: { name: 'Xarope de açúcar demerara', gender: 'masculine' },
+		},
+		category: 'Syrup',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: { name: 'Baileys', description: 'Irish cream liqueur' },
+			pt: { name: 'Baileys', description: 'Licor irlandês de creme e whisky', gender: 'masculine' },
+		},
+		category: 'Liqueur',
+		units: ['milliliter'],
+		kind: 'branded',
+		brand: 'Baileys',
+	},
+	{
+		translations: {
+			en: { name: 'Brewed coffee', description: 'Filter or drip coffee' },
+			pt: { name: 'Café coado', description: 'Café filtrado', gender: 'masculine' },
+		},
+		category: 'Coffee',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: { name: 'Whipped heavy cream', description: 'Lightly whipped fresh cream' },
+			pt: {
+				name: 'Creme de leite fresco batido',
+				description: 'Creme de leite fresco batido em ponto suave',
+				gender: 'masculine',
+			},
+		},
+		category: 'Dairy',
+		units: ['milliliter', 'gram'],
+	},
+	{
+		translations: {
+			en: { name: 'Heavy cream', description: 'High-fat fresh dairy cream, also known as double cream' },
+			pt: {
+				name: 'Creme de leite fresco',
+				description: 'Pasteurizado com alto teor de gordura',
+				gender: 'masculine',
+			},
+		},
+		category: 'Dairy',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: { name: 'Sweetened condensed milk' },
+			pt: { name: 'Leite condensado', gender: 'masculine' },
+		},
+		category: 'Dairy',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: {
+				name: 'Irish whiskey',
+				description: 'Triple-distilled, known for its smooth and approachable profile',
+			},
+			pt: {
+				name: 'Whiskey irlandês',
+				description: 'tipicamente com tripla destilação e perfil leve e suave',
+				gender: 'masculine',
+			},
+		},
+		category: 'Whisky',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Bourbon whiskey' }, pt: { name: 'Whiskey bourbon', gender: 'masculine' } },
+		category: 'Whisky',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Sparkling water' }, pt: { name: 'Água com gás', gender: 'feminine' } },
+		category: 'Soft drink',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: { name: 'Lemon-lime soda' },
+			pt: { name: 'Refrigerante sabor limão', gender: 'masculine' },
+		},
+		category: 'Soft drink',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Prosecco' }, pt: { name: 'Prosecco', gender: 'masculine' } },
+		category: 'Sparkling wine',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Salt' }, pt: { name: 'Sal', gender: 'masculine' } },
+		category: 'Spice',
+		units: [],
+	},
+	{
+		translations: { en: { name: 'Blueberry liqueur' }, pt: { name: 'Licor de mirtilo', gender: 'masculine' } },
+		category: 'Liqueur',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Blueberry syrup' }, pt: { name: 'Xarope de mirtilo', gender: 'masculine' } },
+		category: 'Syrup',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Jaboticaba syrup' }, pt: { name: 'Xarope de jaboticaba', gender: 'masculine' } },
+		category: 'Syrup',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Jaboticaba liqueur' }, pt: { name: 'Licor de jaboticaba', gender: 'masculine' } },
+		category: 'Liqueur',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: { name: 'Jaboticaba', namePlural: 'Jaboticabas' },
+			pt: { name: 'Jaboticaba', namePlural: 'Jaboticabas', gender: 'feminine' },
+		},
+		category: 'Fruit',
+		units: ['unit'],
+	},
+	{
+		translations: { en: { name: 'Lemon juice' }, pt: { name: 'Suco de limão-siciliano', gender: 'masculine' } },
+		category: 'Juice',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: {
+				name: 'Campari',
+				description: 'Italian bitter aperitif with an intense bitter taste and herbal and orange notes',
+			},
+			pt: {
+				name: 'Campari',
+				description: 'Aperitivo amargo italiano com sabor intenso e notas herbais e de laranja',
+				gender: 'masculine',
+			},
+		},
+		category: 'Liqueur',
+		units: ['milliliter'],
+		kind: 'branded',
+		brand: 'Campari',
+	},
+	{
+		translations: { en: { name: 'Cranberry juice' }, pt: { name: 'Suco de cranberry', gender: 'masculine' } },
+		category: 'Juice',
+		units: ['milliliter'],
 	},
 ] as const satisfies readonly SeedIngredient[];
 
