@@ -21,14 +21,9 @@ type SeedIngredient = {
 
 const ingredients = [
 	{
-		translations: { en: { name: 'Cachaça' }, pt: { name: 'Cachaça', gender: 'feminine' } },
-		category: 'Cachaça',
-		units: ['milliliter'],
-	},
-	{
 		translations: {
-			en: { name: 'Gabriela cachaça (clove and cinnamon)' },
-			pt: { name: 'Cachaça gabriela (cravo e canela)', gender: 'feminine' },
+			en: { name: 'Gabriela', description: 'clove and cinnamon cachaça' },
+			pt: { name: 'Gabriela', description: 'Cachaça de cravo e canela', gender: 'feminine' },
 		},
 		category: 'Cachaça',
 		units: ['milliliter'],
@@ -68,7 +63,7 @@ const ingredients = [
 	{
 		translations: {
 			en: { name: 'Licor 43', description: 'Spanish vanilla and citrus liqueur' },
-			pt: { name: 'Licor 43', gender: 'masculine', description: 'Licor espanhol de baunilha e frutas cítricas' },
+			pt: { name: 'Licor 43', description: 'Licor espanhol de baunilha e frutas cítricas', gender: 'masculine' },
 		},
 		category: 'Liqueur',
 		units: ['milliliter'],
@@ -88,7 +83,7 @@ const ingredients = [
 	{
 		translations: {
 			en: { name: 'Triple sec', description: 'Orange liqueur' },
-			pt: { name: 'Triple sec', gender: 'masculine', description: 'Licor de laranja' },
+			pt: { name: 'Triple sec', description: 'Licor de laranja', gender: 'masculine' },
 		},
 		category: 'Liqueur',
 		units: ['milliliter'],
@@ -99,17 +94,17 @@ const ingredients = [
 		units: ['milliliter'],
 	},
 	{
-		translations: { en: { name: 'Rum' }, pt: { name: 'Rum', gender: 'masculine' } },
-		category: 'Rum',
-		units: ['milliliter'],
-	},
-	{
 		translations: { en: { name: 'Sake' }, pt: { name: 'Saquê', gender: 'masculine' } },
 		category: 'Sake',
 		units: ['milliliter'],
 	},
 	{
 		translations: { en: { name: 'Lime juice' }, pt: { name: 'Suco de limão', gender: 'masculine' } },
+		category: 'Juice',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Lemon juice' }, pt: { name: 'Suco de limão siciliano', gender: 'masculine' } },
 		category: 'Juice',
 		units: ['milliliter'],
 	},
@@ -129,11 +124,6 @@ const ingredients = [
 		units: ['milliliter'],
 	},
 	{
-		translations: { en: { name: 'Tequila' }, pt: { name: 'Tequila', gender: 'feminine' } },
-		category: 'Tequila',
-		units: ['milliliter'],
-	},
-	{
 		translations: { en: { name: 'Vodka' }, pt: { name: 'Vodka', gender: 'feminine' } },
 		category: 'Vodka',
 		units: ['milliliter'],
@@ -146,7 +136,7 @@ const ingredients = [
 	{
 		translations: {
 			en: { name: 'Grenadine', description: 'Pomegranate syrup' },
-			pt: { name: 'Grenadine', gender: 'masculine', description: 'Xarope de romã' },
+			pt: { name: 'Grenadine', description: 'Xarope de romã', gender: 'masculine' },
 		},
 		category: 'Syrup',
 		units: ['milliliter'],
@@ -163,14 +153,20 @@ const ingredients = [
 	},
 	// Garnishes and finishing touches used by the preparation plans.
 	{
-		translations: { en: { name: 'Lime' }, pt: { name: 'Limão', gender: 'masculine' } },
+		translations: {
+			en: { name: 'Lime', namePlural: 'Limes' },
+			pt: { name: 'Limão', namePlural: 'Limões', gender: 'masculine' },
+		},
 		category: 'Fruit',
-		units: ['wedge', 'slice'],
+		units: ['unit', 'wedge', 'slice'],
 	},
 	{
-		translations: { en: { name: 'Watermelon' }, pt: { name: 'Melancia', gender: 'feminine' } },
+		translations: {
+			en: { name: 'Watermelon', namePlural: 'Watermelons' },
+			pt: { name: 'Melancia', namePlural: 'Melancias', gender: 'feminine' },
+		},
 		category: 'Fruit',
-		units: ['wedge'],
+		units: ['unit', 'wedge'],
 	},
 	{
 		translations: {
@@ -181,17 +177,226 @@ const ingredients = [
 		units: ['unit'],
 	},
 	{
-		translations: { en: { name: 'Passion fruit' }, pt: { name: 'Maracujá', gender: 'masculine' } },
+		translations: {
+			en: { name: 'Passion fruit', namePlural: 'Passion fruits' },
+			pt: { name: 'Maracujá', namePlural: 'Maracujás', gender: 'masculine' },
+		},
 		category: 'Fruit',
-		units: [],
+		units: ['unit'],
 	},
 	{
 		translations: {
 			en: { name: 'Chili salt', description: 'Salt mixed with chili powder' },
-			pt: { name: 'Sal com chili', gender: 'masculine', description: 'Sal misturado com pimenta chili em pó' },
+			pt: { name: 'Sal com chili', description: 'Sal misturado com pimenta chili em pó', gender: 'masculine' },
 		},
 		category: 'Spice',
-		units: ['gram'],
+		units: [],
+	},
+	{
+		translations: { en: { name: 'Coffee' }, pt: { name: 'Café', gender: 'masculine' } },
+		category: 'Coffee',
+		units: ['bean'],
+	},
+	{
+		translations: {
+			en: { name: 'Rich syrup', description: 'Sugar syrup made with two parts sugar to one part water' },
+			pt: {
+				name: 'Xarope enriquecido',
+				description: 'Xarope de açúcar feito com duas partes de açúcar para uma de água',
+				gender: 'masculine',
+			},
+		},
+		category: 'Syrup',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Ginger beer' }, pt: { name: 'Ginger beer', gender: 'feminine' } },
+		category: 'Soft drink',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Agave syrup' }, pt: { name: 'Xarope de agave', gender: 'masculine' } },
+		category: 'Syrup',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Ginger foam' }, pt: { name: 'Espuma de gengibre', gender: 'feminine' } },
+		category: 'Foam',
+		units: [],
+	},
+	{
+		translations: { en: { name: 'Ginger syrup' }, pt: { name: 'Xarope de gengibre', gender: 'masculine' } },
+		category: 'Syrup',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: { name: 'Amaretto', description: 'Italian almond-flavored liqueur' },
+			pt: { name: 'Amaretto', description: 'Licor italiano com sabor de amêndoa', gender: 'masculine' },
+		},
+		category: 'Liqueur',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: {
+				name: 'White rum',
+				description: 'Light, smooth rum with little or no aging, also called silver or light rum',
+			},
+			pt: {
+				name: 'Rum branco',
+				description:
+					'Rum leve e suave, com pouco ou nenhum envelhecimento; também chamado de rum prata ou claro',
+				gender: 'masculine',
+			},
+		},
+		category: 'Rum',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: { name: 'Dark rum', description: 'Full-bodied rum with a deep, rich flavor, usually aged in barrels' },
+			pt: {
+				name: 'Rum escuro',
+				description: 'Rum de corpo cheio e sabor intenso, geralmente envelhecido em barris',
+				gender: 'masculine',
+			},
+		},
+		category: 'Rum',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: {
+				name: 'Blanco tequila',
+				description: 'Unaged or rested for less than two months, with the freshest agave flavor',
+			},
+			pt: {
+				name: 'Tequila blanco',
+				description:
+					'Sem envelhecimento ou descansada por menos de dois meses; também chamada de tequila prata',
+				gender: 'feminine',
+			},
+		},
+		category: 'Tequila',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: {
+				name: 'Reposado tequila',
+				description: 'Rested in oak for two to twelve months, with light vanilla and spice notes',
+			},
+			pt: {
+				name: 'Tequila reposado',
+				description: 'Descansada em carvalho por dois a doze meses, com leves notas de baunilha e especiarias',
+				gender: 'feminine',
+			},
+		},
+		category: 'Tequila',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: { name: 'Añejo tequila', description: 'Aged in oak for one to three years, richer and darker' },
+			pt: {
+				name: 'Tequila añejo',
+				description: 'Envelhecida em carvalho por um a três anos, mais encorpada e escura',
+				gender: 'feminine',
+			},
+		},
+		category: 'Tequila',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: { name: 'White cachaça', description: 'Clear cachaça, not aged in wood' },
+			pt: {
+				name: 'Cachaça branca',
+				description: 'Cachaça incolor, sem passagem por madeira; também chamada de prata',
+				gender: 'feminine',
+			},
+		},
+		category: 'Cachaça',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: {
+				name: 'Aged cachaça',
+				description: 'At least half aged in wooden barrels of up to 700 liters for at least one year',
+			},
+			pt: {
+				name: 'Cachaça envelhecida',
+				description:
+					'No mínimo metade envelhecida em barris de madeira de até 700 litros por pelo menos um ano',
+				gender: 'feminine',
+			},
+		},
+		category: 'Cachaça',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Blackberry liqueur' }, pt: { name: 'Licor de amora', gender: 'masculine' } },
+		category: 'Liqueur',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Blackberry syrup' }, pt: { name: 'Xarope de amora', gender: 'masculine' } },
+		category: 'Syrup',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Strawberry syrup' }, pt: { name: 'Xarope de morango', gender: 'masculine' } },
+		category: 'Syrup',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: { name: 'Honey syrup', description: 'Honey diluted with water' },
+			pt: { name: 'Xarope de mel', description: 'Mel diluído em água', gender: 'masculine' },
+		},
+		category: 'Syrup',
+		units: ['milliliter'],
+	},
+	{
+		translations: {
+			en: { name: 'Cola', description: 'Cola-flavored soft drink' },
+			pt: { name: 'Refrigerante de cola', gender: 'masculine' },
+		},
+		category: 'Soft drink',
+		units: ['milliliter'],
+	},
+	{
+		translations: { en: { name: 'Fleur de sel' }, pt: { name: 'Flor de sal', gender: 'feminine' } },
+		category: 'Spice',
+		units: ['pinch'],
+	},
+	{
+		translations: {
+			en: { name: "Jack Daniel's", description: 'Tennessee whiskey' },
+			pt: { name: "Jack Daniel's", description: 'Tennessee whisky', gender: 'masculine' },
+		},
+		category: 'Whisky',
+		units: ['milliliter'],
+		kind: 'branded',
+		brand: "Jack Daniel's",
+	},
+	{
+		translations: {
+			en: { name: 'Strawberry', namePlural: 'Strawberries' },
+			pt: { name: 'Morango', namePlural: 'Morangos', gender: 'masculine' },
+		},
+		category: 'Fruit',
+		units: ['unit'],
+	},
+	{
+		translations: {
+			en: { name: 'Blackberry', namePlural: 'Blackberries' },
+			pt: { name: 'Amora', namePlural: 'Amoras', gender: 'feminine' },
+		},
+		category: 'Fruit',
+		units: ['unit'],
 	},
 ] as const satisfies readonly SeedIngredient[];
 
