@@ -1,9 +1,12 @@
 import { AddEvent } from '@/core/drinks/modules/preparation/actions/add/add.types';
 import { AddIceEvent } from '@/core/drinks/modules/preparation/actions/addIce/addIce.types';
 import { CustomEvent } from '@/core/drinks/modules/preparation/actions/custom/custom.types';
+import { FloatEvent } from '@/core/drinks/modules/preparation/actions/float/float.types';
 import { GarnishEvent } from '@/core/drinks/modules/preparation/actions/garnish/garnish.types';
 import { MuddleEvent } from '@/core/drinks/modules/preparation/actions/muddle/muddle.types';
+import { PlaceEvent } from '@/core/drinks/modules/preparation/actions/place/place.types';
 import { PrepareGlassEvent } from '@/core/drinks/modules/preparation/actions/prepareGlass/prepareGlass.types';
+import { RestEvent } from '@/core/drinks/modules/preparation/actions/rest/rest.types';
 import { ShakeEvent } from '@/core/drinks/modules/preparation/actions/shake/shake.types';
 import { StirEvent } from '@/core/drinks/modules/preparation/actions/stir/stir.types';
 import { StrainEvent } from '@/core/drinks/modules/preparation/actions/strain/strain.types';
@@ -23,6 +26,9 @@ export type PreparationEvent =
 	| StirEvent
 	| StrainEvent
 	| TopEvent
+	| FloatEvent
+	| PlaceEvent
+	| RestEvent
 	| GarnishEvent
 	| CustomEvent;
 

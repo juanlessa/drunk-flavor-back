@@ -532,6 +532,65 @@ const joinedCases: WordingCase[] = [
 	),
 ];
 
+const ginRecipe = drink([line(i.gin, exact(60))], []);
+const layerRecipe = drink([line(i.gin, exact(60)), line(i.cassis, exact(15))], []);
+const placeRecipe = drink([line(i.gin, exact(60))], [garnishLine(i.lime, exact(1, units.piece))]);
+const restRecipe = drink(
+	[line(i.gin, exact(60)), line(i.cassis, exact(15))],
+	[garnishLine(i.lime, exact(1, units.piece))],
+);
+const finishingCases: WordingCase[] = [
+	withRecipe(
+		'stir from bottom to top',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'stir', intensity: 'gentle', direction: 'bottom_to_top' },
+		],
+		ginRecipe,
+	),
+	withRecipe(
+		'a layer poured into the glass',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'float', item: ml(i.cassis), technique: 'layer' },
+		],
+		layerRecipe,
+	),
+	withRecipe(
+		'a drizzle over the ice',
+		[
+			{ type: 'add_ice', target: 'serving', kind: 'crushed' },
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'float', item: ml(i.cassis), technique: 'drizzle' },
+		],
+		layerRecipe,
+	),
+	withRecipe(
+		'a drizzle over a drink without ice',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'float', item: ml(i.cassis), technique: 'drizzle' },
+		],
+		layerRecipe,
+	),
+	withRecipe(
+		'an item placed on top',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'place', item: garnishRef(i.lime, units.piece) },
+		],
+		placeRecipe,
+	),
+	withRecipe(
+		'a wait for the foam to settle',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin), ml(i.cassis)] },
+			{ type: 'rest', purpose: 'foam_settle' },
+			{ type: 'garnish', items: [garnishRef(i.lime, units.piece)] },
+		],
+		restRecipe,
+	),
+];
 export const wordingCases: WordingCase[] = [
 	...garnishCases,
 	...strainCases,
@@ -545,4 +604,5 @@ export const wordingCases: WordingCase[] = [
 	...unitDisplayCases,
 	...joinedCases,
 	...iceReferenceCases,
+	...finishingCases,
 ];

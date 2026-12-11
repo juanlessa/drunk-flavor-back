@@ -191,6 +191,9 @@
 				"invalidRimCoverage": "Coverage must be full or half",
 				"invalidIceKind": "Ice kind must be cubes, crushed, large_cube or sphere",
 				"invalidIntensity": "Intensity must be gentle, normal or vigorous",
+				"invalidStirDirection": "Stir direction must be bottom_to_top",
+				"invalidFloatTechnique": "Float technique must be layer or drizzle",
+				"invalidRestPurpose": "Rest purpose must be foam_settle",
 				"invalidDuration": "Duration must be a positive whole number",
 				"invalidStrainKind": "Strain kind must be single, double, fine or none",
 				"invalidGarnishStyle": "Invalid garnish style",
@@ -225,6 +228,7 @@
 				"topOnEmptyGlass": "Topping a glass that has no drink in it yet",
 				"emptyGarnish": "A garnish action needs at least one item",
 				"garnishOnEmptyGlass": "Garnishing before the drink is in the glass",
+				"restOnEmptyGlass": "There is nothing in the glass to wait for",
 				"customTextMissing": "A custom action needs text in every language"
 			}
 		},

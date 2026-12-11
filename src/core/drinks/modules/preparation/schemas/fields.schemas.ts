@@ -1,9 +1,12 @@
 import {
+	FloatTechniques,
 	GarnishStyles,
 	IceKinds,
 	Intensities,
 	RecipeLists,
+	RestPurposes,
 	RimCoverages,
+	StirDirections,
 	StrainKinds,
 	UnitDisplays,
 } from '@/core/drinks/modules/preparation/constants/technique.constants';
@@ -26,6 +29,15 @@ export const iceKindValidation = z.enum(IceKinds, {
 	error: 'apiResponses.drinks.preparation.invalidIceKind' satisfies LocaleKey,
 });
 
+export const stirDirectionValidation = z.enum(StirDirections, {
+	error: 'apiResponses.drinks.preparation.invalidStirDirection' satisfies LocaleKey,
+});
+export const floatTechniqueValidation = z.enum(FloatTechniques, {
+	error: 'apiResponses.drinks.preparation.invalidFloatTechnique' satisfies LocaleKey,
+});
+export const restPurposeValidation = z.enum(RestPurposes, {
+	error: 'apiResponses.drinks.preparation.invalidRestPurpose' satisfies LocaleKey,
+});
 export const strainKindValidation = z.enum(StrainKinds, {
 	error: 'apiResponses.drinks.preparation.invalidStrainKind' satisfies LocaleKey,
 });

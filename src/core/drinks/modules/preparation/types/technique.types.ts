@@ -3,8 +3,11 @@ import {
 	GlassPreparationModes,
 	IceKinds,
 	Intensities,
+	FloatTechniques,
 	RecipeLists,
+	RestPurposes,
 	RimCoverages,
+	StirDirections,
 	StrainKinds,
 	UnitDisplays,
 } from '@/core/drinks/modules/preparation/constants/technique.constants';
@@ -17,3 +20,6 @@ export type GlassPreparationMode = (typeof GlassPreparationModes)[keyof typeof G
 export type RimCoverage = (typeof RimCoverages)[keyof typeof RimCoverages];
 export type RecipeList = (typeof RecipeLists)[keyof typeof RecipeLists];
 export type UnitDisplay = (typeof UnitDisplays)[keyof typeof UnitDisplays];
+export type StirDirection = (typeof StirDirections)[keyof typeof StirDirections];
+export type FloatTechnique = (typeof FloatTechniques)[keyof typeof FloatTechniques];
+export type RestPurpose = (typeof RestPurposes)[keyof typeof RestPurposes];

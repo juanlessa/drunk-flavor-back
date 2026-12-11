@@ -24,8 +24,8 @@ const mergeEvents = (events: PreparationEvent[]): PreparationEvent[] =>
 /** A sentence with more than two actions is hard to follow. */
 const MAX_EVENTS_PER_SENTENCE = 2;
 
-/** Text written by the author is a sentence of its own: nothing is joined to it. */
-const isJoinable = (event: PreparationEvent): boolean => event.type !== 'custom';
+/** Text written by the author, and the wait before serving, are sentences of their own: nothing is joined to them. */
+const isJoinable = (event: PreparationEvent): boolean => event.type !== 'custom' && event.type !== 'rest';
 
 /**
  * Decides which events share a sentence. Each group is written as one sentence (or more, when an action needs

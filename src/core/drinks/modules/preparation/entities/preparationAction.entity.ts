@@ -1,9 +1,12 @@
 import { AddAction } from '@/core/drinks/modules/preparation/actions/add/add.types';
 import { AddIceAction } from '@/core/drinks/modules/preparation/actions/addIce/addIce.types';
 import { CustomAction } from '@/core/drinks/modules/preparation/actions/custom/custom.types';
+import { FloatAction } from '@/core/drinks/modules/preparation/actions/float/float.types';
 import { GarnishAction } from '@/core/drinks/modules/preparation/actions/garnish/garnish.types';
 import { MuddleAction } from '@/core/drinks/modules/preparation/actions/muddle/muddle.types';
+import { PlaceAction } from '@/core/drinks/modules/preparation/actions/place/place.types';
 import { PrepareGlassAction } from '@/core/drinks/modules/preparation/actions/prepareGlass/prepareGlass.types';
+import { RestAction } from '@/core/drinks/modules/preparation/actions/rest/rest.types';
 import { ShakeAction } from '@/core/drinks/modules/preparation/actions/shake/shake.types';
 import { StirAction } from '@/core/drinks/modules/preparation/actions/stir/stir.types';
 import { StrainAction } from '@/core/drinks/modules/preparation/actions/strain/strain.types';
@@ -19,6 +22,9 @@ export type PreparationAction =
 	| StirAction
 	| StrainAction
 	| TopAction
+	| FloatAction
+	| PlaceAction
+	| RestAction
 	| GarnishAction
 	| CustomAction;
 

@@ -35,6 +35,7 @@ const PREPARATION_ISSUE_LOCALE_KEYS = {
 	top_on_empty_glass: 'apiResponses.drinks.preparation.topOnEmptyGlass',
 	empty_garnish: 'apiResponses.drinks.preparation.emptyGarnish',
 	garnish_on_empty_glass: 'apiResponses.drinks.preparation.garnishOnEmptyGlass',
+	rest_on_empty_glass: 'apiResponses.drinks.preparation.restOnEmptyGlass',
 	custom_text_missing: 'apiResponses.drinks.preparation.customTextMissing',
 } as const satisfies Record<IssueCode, LocaleKey>;
 

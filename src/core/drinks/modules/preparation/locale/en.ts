@@ -60,6 +60,15 @@ export const en: PreparationLocale = {
 		sphere: 'a fresh ice sphere',
 	},
 	onTop: 'on top',
+	over: {
+		ice: {
+			cubes: 'over the ice cubes',
+			crushed: 'over the crushed ice',
+			large_cube: 'over the large ice cube',
+			sphere: 'over the ice sphere',
+		},
+		drink: 'over the drink',
+	},
 	adverbs: { gentle: 'gently', normal: '', vigorous: 'vigorously' },
 	muddleAdverbs: { gentle: 'gently', normal: '', vigorous: 'firmly' },
 	qualifiers: { top_up: '', to_taste: 'to taste', as_needed: 'as needed' },

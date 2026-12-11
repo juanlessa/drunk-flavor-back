@@ -191,6 +191,9 @@
 				"invalidRimCoverage": "A cobertura deve ser full ou half",
 				"invalidIceKind": "O tipo de gelo deve ser cubes, crushed, large_cube ou sphere",
 				"invalidIntensity": "A intensidade deve ser gentle, normal ou vigorous",
+				"invalidStirDirection": "A direção da mexida deve ser bottom_to_top",
+				"invalidFloatTechnique": "A técnica de flutuar deve ser layer ou drizzle",
+				"invalidRestPurpose": "O motivo da espera deve ser foam_settle",
 				"invalidDuration": "A duração deve ser um número inteiro positivo",
 				"invalidStrainKind": "O tipo de coagem deve ser single, double, fine ou none",
 				"invalidGarnishStyle": "Estilo de decoração inválido",
@@ -225,6 +228,7 @@
 				"topOnEmptyGlass": "Completando um copo que ainda não tem bebida",
 				"emptyGarnish": "Uma ação de decorar precisa de pelo menos um item",
 				"garnishOnEmptyGlass": "Decorando antes de a bebida estar no copo",
+				"restOnEmptyGlass": "Não há nada no copo para esperar",
 				"customTextMissing": "Uma ação de texto livre precisa de texto em todos os idiomas"
 			}
 		},

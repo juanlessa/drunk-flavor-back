@@ -42,5 +42,6 @@ export const IssueCodes = {
 	topOnEmptyGlass: 'top_on_empty_glass',
 	emptyGarnish: 'empty_garnish',
 	garnishOnEmptyGlass: 'garnish_on_empty_glass',
+	restOnEmptyGlass: 'rest_on_empty_glass',
 	customTextMissing: 'custom_text_missing',
 } as const;

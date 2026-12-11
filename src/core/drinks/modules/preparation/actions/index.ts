@@ -3,9 +3,12 @@ import { ActionDefinition } from './actionDefinition.types';
 import { addDefinition } from './add';
 import { addIceDefinition } from './addIce';
 import { customDefinition } from './custom';
+import { floatDefinition } from './float';
 import { garnishDefinition } from './garnish';
 import { muddleDefinition } from './muddle';
+import { placeDefinition } from './place';
 import { prepareGlassDefinition } from './prepareGlass';
+import { restDefinition } from './rest';
 import { shakeDefinition } from './shake';
 import { stirDefinition } from './stir';
 import { strainDefinition } from './strain';
@@ -24,6 +27,9 @@ export const actionDefinitions: { [Type in PreparationActionType]: ActionDefinit
 	stir: stirDefinition,
 	strain: strainDefinition,
 	top: topDefinition,
+	float: floatDefinition,
+	place: placeDefinition,
+	rest: restDefinition,
 	garnish: garnishDefinition,
 	custom: customDefinition,
 };

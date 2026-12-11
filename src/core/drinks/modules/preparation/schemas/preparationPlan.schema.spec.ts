@@ -168,6 +168,36 @@ describe('preparationPlanValidation', () => {
 				message: 'invalidRimCoverage',
 			},
 			{
+				title: 'stir of an unknown direction',
+				input: { type: 'stir', direction: 'sideways' },
+				path: ['direction'],
+				message: 'invalidStirDirection',
+			},
+			{
+				title: 'float of an unknown technique',
+				input: { type: 'float', item, technique: 'splash' },
+				path: ['technique'],
+				message: 'invalidFloatTechnique',
+			},
+			{
+				title: 'float without an item',
+				input: { type: 'float', technique: 'layer' },
+				path: ['item'],
+				message: 'invalidItemRef',
+			},
+			{
+				title: 'place without an item',
+				input: { type: 'place' },
+				path: ['item'],
+				message: 'invalidItemRef',
+			},
+			{
+				title: 'rest of an unknown purpose',
+				input: { type: 'rest', purpose: 'nap' },
+				path: ['purpose'],
+				message: 'invalidRestPurpose',
+			},
+			{
 				title: 'custom without the text of a language',
 				input: { type: 'custom', text: { en: 'Do it.' } },
 				path: ['text', 'pt'],

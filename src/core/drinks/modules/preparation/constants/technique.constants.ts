@@ -64,3 +64,16 @@ export const RecipeLists = {
 	ingredients: 'ingredients',
 	garnishes: 'garnishes',
 } as const;
+/** The direction of a stir, when it matters ("from bottom to top" lifts the heavier layers). */
+export const StirDirections = {
+	bottomToTop: 'bottom_to_top',
+} as const;
+/** How an ingredient is poured onto the drink without mixing in: in a layer or in a thin stream. */
+export const FloatTechniques = {
+	layer: 'layer',
+	drizzle: 'drizzle',
+} as const;
+/** What the drink waits for. */
+export const RestPurposes = {
+	foamSettle: 'foam_settle',
+} as const;

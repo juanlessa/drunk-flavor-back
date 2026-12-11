@@ -212,6 +212,24 @@ const issueCases: IssueCase[] = [
 	},
 	{ code: IssueCodes.garnishOnEmptyGlass, severity: 'warning', plan: plan([cherry]), actionIndex: 0 },
 	{
+		code: IssueCodes.restOnEmptyGlass,
+		severity: 'warning',
+		plan: plan([{ type: 'rest', purpose: 'foam_settle' }]),
+		actionIndex: 0,
+	},
+	{
+		code: IssueCodes.topOnEmptyGlass,
+		severity: 'warning',
+		plan: plan([{ type: 'float', item: ml(i.syrup), technique: 'layer' }]),
+		actionIndex: 0,
+	},
+	{
+		code: IssueCodes.garnishOnEmptyGlass,
+		severity: 'warning',
+		plan: plan([{ type: 'place', item: garnishRef(i.cherry) }]),
+		actionIndex: 0,
+	},
+	{
 		code: IssueCodes.customTextMissing,
 		severity: 'error',
 		plan: plan([{ type: 'custom', text: { en: 'Shake it.', pt: '  ' } }]),
@@ -321,6 +339,21 @@ describe('analyzePlan', () => {
 		expect(issues).toEqual([]);
 	});
 
+	it('stirs the serving glass when the stir targets it, whatever the mixing vessel is', () => {
+		const { events, issues } = analyzePlan(
+			recipe,
+			plan([
+				addGin,
+				iceInServing,
+				{ type: 'add', target: 'serving', items: [ml(i.syrup)] },
+				{ type: 'stir', target: 'serving' },
+			]),
+		);
+		expect(events.filter(({ type }) => type === 'stir')).toEqual([
+			expect.objectContaining({ vessel: 'serving_glass' }),
+		]);
+		expect(issues.map(({ code }) => code)).not.toContain(IssueCodes.nothingToStir);
+	});
 	it('does not ask for an optional ingredient to be used', () => {
 		const { issues } = analyzePlan(recipe, plan(validActions));
 

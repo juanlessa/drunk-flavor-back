@@ -33,6 +33,8 @@ export type PreparationLocale = {
 	freshIce: Record<IceKind, string>;
 	/** Written after ice that goes over the ice already there ("on top"). */
 	onTop: string;
+	/** Where a drizzle goes: over the ice the glass holds, or over the drink when it holds none. */
+	over: { ice: Record<IceKind, string>; drink: string };
 	adverbs: Record<Intensity, string>;
 	/** Muddling has its own wording: "vigorously" fits a shake, not crushing fruit. */
 	muddleAdverbs: Record<Intensity, string>;

@@ -1,9 +1,12 @@
 import { addActionSchema } from '@/core/drinks/modules/preparation/actions/add/add.schema';
 import { addIceActionSchema } from '@/core/drinks/modules/preparation/actions/addIce/addIce.schema';
 import { customActionSchema } from '@/core/drinks/modules/preparation/actions/custom/custom.schema';
+import { floatActionSchema } from '@/core/drinks/modules/preparation/actions/float/float.schema';
 import { garnishActionSchema } from '@/core/drinks/modules/preparation/actions/garnish/garnish.schema';
 import { muddleActionSchema } from '@/core/drinks/modules/preparation/actions/muddle/muddle.schema';
+import { placeActionSchema } from '@/core/drinks/modules/preparation/actions/place/place.schema';
 import { prepareGlassActionSchema } from '@/core/drinks/modules/preparation/actions/prepareGlass/prepareGlass.schema';
+import { restActionSchema } from '@/core/drinks/modules/preparation/actions/rest/rest.schema';
 import { shakeActionSchema } from '@/core/drinks/modules/preparation/actions/shake/shake.schema';
 import { stirActionSchema } from '@/core/drinks/modules/preparation/actions/stir/stir.schema';
 import { strainActionSchema } from '@/core/drinks/modules/preparation/actions/strain/strain.schema';
@@ -26,6 +29,9 @@ export const preparationActionValidation = z.discriminatedUnion(
 		stirActionSchema,
 		strainActionSchema,
 		topActionSchema,
+		floatActionSchema,
+		placeActionSchema,
+		restActionSchema,
 		garnishActionSchema,
 		customActionSchema,
 	],

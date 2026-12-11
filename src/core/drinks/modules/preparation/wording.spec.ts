@@ -369,6 +369,36 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 		pt: 'Em um copo baixo, adicione o gin e, em seguida, adicione gelo em cubos. Adicione gelo picado por cima.',
 		warnings: [],
 	},
+	'stir from bottom to top': {
+		en: 'In a rocks glass, add gin. Stir gently from bottom to top.',
+		pt: 'Em um copo baixo, adicione o gin. Mexa gentilmente de baixo para cima.',
+		warnings: ['stir_without_ice'],
+	},
+	'a layer poured into the glass': {
+		en: 'In a rocks glass, add gin. Slowly pour blackberry liqueur down the inside wall of the glass or over the back of a bar spoon, so it sinks to the bottom and forms a layer.',
+		pt: 'Em um copo baixo, adicione o gin. Despeje o licor de amora lentamente pelas laterais do copo ou pelo dorso da colher de bar, para que desça até o fundo e forme uma camada.',
+		warnings: [],
+	},
+	'a drizzle over the ice': {
+		en: 'In a rocks glass, add crushed ice, then add gin. Drizzle blackberry liqueur over the crushed ice.',
+		pt: 'Em um copo baixo, adicione gelo picado e, em seguida, adicione o gin. Regue o licor de amora sobre o gelo picado.',
+		warnings: [],
+	},
+	'a drizzle over a drink without ice': {
+		en: 'In a rocks glass, add gin. Drizzle blackberry liqueur over the drink.',
+		pt: 'Em um copo baixo, adicione o gin. Regue o licor de amora sobre a bebida.',
+		warnings: [],
+	},
+	'an item placed on top': {
+		en: 'In a rocks glass, add gin. Place a lime on top.',
+		pt: 'Em um copo baixo, adicione o gin. Coloque um limão por cima.',
+		warnings: [],
+	},
+	'a wait for the foam to settle': {
+		en: 'In a rocks glass, add gin and blackberry liqueur. Let the foam settle on top before serving. Garnish with a lime.',
+		pt: 'Em um copo baixo, adicione o gin e o licor de amora. Deixe a espuma assentar no topo antes de servir. Decore com um limão.',
+		warnings: [],
+	},
 };
 
 describe('wording of the method', () => {
