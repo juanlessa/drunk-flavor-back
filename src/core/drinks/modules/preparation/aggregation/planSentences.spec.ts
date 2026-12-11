@@ -39,6 +39,10 @@ describe('planSentences', () => {
 		expect(planSentences([addGin, addIce, shake], [iceThenShake])).toEqual([[addGin], [addIce, shake]]);
 	});
 
+	it('writes no more than two events in a sentence', () => {
+		expect(planSentences([addGin, addIce, shake], [always])).toEqual([[addGin, addIce], [shake]]);
+	});
+
 	it('never joins the text written by the author, whatever the rules say', () => {
 		expect(planSentences([addGin, custom, shake], [always])).toEqual([[addGin], [custom], [shake]]);
 	});

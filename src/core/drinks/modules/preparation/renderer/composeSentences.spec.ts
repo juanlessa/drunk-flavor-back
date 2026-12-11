@@ -24,7 +24,7 @@ describe('composeSentences', () => {
 		const clauses: Clause[] = [{ text: 'Add vodka', location: 'in a shaker' }, { text: 'Add ice cubes' }];
 		expect(composeSentences(clauses, en)).toEqual(['In a shaker, add vodka, then add ice cubes.']);
 		expect(composeSentences([{ text: 'Agite' }, { text: 'Coe a mistura' }], pt)).toEqual([
-			'Agite e depois coe a mistura.',
+			'Agite e, em seguida, coe a mistura.',
 		]);
 	});
 

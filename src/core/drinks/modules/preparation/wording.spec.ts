@@ -50,48 +50,48 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 		warnings: [],
 	},
 	'strain single': {
-		en: 'In a shaker, add gin. Add ice cubes. Shake. Strain the mixture into a coupe glass.',
-		pt: 'Em uma coqueteleira, adicione o gin. Adicione gelo em cubos. Agite. Coe a mistura para dentro de uma taça coupe.',
+		en: 'In a shaker, add gin, then add ice cubes. Shake. Strain the mixture into a coupe glass.',
+		pt: 'Em uma coqueteleira, adicione o gin e, em seguida, adicione gelo em cubos. Agite. Coe a mistura para dentro de uma taça coupe.',
 		warnings: [],
 	},
 	'strain single over ice': {
-		en: 'In a coupe glass, add ice cubes. In a shaker, add gin. Add ice cubes. Shake. Strain the mixture into the coupe glass over the ice.',
-		pt: 'Em uma taça coupe, adicione gelo em cubos. Em uma coqueteleira, adicione o gin. Adicione gelo em cubos. Agite. Coe a mistura para dentro da taça coupe sobre o gelo.',
+		en: 'In a coupe glass, add ice cubes. In a shaker, add gin, then add ice cubes. Shake. Strain the mixture into the coupe glass over the ice.',
+		pt: 'Em uma taça coupe, adicione gelo em cubos. Em uma coqueteleira, adicione o gin e, em seguida, adicione gelo em cubos. Agite. Coe a mistura para dentro da taça coupe sobre o gelo.',
 		warnings: [],
 	},
 	'strain double': {
-		en: 'In a shaker, add gin. Add ice cubes. Shake. Double strain the mixture (strainer + fine-mesh strainer) into a coupe glass.',
-		pt: 'Em uma coqueteleira, adicione o gin. Adicione gelo em cubos. Agite. Faça uma dupla coagem da mistura (strainer + peneira) para dentro de uma taça coupe.',
+		en: 'In a shaker, add gin, then add ice cubes. Shake. Double strain the mixture (strainer + fine-mesh strainer) into a coupe glass.',
+		pt: 'Em uma coqueteleira, adicione o gin e, em seguida, adicione gelo em cubos. Agite. Faça uma dupla coagem da mistura (strainer + peneira) para dentro de uma taça coupe.',
 		warnings: [],
 	},
 	'strain double over ice': {
-		en: 'In a coupe glass, add ice cubes. In a shaker, add gin. Add ice cubes. Shake. Double strain the mixture (strainer + fine-mesh strainer) into the coupe glass over the ice.',
-		pt: 'Em uma taça coupe, adicione gelo em cubos. Em uma coqueteleira, adicione o gin. Adicione gelo em cubos. Agite. Faça uma dupla coagem da mistura (strainer + peneira) para dentro da taça coupe sobre o gelo.',
+		en: 'In a coupe glass, add ice cubes. In a shaker, add gin, then add ice cubes. Shake. Double strain the mixture (strainer + fine-mesh strainer) into the coupe glass over the ice.',
+		pt: 'Em uma taça coupe, adicione gelo em cubos. Em uma coqueteleira, adicione o gin e, em seguida, adicione gelo em cubos. Agite. Faça uma dupla coagem da mistura (strainer + peneira) para dentro da taça coupe sobre o gelo.',
 		warnings: [],
 	},
 	'strain fine': {
-		en: 'In a shaker, add gin. Add ice cubes. Shake. Fine strain the mixture into a coupe glass.',
-		pt: 'Em uma coqueteleira, adicione o gin. Adicione gelo em cubos. Agite. Coe a mistura com peneira fina para dentro de uma taça coupe.',
+		en: 'In a shaker, add gin, then add ice cubes. Shake. Fine strain the mixture into a coupe glass.',
+		pt: 'Em uma coqueteleira, adicione o gin e, em seguida, adicione gelo em cubos. Agite. Coe a mistura com peneira fina para dentro de uma taça coupe.',
 		warnings: [],
 	},
 	'strain fine over ice': {
-		en: 'In a coupe glass, add ice cubes. In a shaker, add gin. Add ice cubes. Shake. Fine strain the mixture into the coupe glass over the ice.',
-		pt: 'Em uma taça coupe, adicione gelo em cubos. Em uma coqueteleira, adicione o gin. Adicione gelo em cubos. Agite. Coe a mistura com peneira fina para dentro da taça coupe sobre o gelo.',
+		en: 'In a coupe glass, add ice cubes. In a shaker, add gin, then add ice cubes. Shake. Fine strain the mixture into the coupe glass over the ice.',
+		pt: 'Em uma taça coupe, adicione gelo em cubos. Em uma coqueteleira, adicione o gin e, em seguida, adicione gelo em cubos. Agite. Coe a mistura com peneira fina para dentro da taça coupe sobre o gelo.',
 		warnings: [],
 	},
 	'strain none': {
-		en: 'In a shaker, add gin. Add ice cubes. Shake. Pour the mixture into a coupe glass.',
-		pt: 'Em uma coqueteleira, adicione o gin. Adicione gelo em cubos. Agite. Despeje a mistura em uma taça coupe.',
+		en: 'In a shaker, add gin, then add ice cubes. Shake. Pour the mixture into a coupe glass.',
+		pt: 'Em uma coqueteleira, adicione o gin e, em seguida, adicione gelo em cubos. Agite. Despeje a mistura em uma taça coupe.',
 		warnings: ['ice_poured_into_glass'],
 	},
 	'strain none over ice': {
-		en: 'In a coupe glass, add ice cubes. In a shaker, add gin. Add ice cubes. Shake. Pour the mixture into the coupe glass over the ice.',
-		pt: 'Em uma taça coupe, adicione gelo em cubos. Em uma coqueteleira, adicione o gin. Adicione gelo em cubos. Agite. Despeje a mistura na taça coupe sobre o gelo.',
+		en: 'In a coupe glass, add ice cubes. In a shaker, add gin, then add ice cubes. Shake. Pour the mixture into the coupe glass over the ice.',
+		pt: 'Em uma taça coupe, adicione gelo em cubos. Em uma coqueteleira, adicione o gin e, em seguida, adicione gelo em cubos. Agite. Despeje a mistura na taça coupe sobre o gelo.',
 		warnings: ['ice_poured_into_glass'],
 	},
 	'shake gentle': {
-		en: 'In a shaker, add gin. Add ice cubes. Shake gently. Strain the mixture into a coupe glass.',
-		pt: 'Em uma coqueteleira, adicione o gin. Adicione gelo em cubos. Agite gentilmente. Coe a mistura para dentro de uma taça coupe.',
+		en: 'In a shaker, add gin, then add ice cubes. Shake gently. Strain the mixture into a coupe glass.',
+		pt: 'Em uma coqueteleira, adicione o gin e, em seguida, adicione gelo em cubos. Agite gentilmente. Coe a mistura para dentro de uma taça coupe.',
 		warnings: [],
 	},
 	'muddle gentle': {
@@ -100,8 +100,8 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 		warnings: [],
 	},
 	'shake normal': {
-		en: 'In a shaker, add gin. Add ice cubes. Shake. Strain the mixture into a coupe glass.',
-		pt: 'Em uma coqueteleira, adicione o gin. Adicione gelo em cubos. Agite. Coe a mistura para dentro de uma taça coupe.',
+		en: 'In a shaker, add gin, then add ice cubes. Shake. Strain the mixture into a coupe glass.',
+		pt: 'Em uma coqueteleira, adicione o gin e, em seguida, adicione gelo em cubos. Agite. Coe a mistura para dentro de uma taça coupe.',
 		warnings: [],
 	},
 	'muddle normal': {
@@ -110,8 +110,8 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 		warnings: [],
 	},
 	'shake vigorous': {
-		en: 'In a shaker, add gin. Add ice cubes. Shake vigorously. Strain the mixture into a coupe glass.',
-		pt: 'Em uma coqueteleira, adicione o gin. Adicione gelo em cubos. Agite vigorosamente. Coe a mistura para dentro de uma taça coupe.',
+		en: 'In a shaker, add gin, then add ice cubes. Shake vigorously. Strain the mixture into a coupe glass.',
+		pt: 'Em uma coqueteleira, adicione o gin e, em seguida, adicione gelo em cubos. Agite vigorosamente. Coe a mistura para dentro de uma taça coupe.',
 		warnings: [],
 	},
 	'muddle vigorous': {
@@ -120,23 +120,23 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 		warnings: [],
 	},
 	'shake for one second': {
-		en: 'In a shaker, add gin. Add ice cubes. Shake for 1 second. Strain the mixture into a coupe glass.',
-		pt: 'Em uma coqueteleira, adicione o gin. Adicione gelo em cubos. Agite por 1 segundo. Coe a mistura para dentro de uma taça coupe.',
+		en: 'In a shaker, add gin, then add ice cubes. Shake for 1 second. Strain the mixture into a coupe glass.',
+		pt: 'Em uma coqueteleira, adicione o gin e, em seguida, adicione gelo em cubos. Agite por 1 segundo. Coe a mistura para dentro de uma taça coupe.',
 		warnings: [],
 	},
 	'shake for several seconds': {
-		en: 'In a shaker, add gin. Add ice cubes. Shake for 15 seconds. Strain the mixture into a coupe glass.',
-		pt: 'Em uma coqueteleira, adicione o gin. Adicione gelo em cubos. Agite por 15 segundos. Coe a mistura para dentro de uma taça coupe.',
+		en: 'In a shaker, add gin, then add ice cubes. Shake for 15 seconds. Strain the mixture into a coupe glass.',
+		pt: 'Em uma coqueteleira, adicione o gin e, em seguida, adicione gelo em cubos. Agite por 15 segundos. Coe a mistura para dentro de uma taça coupe.',
 		warnings: [],
 	},
 	'stir for one revolution': {
-		en: 'In a rocks glass, add gin. Add ice cubes. Stir for 1 revolution.',
-		pt: 'Em um copo baixo, adicione o gin. Adicione gelo em cubos. Mexa por 1 volta.',
+		en: 'In a rocks glass, add gin, then add ice cubes. Stir for 1 revolution.',
+		pt: 'Em um copo baixo, adicione o gin e, em seguida, adicione gelo em cubos. Mexa por 1 volta.',
 		warnings: [],
 	},
 	'stir for several seconds, gently': {
-		en: 'In a rocks glass, add gin. Add ice cubes. Stir gently for 20 seconds.',
-		pt: 'Em um copo baixo, adicione o gin. Adicione gelo em cubos. Mexa gentilmente por 20 segundos.',
+		en: 'In a rocks glass, add gin, then add ice cubes. Stir gently for 20 seconds.',
+		pt: 'Em um copo baixo, adicione o gin e, em seguida, adicione gelo em cubos. Mexa gentilmente por 20 segundos.',
 		warnings: [],
 	},
 	'chill the glass': {
@@ -165,23 +165,23 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 		warnings: [],
 	},
 	'ice cubes': {
-		en: 'In a rocks glass, add gin. Add ice cubes.',
-		pt: 'Em um copo baixo, adicione o gin. Adicione gelo em cubos.',
+		en: 'In a rocks glass, add gin, then add ice cubes.',
+		pt: 'Em um copo baixo, adicione o gin e, em seguida, adicione gelo em cubos.',
 		warnings: [],
 	},
 	'ice crushed': {
-		en: 'In a rocks glass, add gin. Add crushed ice.',
-		pt: 'Em um copo baixo, adicione o gin. Adicione gelo picado.',
+		en: 'In a rocks glass, add gin, then add crushed ice.',
+		pt: 'Em um copo baixo, adicione o gin e, em seguida, adicione gelo picado.',
 		warnings: [],
 	},
 	'ice large_cube': {
-		en: 'In a rocks glass, add gin. Add a large ice cube.',
-		pt: 'Em um copo baixo, adicione o gin. Adicione uma pedra grande de gelo.',
+		en: 'In a rocks glass, add gin, then add a large ice cube.',
+		pt: 'Em um copo baixo, adicione o gin e, em seguida, adicione uma pedra grande de gelo.',
 		warnings: [],
 	},
 	'ice sphere': {
-		en: 'In a rocks glass, add gin. Add an ice sphere.',
-		pt: 'Em um copo baixo, adicione o gin. Adicione uma esfera de gelo.',
+		en: 'In a rocks glass, add gin, then add an ice sphere.',
+		pt: 'Em um copo baixo, adicione o gin e, em seguida, adicione uma esfera de gelo.',
 		warnings: [],
 	},
 	'consecutive adds are written as one sentence': {
@@ -265,8 +265,8 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 		warnings: [],
 	},
 	'an optional ingredient on its own': {
-		en: 'In a rocks glass, add gin. Add ice cubes. Add simple syrup, if desired.',
-		pt: 'Em um copo baixo, adicione o gin. Adicione gelo em cubos. Adicione o xarope simples, se desejar.',
+		en: 'In a rocks glass, add gin, then add ice cubes. Add simple syrup, if desired.',
+		pt: 'Em um copo baixo, adicione o gin e, em seguida, adicione gelo em cubos. Adicione o xarope simples, se desejar.',
 		warnings: [],
 	},
 	'an ingredient to taste': {
@@ -317,6 +317,41 @@ const expectedWording: Record<string, { en: string; pt: string; warnings: string
 	'rimming a glass names a counted unit when shown': {
 		en: 'Rim a rocks glass with a pinch of salt. In the rocks glass, add gin.',
 		pt: 'Passe uma pitada de sal na borda de um copo baixo. No copo baixo, adicione o gin.',
+		warnings: [],
+	},
+	'ice before the ingredients is written in the same sentence': {
+		en: 'In a rocks glass, add ice cubes, then add gin.',
+		pt: 'Em um copo baixo, adicione gelo em cubos e, em seguida, adicione o gin.',
+		warnings: [],
+	},
+	'an add with one optional item shares its sentence with the ice': {
+		en: 'In a rocks glass, add gin and, if desired, lime juice, then add ice cubes.',
+		pt: 'Em um copo baixo, adicione o gin e, se desejar, o suco de limão e, em seguida, adicione gelo em cubos.',
+		warnings: [],
+	},
+	'an add with several optional items does not share its sentence with the ice': {
+		en: 'In a rocks glass, add gin and lime juice. Add simple syrup, if desired. Add ice cubes.',
+		pt: 'Em um copo baixo, adicione o gin e o suco de limão. Adicione o xarope simples, se desejar. Adicione gelo em cubos.',
+		warnings: [],
+	},
+	'topping up and stirring are written in the same sentence': {
+		en: 'In a rocks glass, add gin, then add ice cubes. Top up with tonic water, then stir gently.',
+		pt: 'Em um copo baixo, adicione o gin e, em seguida, adicione gelo em cubos. Complete com a água tônica e, em seguida, mexa gentilmente.',
+		warnings: [],
+	},
+	'text written by the author is not joined to the actions around it': {
+		en: 'In a rocks glass, add gin. Wait a moment. Add ice cubes.',
+		pt: 'Em um copo baixo, adicione o gin. Aguarde um instante. Adicione gelo em cubos.',
+		warnings: [],
+	},
+	'garnishes that differ only in where they go are written in the same sentence': {
+		en: 'In a rocks glass, add gin, simple syrup, and lime juice. Garnish with a wedge of lime on the rim and a sprig of mint.',
+		pt: 'Em um copo baixo, adicione o gin, o xarope simples e o suco de limão. Decore com um gomo de limão na borda e um ramo de hortelã.',
+		warnings: [],
+	},
+	'three garnishes of different placements are written in the same sentence': {
+		en: 'In a rocks glass, add gin. Garnish with a wedge of lime on a skewer, a twist of orange, and a sprig of mint on the rim.',
+		pt: 'Em um copo baixo, adicione o gin. Decore com um gomo de limão em um espeto, um twist de laranja e um ramo de hortelã na borda.',
 		warnings: [],
 	},
 };

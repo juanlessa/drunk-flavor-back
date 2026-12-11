@@ -21,6 +21,9 @@ const mergeEvents = (events: PreparationEvent[]): PreparationEvent[] =>
 		return merged;
 	}, []);
 
+/** A sentence with more than two actions is hard to follow. */
+const MAX_EVENTS_PER_SENTENCE = 2;
+
 /** Text written by the author is a sentence of its own: nothing is joined to it. */
 const isJoinable = (event: PreparationEvent): boolean => event.type !== 'custom';
 
@@ -33,6 +36,8 @@ export const planSentences = (events: PreparationEvent[], rules: JoinRule[] = jo
 		const group = groups[groups.length - 1];
 		const previous = group?.[group.length - 1];
 		const joins =
+			group !== undefined &&
+			group.length < MAX_EVENTS_PER_SENTENCE &&
 			previous !== undefined &&
 			isJoinable(previous) &&
 			isJoinable(event) &&

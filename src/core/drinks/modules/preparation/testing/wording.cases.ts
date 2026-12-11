@@ -420,6 +420,78 @@ const unitDisplayCases: WordingCase[] = [
 	),
 ];
 
+const joinedCases: WordingCase[] = [
+	withRecipe(
+		'ice before the ingredients is written in the same sentence',
+		[
+			{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+		],
+		shakerRecipe,
+	),
+	withRecipe(
+		'an add with one optional item shares its sentence with the ice',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin), ml(i.limeJuice)] },
+			{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+		],
+		drink([line(i.gin, exact(60)), line(i.limeJuice, exact(20), true)]),
+	),
+	withRecipe(
+		'an add with several optional items does not share its sentence with the ice',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin), ml(i.limeJuice), ml(i.syrup)] },
+			{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+		],
+		drink([line(i.gin, exact(60)), line(i.limeJuice, exact(20)), line(i.syrup, exact(10), true)]),
+	),
+	withRecipe(
+		'topping up and stirring are written in the same sentence',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+			{ type: 'top', item: ml(i.tonic) },
+			{ type: 'stir', intensity: 'gentle' },
+		],
+		drink([line(i.gin, exact(60)), line(i.tonic, qualitative('top_up', 120))]),
+	),
+	withRecipe(
+		'text written by the author is not joined to the actions around it',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'custom', text: { en: 'Wait a moment.', pt: 'Aguarde um instante.' } },
+			{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+		],
+		shakerRecipe,
+	),
+	withRecipe(
+		'garnishes that differ only in where they go are written in the same sentence',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin), ml(i.syrup), ml(i.limeJuice)] },
+			{ type: 'garnish', items: [garnishRef(i.lime, units.wedge)], style: 'rim_perch' },
+			{ type: 'garnish', items: [garnishRef(i.mint, units.sprig)] },
+		],
+		mergeRecipe,
+	),
+	withRecipe(
+		'three garnishes of different placements are written in the same sentence',
+		[
+			{ type: 'add', target: 'mixing', items: [ml(i.gin)] },
+			{ type: 'garnish', items: [garnishRef(i.lime, units.wedge)], style: 'skewer' },
+			{ type: 'garnish', items: [garnishRef(i.orange, units.twist)] },
+			{ type: 'garnish', items: [garnishRef(i.mint, units.sprig)], style: 'rim_perch' },
+		],
+		drink(
+			[line(i.gin, exact(60))],
+			[
+				garnishLine(i.lime, exact(1, units.wedge)),
+				garnishLine(i.orange, exact(1, units.twist)),
+				garnishLine(i.mint, exact(1, units.sprig)),
+			],
+		),
+	),
+];
+
 export const wordingCases: WordingCase[] = [
 	...garnishCases,
 	...strainCases,
@@ -431,4 +503,5 @@ export const wordingCases: WordingCase[] = [
 	...countedItemCases,
 	...optionalCases,
 	...unitDisplayCases,
+	...joinedCases,
 ];

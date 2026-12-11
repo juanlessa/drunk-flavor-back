@@ -32,7 +32,7 @@ describe('buildMethod result', () => {
 
 		expect(result.ok).toBe(true);
 		expect(result.ok && result.method.en).toBe(
-			'In a rocks glass, add gin. Add ice cubes. Add ice cubes. Garnish with cherry.',
+			'In a rocks glass, add gin, then add ice cubes. Add ice cubes. Garnish with cherry.',
 		);
 		expect(result.warnings).toEqual([{ severity: 'warning', code: 'ice_already_present', actionIndex: 2 }]);
 	});

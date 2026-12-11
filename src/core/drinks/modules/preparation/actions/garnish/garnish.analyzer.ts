@@ -14,5 +14,5 @@ export const analyzeGarnish: ActionDefinition<'garnish'>['analyze'] = (action, c
 	}
 
 	const items = action.items.flatMap((ref) => useItem(ref, [RecipeLists.garnishes], actionIndex) ?? []);
-	if (items.length > 0) emit({ type: 'garnish', items, style: action.style });
+	if (items.length > 0) emit({ type: 'garnish', groups: [{ style: action.style, items }] });
 };
