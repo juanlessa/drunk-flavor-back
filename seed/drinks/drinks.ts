@@ -69,13 +69,12 @@ const exact = (quantity: number, unit = 'milliliter'): SeedExactAmount => ({
 });
 const qualitative = (
 	qualifier: DrinkIngredientQualifier,
-	quantity: number,
+	quantity?: number,
 	unit = 'milliliter',
 ): SeedQualitativeAmount => ({
 	type: DrinkIngredientAmountTypes.qualitative,
 	qualifier,
-	quantity,
-	unit,
+	...(quantity === undefined ? {} : { quantity, unit }),
 });
 const none: SeedNoneAmount = { type: DrinkIngredientAmountTypes.none };
 
@@ -387,6 +386,510 @@ const drinks: readonly SeedDrink[] = [
 				{ type: 'top', item: ml('Cola') },
 				{ type: 'stir', intensity: 'gentle' },
 				{ type: 'garnish', items: [garnish('Lime', 'slice')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Jack and coke', pt: 'Jack and coke' },
+		ingredients: [
+			{ ingredient: "Jack Daniel's", amount: exact(60) },
+			{ ingredient: 'Cola', amount: qualitative('top_up', 120) },
+		],
+		garnishes: [{ ingredient: 'Lime', amount: exact(1, 'slice') }],
+		preparation: {
+			// Built in the glass.
+			mixingVessel: 'serving_glass',
+			servingGlass: 'highball',
+			actions: [
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'add', target: 'serving', items: [ml("Jack Daniel's")] },
+				{ type: 'top', item: ml('Cola') },
+				{ type: 'stir', intensity: 'gentle' },
+				{ type: 'garnish', items: [garnish('Lime', 'slice')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Strawberry caipirinha', pt: 'Caipirinha de morango' },
+		ingredients: [
+			{ ingredient: 'White cachaça', amount: exact(60) },
+			{ ingredient: 'Strawberry', amount: exact(4, 'unit') },
+			{ ingredient: 'Lime juice', amount: exact(15) },
+			{ ingredient: 'Rich syrup', amount: exact(15) },
+		],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'rocks',
+			actions: [
+				{ type: 'add', target: 'mixing', items: [unitOf('Strawberry', 'unit')] },
+				{ type: 'muddle', intensity: 'vigorous' },
+				{ type: 'add', target: 'mixing', items: [ml('White cachaça'), ml('Lime juice'), ml('Rich syrup')] },
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: SHAKE_SECONDS },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'add_ice', target: 'serving', kind: 'crushed' },
+			],
+		},
+	},
+	{
+		names: { en: 'Mojito', pt: 'Mojito' },
+		ingredients: [
+			{ ingredient: 'White rum', amount: exact(60) },
+			{ ingredient: 'Lime juice', amount: exact(30) },
+			{ ingredient: 'Mint', amount: exact(10, 'leaf') },
+			{ ingredient: 'Simple syrup', amount: exact(20) },
+			{ ingredient: 'Tonic water', amount: qualitative('top_up', 40) },
+		],
+		garnishes: [{ ingredient: 'Mint', amount: exact(1, 'sprig') }],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'highball',
+			actions: [
+				{
+					type: 'add',
+					target: 'mixing',
+					items: [leaves('Mint'), ml('White rum'), ml('Lime juice'), ml('Simple syrup')],
+				},
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: 10 },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'top', item: ml('Tonic water') },
+				{ type: 'garnish', items: [garnish('Mint', 'sprig')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Strawberry mojito', pt: 'Mojito de morango' },
+		ingredients: [
+			{ ingredient: 'White rum', amount: exact(60) },
+			{ ingredient: 'Strawberry', amount: exact(4, 'unit') },
+			{ ingredient: 'Mint', amount: exact(10, 'leaf') },
+			{ ingredient: 'Lime juice', amount: exact(15) },
+			{ ingredient: 'Simple syrup', amount: exact(20) },
+			{ ingredient: 'Tonic water', amount: qualitative('top_up', 40) },
+		],
+		garnishes: [{ ingredient: 'Mint', amount: exact(1, 'sprig') }],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'highball',
+			actions: [
+				{ type: 'add', target: 'mixing', items: [unitOf('Strawberry', 'unit')] },
+				{ type: 'muddle', intensity: 'vigorous' },
+				{
+					type: 'add',
+					target: 'mixing',
+					items: [leaves('Mint'), ml('Lime juice'), ml('Simple syrup'), ml('White rum')],
+				},
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: 10 },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'top', item: ml('Tonic water') },
+				{ type: 'garnish', items: [garnish('Mint', 'sprig')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Passion fruit mojito', pt: 'Mojito de maracujá' },
+		ingredients: [
+			{ ingredient: 'White rum', amount: exact(60) },
+			{ ingredient: 'Passion fruit purée', amount: exact(30) },
+			{ ingredient: 'Mint', amount: exact(10, 'leaf') },
+			{ ingredient: 'Lime juice', amount: exact(15) },
+			{ ingredient: 'Rich syrup', amount: exact(15) },
+			{ ingredient: 'Tonic water', amount: qualitative('top_up') },
+		],
+		garnishes: [{ ingredient: 'Mint', amount: exact(1, 'sprig') }],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'highball',
+			actions: [
+				{
+					type: 'add',
+					target: 'mixing',
+					items: [
+						leaves('Mint'),
+						ml('Passion fruit purée'),
+						ml('Lime juice'),
+						ml('Rich syrup'),
+						ml('White rum'),
+					],
+				},
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: 10 },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'top', item: bare('Tonic water') },
+				{ type: 'garnish', items: [garnish('Mint', 'sprig')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Shaken caipirinha', pt: 'Caipirinha batida' },
+		ingredients: [
+			{ ingredient: 'White cachaça', amount: exact(60) },
+			{ ingredient: 'Lime juice', amount: exact(25) },
+			{ ingredient: 'Rich syrup', amount: exact(25) },
+		],
+		garnishes: [{ ingredient: 'Lime', amount: exact(1, 'slice') }],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'rocks',
+			actions: [
+				{ type: 'add', target: 'mixing', items: [ml('Lime juice'), ml('Rich syrup'), ml('White cachaça')] },
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: SHAKE_SECONDS },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'add_ice', target: 'serving', kind: 'crushed' },
+				{ type: 'garnish', items: [garnish('Lime', 'slice')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Passion fruit caipirinha', pt: 'Caipirinha de maracujá' },
+		ingredients: [
+			{ ingredient: 'White cachaça', amount: exact(60) },
+			{ ingredient: 'Passion fruit purée', amount: exact(45) },
+			{ ingredient: 'Lime juice', amount: exact(15) },
+			{ ingredient: 'Rich syrup', amount: exact(25) },
+		],
+		garnishes: [{ ingredient: 'Lime', amount: exact(1, 'slice') }],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'rocks',
+			actions: [
+				{
+					type: 'add',
+					target: 'mixing',
+					items: [ml('Passion fruit purée'), ml('Lime juice'), ml('Rich syrup'), ml('White cachaça')],
+				},
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: SHAKE_SECONDS },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'add_ice', target: 'serving', kind: 'crushed' },
+				{ type: 'garnish', items: [garnish('Lime', 'slice')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Strawberry passion caipirinha', pt: 'Caipirinha morangojá' },
+		ingredients: [
+			{ ingredient: 'White cachaça', amount: exact(60) },
+			{ ingredient: 'Strawberry', amount: exact(3, 'unit') },
+			{ ingredient: 'Passion fruit purée', amount: exact(30) },
+			{ ingredient: 'Lime juice', amount: exact(15) },
+			{ ingredient: 'Rich syrup', amount: exact(15) },
+		],
+		garnishes: [
+			{ ingredient: 'Lime', amount: exact(1, 'slice') },
+			{ ingredient: 'Strawberry', amount: exact(1, 'unit') },
+		],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'rocks',
+			actions: [
+				{ type: 'add', target: 'mixing', items: [unitOf('Strawberry', 'unit')] },
+				{ type: 'muddle', intensity: 'vigorous' },
+				{
+					type: 'add',
+					target: 'mixing',
+					items: [ml('Passion fruit purée'), ml('Lime juice'), ml('Rich syrup'), ml('White cachaça')],
+				},
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', seconds: SHAKE_SECONDS },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'add_ice', target: 'serving', kind: 'crushed' },
+				{ type: 'garnish', items: [garnish('Lime', 'slice'), garnish('Strawberry', 'unit')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Maracujack', pt: 'Maracujack' },
+		ingredients: [
+			{ ingredient: "Jack Daniel's", amount: exact(60) },
+			{ ingredient: 'Passion fruit purée', amount: exact(45) },
+			{ ingredient: 'Lime juice', amount: exact(15) },
+			{ ingredient: 'Rich syrup', amount: exact(15) },
+			{ ingredient: 'Tonic water', amount: qualitative('top_up', 40) },
+		],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'highball',
+			actions: [
+				{
+					type: 'add',
+					target: 'mixing',
+					items: [ml('Passion fruit purée'), ml('Lime juice'), ml('Rich syrup'), ml("Jack Daniel's")],
+				},
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: 10 },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'top', item: ml('Tonic water') },
+			],
+		},
+	},
+	{
+		names: { en: 'Baileys hot coffee', pt: 'Café com baileys' },
+		ingredients: [
+			{ ingredient: 'Baileys', amount: exact(50) },
+			{ ingredient: 'Brewed coffee', amount: exact(100) },
+			{ ingredient: 'Whipped heavy cream', amount: qualitative('to_taste'), optional: true },
+		],
+		preparation: {
+			// Built in the glass.
+			mixingVessel: 'serving_glass',
+			servingGlass: 'heatproof_mug',
+			actions: [
+				{ type: 'prepare_glass', mode: 'warm' },
+				{ type: 'add', target: 'serving', items: [ml('Brewed coffee'), ml('Baileys')] },
+				{ type: 'stir', intensity: 'gentle' },
+				{ type: 'add', target: 'serving', items: [bare('Whipped heavy cream')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Baileys iced coffee', pt: 'Café gelado com baileys' },
+		ingredients: [
+			{ ingredient: 'Baileys', amount: exact(60) },
+			{ ingredient: 'Espresso', amount: exact(30) },
+		],
+		garnishes: [{ ingredient: 'Coffee', amount: exact(3, 'bean') }],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'coupe',
+			actions: [
+				{ type: 'add', target: 'mixing', items: [ml('Baileys'), ml('Espresso')] },
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: 10 },
+				{ type: 'prepare_glass', mode: 'chill' },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'garnish', items: [garnish('Coffee', 'bean')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Irish coffee', pt: 'Irish coffee' },
+		ingredients: [
+			{ ingredient: 'Irish whiskey', amount: exact(50) },
+			{ ingredient: 'Brewed coffee', amount: exact(120) },
+			{ ingredient: 'Demerara syrup', amount: exact(15) },
+			{ ingredient: 'Whipped heavy cream', amount: qualitative('to_taste'), optional: true },
+		],
+		preparation: {
+			// Built in the glass.
+			mixingVessel: 'serving_glass',
+			servingGlass: 'heatproof_mug',
+			actions: [
+				{ type: 'prepare_glass', mode: 'warm' },
+				{
+					type: 'add',
+					target: 'serving',
+					items: [ml('Irish whiskey'), ml('Brewed coffee'), ml('Demerara syrup')],
+				},
+				{ type: 'stir' },
+				{ type: 'add', target: 'serving', items: [bare('Whipped heavy cream')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Strawberry caipiroska', pt: 'Caipiroska de morango' },
+		ingredients: [
+			{ ingredient: 'Vodka', amount: exact(60) },
+			{ ingredient: 'Strawberry', amount: exact(4, 'unit') },
+			{ ingredient: 'Lime juice', amount: exact(15) },
+			{ ingredient: 'Rich syrup', amount: exact(15) },
+		],
+		garnishes: [{ ingredient: 'Strawberry', amount: exact(1, 'unit') }],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'rocks',
+			actions: [
+				{ type: 'add', target: 'mixing', items: [unitOf('Strawberry', 'unit'), ml('Rich syrup')] },
+				{ type: 'muddle', intensity: 'vigorous' },
+				{ type: 'add', target: 'mixing', items: [ml('Lime juice'), ml('Vodka')] },
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: SHAKE_SECONDS },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'garnish', items: [garnish('Strawberry', 'unit')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Shaken caipiroska', pt: 'Caipiroska batida' },
+		ingredients: [
+			{ ingredient: 'Vodka', amount: exact(60) },
+			{ ingredient: 'Lime juice', amount: exact(30) },
+			{ ingredient: 'Rich syrup', amount: exact(15) },
+		],
+		garnishes: [{ ingredient: 'Lime', amount: exact(1, 'slice') }],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'rocks',
+			actions: [
+				{ type: 'add', target: 'mixing', items: [ml('Lime juice'), ml('Rich syrup'), ml('Vodka')] },
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: 10 },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'garnish', items: [garnish('Lime', 'slice')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Aperol spritz', pt: 'Aperol spritz' },
+		ingredients: [
+			{ ingredient: 'Aperol', amount: exact(60) },
+			{ ingredient: 'Prosecco', amount: exact(90) },
+			{ ingredient: 'Sparkling water', amount: exact(30) },
+			{ ingredient: 'Orange juice', amount: exact(20), optional: true },
+		],
+		garnishes: [{ ingredient: 'Orange', amount: exact(2, 'slice') }],
+		preparation: {
+			// Built in the glass.
+			mixingVessel: 'serving_glass',
+			servingGlass: 'wine',
+			actions: [
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{
+					type: 'add',
+					target: 'serving',
+					items: [ml('Prosecco'), ml('Orange juice'), ml('Aperol'), ml('Sparkling water')],
+				},
+				{ type: 'stir', intensity: 'gentle' },
+				{ type: 'garnish', items: [garnish('Orange', 'slice')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Strawberry sakerinha', pt: 'Saquerinha de morango' },
+		ingredients: [
+			{ ingredient: 'Sake', amount: exact(75) },
+			{ ingredient: 'Strawberry', amount: exact(4, 'unit') },
+			{ ingredient: 'Lime juice', amount: exact(15) },
+			{ ingredient: 'Rich syrup', amount: exact(15) },
+		],
+		garnishes: [{ ingredient: 'Strawberry', amount: exact(1, 'unit') }],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'rocks',
+			actions: [
+				{ type: 'add', target: 'mixing', items: [unitOf('Strawberry', 'unit'), ml('Rich syrup')] },
+				{ type: 'muddle', intensity: 'vigorous' },
+				{ type: 'add', target: 'mixing', items: [ml('Lime juice'), ml('Sake')] },
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', seconds: 10 },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'garnish', items: [garnish('Strawberry', 'unit')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Margarita', pt: 'Margarita' },
+		ingredients: [
+			{ ingredient: 'Blanco tequila', amount: exact(50) },
+			{ ingredient: 'Triple sec', amount: exact(20) },
+			{ ingredient: 'Lime juice', amount: exact(20) },
+			{ ingredient: 'Agave syrup', amount: qualitative('to_taste', 5) },
+		],
+		garnishes: [
+			{ ingredient: 'Lime', amount: exact(1, 'slice') },
+			{ ingredient: 'Salt', amount: none },
+		],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'coupe',
+			actions: [
+				{ type: 'prepare_glass', mode: 'chill' },
+				{
+					type: 'add',
+					target: 'mixing',
+					items: [ml('Lime juice'), ml('Triple sec'), ml('Agave syrup'), ml('Blanco tequila')],
+				},
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', seconds: SHAKE_SECONDS },
+				{ type: 'prepare_glass', mode: 'rim', item: garnish('Salt'), coverage: 'half' },
+				{ type: 'strain', kind: 'double' },
+				{ type: 'garnish', items: [garnish('Lime', 'slice')] },
+			],
+		},
+	},
+	{
+		names: { en: 'Passion paper plane', pt: 'Passion paper plane' },
+		ingredients: [
+			{ ingredient: 'Bourbon whiskey', amount: exact(45) },
+			{ ingredient: 'Aperol', amount: exact(20) },
+			{ ingredient: 'Passion fruit purée', amount: exact(30) },
+			{ ingredient: 'Lime juice', amount: exact(15) },
+		],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'highball',
+			actions: [
+				{
+					type: 'add',
+					target: 'mixing',
+					items: [ml('Bourbon whiskey'), ml('Aperol'), ml('Passion fruit purée'), ml('Lime juice')],
+				},
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: SHAKE_SECONDS },
+				{ type: 'add_ice', target: 'serving', kind: 'cubes' },
+				{ type: 'strain', kind: 'double' },
+			],
+		},
+	},
+	{
+		names: { en: 'Jasmine', pt: 'Jasmine' },
+		ingredients: [
+			{ ingredient: 'Gin', amount: exact(45) },
+			{ ingredient: 'Lemon juice', amount: exact(20) },
+			{ ingredient: 'Triple sec', amount: exact(15) },
+			{ ingredient: 'Campari', amount: exact(10) },
+		],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'coupe',
+			actions: [
+				{
+					type: 'add',
+					target: 'mixing',
+					items: [ml('Lemon juice'), ml('Triple sec'), ml('Gin'), ml('Campari')],
+				},
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', intensity: 'vigorous', seconds: SHAKE_SECONDS },
+				{ type: 'prepare_glass', mode: 'chill' },
+				{ type: 'strain', kind: 'double' },
+			],
+		},
+	},
+	{
+		names: { en: 'Cosmopolitan', pt: 'Cosmopolitan' },
+		ingredients: [
+			{ ingredient: 'Cranberry juice', amount: exact(30) },
+			{ ingredient: 'Lime juice', amount: exact(15) },
+			{ ingredient: 'Vodka', amount: exact(45) },
+			{ ingredient: 'Triple sec', amount: exact(15) },
+		],
+		preparation: {
+			mixingVessel: 'shaker',
+			servingGlass: 'coupe',
+			actions: [
+				{
+					type: 'add',
+					target: 'mixing',
+					items: [ml('Lime juice'), ml('Cranberry juice'), ml('Vodka'), ml('Triple sec')],
+				},
+				{ type: 'add_ice', target: 'mixing', kind: 'cubes' },
+				{ type: 'shake', seconds: SHAKE_SECONDS },
+				{ type: 'prepare_glass', mode: 'chill' },
+				{ type: 'strain', kind: 'double' },
 			],
 		},
 	},
