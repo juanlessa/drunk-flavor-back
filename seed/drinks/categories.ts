@@ -24,6 +24,8 @@ const categories = [
 	{ translations: { en: { name: 'Tequila' }, pt: { name: 'Tequila' } }, isAlcoholic: true },
 	{ translations: { en: { name: 'Vodka' }, pt: { name: 'Vodka' } }, isAlcoholic: true },
 	{ translations: { en: { name: 'Whisky' }, pt: { name: 'Whisky' } }, isAlcoholic: true },
+	{ translations: { en: { name: 'Dairy' }, pt: { name: 'Laticínio' } }, isAlcoholic: false },
+	{ translations: { en: { name: 'Sparkling wine' }, pt: { name: 'Espumante' } }, isAlcoholic: true },
 ] as const satisfies readonly CategoryData[];
 
 type CategoryEnName = (typeof categories)[number]['translations']['en']['name'];
